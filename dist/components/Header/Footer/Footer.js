@@ -33,7 +33,7 @@ function Footer() {
     className: "footer-inner-div"
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h3"
-  }, "About Beauty Trafic"), /*#__PURE__*/_react.default.createElement(_material.Typography, {
+  }, "About {process.env.REACT_APP_NAME}"), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "body1"
   }, /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, null, "Careers")), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "body1"

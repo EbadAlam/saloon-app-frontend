@@ -39,7 +39,7 @@ function LoginSignupPage() {
       replace: true
     });
   }
-  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "Beauty Traffic login page")), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "{process.env.REACT_APP_NAME} login page")), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "bt-auth"
   }, /*#__PURE__*/_react.default.createElement("button", {
     className: "bt-auth__back",
@@ -55,7 +55,7 @@ function LoginSignupPage() {
     className: "bt-auth__title"
   }, "Book it. ", /*#__PURE__*/_react.default.createElement("span", null, "Or run it.")), /*#__PURE__*/_react.default.createElement("p", {
     className: "bt-auth__subtitle"
-  }, "Choose how you'll use BeautyTrafic"), /*#__PURE__*/_react.default.createElement("div", {
+  }, "Choose how you'll use {process.env.REACT_APP_NAME}"), /*#__PURE__*/_react.default.createElement("div", {
     className: "bt-auth__options"
   }, /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
     className: "bt-auth-card",

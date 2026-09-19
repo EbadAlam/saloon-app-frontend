@@ -124,7 +124,7 @@ function ForBusiness() {
     variant: "h2"
   }, "110+ countries"), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h3"
-  }, "using BeautyTrafic")), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, "using {process.env.REACT_APP_NAME}")), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "partners"
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h2"

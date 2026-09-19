@@ -99,7 +99,7 @@ function Home() {
     const total = reviews.reduce((sum, r) => sum + parseFloat(r.rating || 0), 0);
     return reviews.length > 0 ? (total / reviews.length).toFixed(1) : "";
   };
-  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "Beauty Traffic"), /*#__PURE__*/_react.default.createElement("meta", {
+  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "{process.env.REACT_APP_NAME}"), /*#__PURE__*/_react.default.createElement("meta", {
     name: "description",
     content: "A place where you can find al nearby saloons and book an appointment just by sitting at home"
   })), loading ? /*#__PURE__*/_react.default.createElement(_SkeletonHome.default, null) : /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_material.Box, {

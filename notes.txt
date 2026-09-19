@@ -11,7 +11,7 @@ admin me service add form me eta ki field dropdown me shift krni he  (completed)
 any store is inactive or disabled from site, if it is in someones recents view list then it still shows up  (completed)
 back button in vendor dashboard (completed)
 booking cancellation (completed)
+portfolio for stores (completed)
 master admin status color update
-portfolio for stores
 member ships program
-marketing setup 
+marketing setup

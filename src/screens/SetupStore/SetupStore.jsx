@@ -9,6 +9,29 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ROUTES } from '../../routes';
 import axiosClient from '../../axios-client';
 import DoneIcon from '@mui/icons-material/Done';
+import './setup-store.scss';
+
+const selectSx = {
+    width: '100%',
+    borderRadius: '12px',
+    background: 'var(--bt-paper)',
+    '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--bt-line)' },
+    '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--bt-plum)' },
+    '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--bt-plum)' },
+};
+
+const primaryButtonSx = {
+    background: 'var(--bt-plum)',
+    borderRadius: '12px',
+    padding: '12px 26px',
+    fontWeight: 600,
+    textTransform: 'none',
+    fontSize: '15px',
+    boxShadow: 'none',
+    '&:hover': { background: '#3c2337', boxShadow: 'none' },
+    '&.Mui-disabled': { background: 'var(--bt-plum-soft)', color: 'var(--bt-ink-soft)' },
+};
+
 function SetupStore() {
     const location = useLocation();
     const navigate = useNavigate();
@@ -28,7 +51,6 @@ function SetupStore() {
         type:'',
         account_type:'',
         team_size:'',
-        store_type:'',
         address: "",
         lat:"",
         lng:"",
@@ -54,8 +76,6 @@ function SetupStore() {
             }
             return true;
           case 5:
-            return form.store_type.trim() !== "";
-          case 6:
             return form.address.trim() !== "";
           default:
             return true;
@@ -68,7 +88,7 @@ function SetupStore() {
     }, [error])
     const handleContinue = () => {
         setError("");
-        if ((step === 5 && form.store_type !== 'physical_location') || step === 6) {
+        if (step === 5) {
             handleFormSubmit();
         } else {
             if (!validateStep()) {
@@ -86,8 +106,7 @@ function SetupStore() {
             setStep(step + 1);
         }
     };
-    const handleFormSubmit = async (e) => {
-        e.preventDefault();
+    const handleFormSubmit = async () => {
         setLoading(true);
         try {
             const payload = {
@@ -98,7 +117,6 @@ function SetupStore() {
                 user_id:form.user_id,
                 type:form.type,
                 account_type:form.account_type,
-                store_type:form.store_type,
                 team_size:form.team_size,
             };
             const { data } = await axiosClient.post("/addStores", payload);
@@ -111,161 +129,167 @@ function SetupStore() {
             setLoading(false);
         }
     }
+
+    // Step sequence differs for independents (they skip the team-size step),
+    // so the progress indicator reflects only the steps actually in play.
+    const stepSequence = form.account_type === 'independent' ? [1, 2, 3, 5] : [1, 2, 3, 4, 5];
+    const currentPosition = stepSequence.indexOf(step) + 1;
+    const totalSteps = stepSequence.length;
+
   return (
-    <Box className='setup_page'>
+    <Box className='bt-setup'>
         {showPopup && (
-            <Box className="success_popup">
-                <Box className="icon">
-                    <DoneIcon />
+            <Box className="bt-setup-success">
+                <Box className="bt-setup-success__card">
+                    <Box className="bt-setup-success__icon">
+                        <DoneIcon />
+                    </Box>
+                    <Typography variant='h2' className="bt-setup-success__title">Your business is set up</Typography>
+                    <Typography variant='body1' className="bt-setup-success__subtitle">You're ready to start taking bookings.</Typography>
+                    <Link to={ROUTES.adminDashboard}>
+                        <Button variant="contained" sx={primaryButtonSx}>
+                            Done
+                        </Button>
+                    </Link>
                 </Box>
-                <Typography variant='h2'>Your business is set up</Typography>
-                <Link to={ROUTES.adminDashboard}>
-                    <Button>
-                        Done
-                    </Button>
-                </Link>
             </Box>
         )}
-        <Box className="container">
-            <Box className="continue_btn">
-                <Button variant='contained' className='back_button' onClick={() => setStep(step > 1 ? (form.account_type === "independent" && step === 5) ? step - 2 : step - 1 : step)}>
-                    <ArrowBackIcon />
-                </Button>
+        <Box className="bt-setup__shell">
+            <Box className="bt-setup__topbar">
+                <button
+                    className="bt-setup__back"
+                    onClick={() => setStep(step > 1 ? (form.account_type === "independent" && step === 5) ? step - 2 : step - 1 : step)}
+                    aria-label="Go back"
+                >
+                    <ArrowBackIcon fontSize="small" />
+                </button>
                 <Button
                     variant="contained"
                     onClick={handleContinue}
                     disabled={loading}
+                    sx={primaryButtonSx}
                 >
                     Continue
-                    {loading && <CircularProgress size="20px" color="white" sx={{marginLeft:'10px'}} />}
+                    {loading && <CircularProgress size="18px" sx={{ ml: 1.2, color: 'inherit' }} />}
                 </Button>
-
             </Box>
-            {
-                step === 1 ? (
-                    <Box className="form">
-                        <Typography variant='body1'>Account Setup</Typography>
-                        <Typography variant='h1'>What's your business name?</Typography>
-                        <Typography variant='body1'>This is the brand name your clients will see</Typography>
-                        <Box className="field">
-                            <label htmlFor="business_name">Business Name</label>
-                            <input type="text" id="business_name" name="title" value={form.title} onChange={handleChange} />
-                        </Box>
-                    </Box>
-                ) : step === 2 ? (
-                    <Box className="form">
-                        <Typography variant='body1'>Account Setup</Typography>
-                        <Typography variant='h1'>Select your business type</Typography>
-                        <Typography variant='body1'>Choose your service type</Typography>
-                        <Box className="field">
-                            <label htmlFor="business_type">Business Type</label>
-                            <Select sx={{width:'100%'}} name='type' id='business_type' onChange={handleChange} value={form.type} displayEmpty>
-                                <MenuItem value="" disabled>Select a type</MenuItem>
-                                <MenuItem value="Hair Saloon">Hair Saloon</MenuItem>
-                                <MenuItem value="Massage">Massage</MenuItem>
-                                <MenuItem value="Face Facial">Face Facial</MenuItem>
-                                <MenuItem value="Barber">Barber</MenuItem>
-                                <MenuItem value="Beauty Saloon">Beauty Saloon</MenuItem>
-                            </Select>
-                        </Box>
-                    </Box>
-                ) : step === 3 ? (
-                    <Box className="form">
-                        <Typography variant='body1'>Account Setup</Typography>
-                        <Typography variant='h1'>Select account type</Typography>
-                        <Typography variant='body1'>This will help us set up your account correctly</Typography>
-                        <Box className="fields">
-                            <Box className={`field radio ${form.account_type == 'independent' ? 'active' : ''}`}>
-                                <label htmlFor="account_type1">
-                                    <Box className="icon">
-                                        <PersonIcon />
-                                    </Box>
-                                    <Typography variant='body2'>I'm an independent</Typography>
-                                </label>
-                                <input type="radio" id="account_type1" name="account_type" value="independent" onChange={handleChange} />
-                            </Box>
-                            <Box className={`field radio ${form.account_type == 'team' ? 'active' : ''}`}>
-                                <label htmlFor="account_type2">
-                                    <Box className="icon">
-                                        <GroupIcon />
-                                    </Box>
-                                    <Typography variant='body2'>I have team</Typography>
-                                </label>
-                                <input type="radio" id="account_type2" name="account_type" value="team" onChange={handleChange} />
+
+            <Box className="bt-setup__progress">
+                <Box className="bt-setup__progress-track">
+                    <Box
+                        className="bt-setup__progress-fill"
+                        style={{ width: `${(currentPosition / totalSteps) * 100}%` }}
+                    />
+                </Box>
+                <span className="bt-setup__progress-label">Step {currentPosition} of {totalSteps}</span>
+            </Box>
+
+            <Box className="bt-setup__content">
+                {
+                    step === 1 ? (
+                        <Box className="bt-setup-panel">
+                            <span className="bt-setup-panel__eyebrow">Account Setup</span>
+                            <h1 className="bt-setup-panel__title">What's your <span>business name?</span></h1>
+                            <p className="bt-setup-panel__subtitle">This is the brand name your clients will see</p>
+                            <Box className="bt-setup-field">
+                                <label htmlFor="business_name">Business Name</label>
+                                <input type="text" id="business_name" name="title" value={form.title} onChange={handleChange} placeholder="e.g. Willow & Rose Studio" />
                             </Box>
                         </Box>
-                    </Box>
-                ) : step === 4 && form.account_type === 'team' ? (
-                    <Box className="form">
-                        <Typography variant='body1'>Account Setup</Typography>
-                        <Typography variant='h1'>What's your team size</Typography>
-                        <Box className={`field radio ${form.team_size == '2-5 people' ? 'active' : ''}`}>
-                            <label htmlFor="team_size1">
-                                <Typography variant='body2'>2-5 people</Typography>
-                            </label>
-                            <input type="radio" id="team_size1" name="team_size" value="2-5 people" onChange={handleChange} />
+                    ) : step === 2 ? (
+                        <Box className="bt-setup-panel">
+                            <span className="bt-setup-panel__eyebrow">Account Setup</span>
+                            <h1 className="bt-setup-panel__title">Select your <span>business type</span></h1>
+                            <p className="bt-setup-panel__subtitle">Choose your service type</p>
+                            <Box className="bt-setup-field">
+                                <label htmlFor="business_type">Business Type</label>
+                                <Select sx={selectSx} name='type' id='business_type' onChange={handleChange} value={form.type} displayEmpty>
+                                    <MenuItem value="" disabled>Select a type</MenuItem>
+                                    <MenuItem value="Hair Saloon">Hair Saloon</MenuItem>
+                                    <MenuItem value="Massage">Massage</MenuItem>
+                                    <MenuItem value="Face Facial">Face Facial</MenuItem>
+                                    <MenuItem value="Barber">Barber</MenuItem>
+                                    <MenuItem value="Beauty Saloon">Beauty Saloon</MenuItem>
+                                </Select>
+                            </Box>
                         </Box>
-                        <Box className={`field radio ${form.team_size == '6-10 people' ? 'active' : ''}`}>
-                            <label htmlFor="team_size2">
-                                <Typography variant='body2'>6-10 people</Typography>
-                            </label>
-                            <input type="radio" id="team_size2" name="team_size" value="6-10 people" onChange={handleChange} />
+                    ) : step === 3 ? (
+                        <Box className="bt-setup-panel">
+                            <span className="bt-setup-panel__eyebrow">Account Setup</span>
+                            <h1 className="bt-setup-panel__title">Select <span>account type</span></h1>
+                            <p className="bt-setup-panel__subtitle">This will help us set up your account correctly</p>
+                            <Box className="bt-setup-options">
+                                <Box className={`bt-setup-option ${form.account_type === 'independent' ? 'active' : ''}`}>
+                                    <label htmlFor="account_type1">
+                                        <span className="bt-setup-option__icon">
+                                            <PersonIcon />
+                                        </span>
+                                        <span className="bt-setup-option__label">I'm an independent</span>
+                                    </label>
+                                    <input type="radio" id="account_type1" name="account_type" value="independent" onChange={handleChange} />
+                                </Box>
+                                <Box className={`bt-setup-option ${form.account_type === 'team' ? 'active' : ''}`}>
+                                    <label htmlFor="account_type2">
+                                        <span className="bt-setup-option__icon">
+                                            <GroupIcon />
+                                        </span>
+                                        <span className="bt-setup-option__label">I have team</span>
+                                    </label>
+                                    <input type="radio" id="account_type2" name="account_type" value="team" onChange={handleChange} />
+                                </Box>
+                            </Box>
                         </Box>
-                        <Box className={`field radio ${form.team_size == '11+ people' ? 'active' : ''}`}>
-                            <label htmlFor="team_size3">
-                                <Typography variant='body2'>11+ people</Typography>
-                            </label>
-                            <input type="radio" id="team_size3" name="team_size" value="11+ people" onChange={handleChange} />
+                    ) : step === 4 && form.account_type === 'team' ? (
+                        <Box className="bt-setup-panel">
+                            <span className="bt-setup-panel__eyebrow">Account Setup</span>
+                            <h1 className="bt-setup-panel__title">What's your <span>team size</span></h1>
+                            <Box className="bt-setup-options bt-setup-options--compact">
+                                <Box className={`bt-setup-option bt-setup-option--pill ${form.team_size === '2-5 people' ? 'active' : ''}`}>
+                                    <label htmlFor="team_size1">
+                                        <span className="bt-setup-option__label">2-5 people</span>
+                                    </label>
+                                    <input type="radio" id="team_size1" name="team_size" value="2-5 people" onChange={handleChange} />
+                                </Box>
+                                <Box className={`bt-setup-option bt-setup-option--pill ${form.team_size === '6-10 people' ? 'active' : ''}`}>
+                                    <label htmlFor="team_size2">
+                                        <span className="bt-setup-option__label">6-10 people</span>
+                                    </label>
+                                    <input type="radio" id="team_size2" name="team_size" value="6-10 people" onChange={handleChange} />
+                                </Box>
+                                <Box className={`bt-setup-option bt-setup-option--pill ${form.team_size === '11+ people' ? 'active' : ''}`}>
+                                    <label htmlFor="team_size3">
+                                        <span className="bt-setup-option__label">11+ people</span>
+                                    </label>
+                                    <input type="radio" id="team_size3" name="team_size" value="11+ people" onChange={handleChange} />
+                                </Box>
+                            </Box>
                         </Box>
-                    </Box>
-                ) : step === 5 ? (
-                    <Box className="form">
-                        <Typography variant='body1'>Account Setup</Typography>
-                        <Typography variant='h1'>Where do you provide your services?</Typography>
-                        <Box className={`field radio ${form.store_type == 'physical_location' ? 'active' : ''}`}>
-                            <label htmlFor="store_type1">
-                                <Typography variant='body2'>Clients come to me at a physical location</Typography>
-                            </label>
-                            <input type="radio" id="store_type1" name="store_type" value="physical_location" onChange={handleChange} />
+                    ) : step === 5 ? (
+                        <Box className="bt-setup-panel bt-setup-panel--wide">
+                            <span className="bt-setup-panel__eyebrow">Account Setup</span>
+                            <h1 className="bt-setup-panel__title">Set your venue's <span>physical location</span></h1>
+                            <p className="bt-setup-panel__subtitle">Add your primary business location so your clients can easily find you</p>
+                            <Box className="bt-setup-map">
+                                {typeof window !== "undefined" ? (
+                                <LocationPicker
+                                    initialPosition={{ lat: form.lat ?? 48.8584, lng: form.lng ?? 2.2945 }}
+                                    onChange={(pos) => {
+                                        setForm(prev => ({
+                                        ...prev,
+                                        lat: pos.lat,
+                                        lng: pos.lng,
+                                        address: pos.address,
+                                        }));
+                                    }}
+                                />
+                                ) : (
+                                <div>Loading...</div>
+                                )}
+                            </Box>
                         </Box>
-                        <Box className={`field radio ${form.store_type == 'mobile_operator' ? 'active' : ''}`}>
-                            <label htmlFor="store_type2">
-                                <Typography variant='body2'>I visit my client as a mobile operator</Typography>
-                            </label>
-                            <input type="radio" id="store_type2" name="store_type" value="mobile_operator" onChange={handleChange} />
-                        </Box>
-                        <Box className={`field radio ${form.store_type == 'online_service' ? 'active' : ''}`}>
-                            <label htmlFor="store_type3">
-                                <Typography variant='body2'>I provide virtual services online</Typography>
-                            </label>
-                            <input type="radio" id="store_type3" name="store_type" value="online_service" onChange={handleChange} />
-                        </Box>
-                    </Box>
-                ) : step === 6 ? (
-                    <Box className="form">
-                        <Typography variant='body1'>Account Setup</Typography>
-                        <Typography variant='h1'>Set your venue's physical location</Typography>
-                        <Typography variant='body1'>Add your primary business location so your clients can easily find you</Typography>
-                        <Box>
-                            {typeof window !== "undefined" ? (
-                            <LocationPicker
-                                initialPosition={{ lat: form.lat ?? 48.8584, lng: form.lng ?? 2.2945 }}
-                                onChange={(pos) => {
-                                    setForm(prev => ({
-                                    ...prev,
-                                    lat: pos.lat,
-                                    lng: pos.lng,
-                                    address: pos.address,
-                                    }));
-                                }}
-                            />
-                            ) : (
-        <div>Loading...</div>
-      )}
-                        </Box>
-                    </Box>
-                ) : ''
-            }
+                    ) : ''
+                }
+            </Box>
         </Box>
     </Box>
   )

@@ -16,7 +16,7 @@ var _axiosClient = _interopRequireDefault(require("../../axios-client"));
 function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 function Blogs() {
-  const tags = ['All Topics', 'Meet the Partners', 'BeautyTraffic Features', 'BeautyTraffic News', 'Business Tips'];
+  const tags = ['All Topics', 'Meet the Partners', '{process.env.REACT_APP_NAME} Features', '{process.env.REACT_APP_NAME} News', 'Business Tips'];
   const [selectedTag, setSelectedTag] = (0, _react.useState)('All Topics');
   const [loading, setLoading] = (0, _react.useState)(true);
   const [blogs, setBlogs] = (0, _react.useState)([]);
@@ -74,7 +74,7 @@ function Blogs() {
       fontWeight: '500'
     },
     textAlign: "center"
-  }, "Latest news on Beauty Traffic"), /*#__PURE__*/_react.default.createElement(_Box.default, {
+  }, "Latest news on {process.env.REACT_APP_NAME}"), /*#__PURE__*/_react.default.createElement(_Box.default, {
     className: "categories m-t-20"
   }, tags.map(singleTag => /*#__PURE__*/_react.default.createElement(_Box.default, {
     className: "category ".concat(selectedTag == singleTag ? 'active' : ''),
@@ -106,7 +106,7 @@ function Blogs() {
     wordLimit: 30
   }), /*#__PURE__*/_react.default.createElement(_Typography.default, {
     variant: "h4"
-  }, "By BeautyTraffic on ", " ", new Date(singleBlog.created_at).toLocaleDateString("en-US", {
+  }, "By {process.env.REACT_APP_NAME} on ", " ", new Date(singleBlog.created_at).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric"

@@ -114,7 +114,7 @@ function SingleStore() {
   const hasServices = ((_storeData$services$l = storeData === null || storeData === void 0 || (_storeData$services = storeData.services) === null || _storeData$services === void 0 ? void 0 : _storeData$services.length) !== null && _storeData$services$l !== void 0 ? _storeData$services$l : 0) > 0;
   const hasHours = ((_storeData$working_ho = storeData === null || storeData === void 0 || (_storeData$working_ho2 = storeData.working_hours) === null || _storeData$working_ho2 === void 0 ? void 0 : _storeData$working_ho2.length) !== null && _storeData$working_ho !== void 0 ? _storeData$working_ho : 0) > 0;
   const status = storeData ? statusConfig(storeData) : null;
-  return /*#__PURE__*/_react.default.createElement(_Layout.default, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "Vendor Stores Page - Beauty Traffic"), /*#__PURE__*/_react.default.createElement("meta", {
+  return /*#__PURE__*/_react.default.createElement(_Layout.default, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "Vendor Stores Page - {process.env.REACT_APP_NAME}"), /*#__PURE__*/_react.default.createElement("meta", {
     name: "description",
     content: "Vendor stores page for managing and viewing store details"
   })), /*#__PURE__*/_react.default.createElement("div", {

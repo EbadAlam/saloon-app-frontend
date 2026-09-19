@@ -206,7 +206,7 @@ function StorePage({ initialData }) {
       try {
         await navigator.share({
           title: storeDetails?.title || "Check this out",
-          text: `Check out ${storeDetails?.title} on BeautyTrafic`,
+          text: `Check out ${storeDetails?.title} on {process.env.REACT_APP_NAME}`,
           url: storeUrl,
         });
       } catch (err) {
@@ -305,15 +305,15 @@ function StorePage({ initialData }) {
       <Helmet>
         <title>
           {storeDetails
-            ? `${storeDetails.title} - BeautyTrafic`
-            : "BeautyTrafic"}
+            ? `${storeDetails.title} - ${process.env.REACT_APP_NAME}`
+            : `${process.env.REACT_APP_NAME}`}
         </title>
         <meta
           name="description"
           content={
             storeDetails
               ? storeDetails.about
-              : "Discover top salons on BeautyTrafic"
+              : "Discover top salons on {process.env.REACT_APP_NAME}"
           }
         />
       </Helmet>
@@ -626,7 +626,8 @@ function StorePage({ initialData }) {
                           .filter(
                             (service) =>
                               service.status === "active" &&
-                              service.is_active_by_admin == 1,
+                              service.is_active_by_admin == 1 &&
+                              service.is_active_by_membership != 0,
                           )
                           .map((singleSer) => (
                             <div className="service" key={singleSer.id}>
@@ -684,11 +685,11 @@ function StorePage({ initialData }) {
                   {/* Bundles section */}
                   {storeDetails?.bundles
                     ?.filter((bundle) => bundle.is_active_by_admin == 1)
+                    .filter((bundle) => bundle.is_active_by_membership == 1)
                     .filter((bundle) => bundle.status === "active").length >
                     0 && (
                     <div
                       className="bundles_div_new"
-                      style={{ marginTop: "30px" }}
                     >
                       <h4 className="heading">Bundles</h4>
                       <div className="services">
@@ -822,7 +823,9 @@ function StorePage({ initialData }) {
                     </div>
                   )}
                   <PortfolioGallery
-                    portfolioImages={storeDetails?.portfolio_images}
+                    portfolioImages={storeDetails?.portfolio_images?.filter(
+                      (img) => img.is_active_by_membership != 0,
+                    )}
                   />
                   <Box>
                     {storeDetails?.reviews &&

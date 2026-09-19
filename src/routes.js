@@ -75,6 +75,8 @@ export const ROUTES = {
     masterAdminLogin: '/master-login',
     masterAdminDashboard: '/admin/dashboard',
     masterAdminServicesCategories: '/admin/categories',
+    masterAdminMemberships: '/admin/memberships',
+    masterAdminVendorsSubscriptions: '/admin/vendors-subscriptions',
     masterAdminServices: '/admin/services',
     masterAdminBundles: '/admin/bundles',
     masterAdminStores: '/admin/stores',

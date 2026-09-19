@@ -446,13 +446,13 @@ function Dashboard() {
     value: (summary === null || summary === void 0 ? void 0 : summary.averageRating) != null ? "".concat(summary.averageRating, " \u2605") : "—",
     note: (summary === null || summary === void 0 ? void 0 : summary.totalReviews) != null ? "".concat(summary.totalReviews, " reviews total") : "No reviews yet"
   }];
-  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "Vendor Dashboard - Beauty Trafic")), /*#__PURE__*/_react.default.createElement("style", null, fontImport), /*#__PURE__*/_react.default.createElement(_Layout.default, null, loading && /*#__PURE__*/_react.default.createElement(_Loader.default, null), /*#__PURE__*/_react.default.createElement("div", {
+  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "Vendor Dashboard - {process.env.REACT_APP_NAME}")), /*#__PURE__*/_react.default.createElement("style", null, fontImport), /*#__PURE__*/_react.default.createElement(_Layout.default, null, loading && /*#__PURE__*/_react.default.createElement(_Loader.default, null), /*#__PURE__*/_react.default.createElement("div", {
     style: S.page
   }, /*#__PURE__*/_react.default.createElement("div", {
     style: S.header
   }, /*#__PURE__*/_react.default.createElement("p", {
     style: S.eyebrow
-  }, "Beauty Trafic \xB7 Vendor"), /*#__PURE__*/_react.default.createElement("h1", {
+  }, "{process.env.REACT_APP_NAME} \xB7 Vendor"), /*#__PURE__*/_react.default.createElement("h1", {
     style: S.greeting
   }, greeting, ", ", (user === null || user === void 0 ? void 0 : user.username) || "there"), /*#__PURE__*/_react.default.createElement("p", {
     style: S.dateLine

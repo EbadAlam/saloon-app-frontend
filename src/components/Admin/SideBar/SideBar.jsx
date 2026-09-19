@@ -262,6 +262,28 @@ function SideBar() {
                         className={({ isActive }) =>
                           `nav-link ${isActive ? "active" : ""}`
                         }
+                        to={ROUTES.masterAdminMemberships}
+                      >
+                        <i className="fa fa-fw fa-bars"></i>{" "}
+                        <span>Memberships Plans</span>
+                      </NavLink>
+                    </li>
+                    <li className="nav-item ">
+                      <NavLink
+                        className={({ isActive }) =>
+                          `nav-link ${isActive ? "active" : ""}`
+                        }
+                        to={ROUTES.masterAdminVendorsSubscriptions}
+                      >
+                        <i className="fa fa-fw fa-bars"></i>{" "}
+                        <span>Vendor Subscriptions</span>
+                      </NavLink>
+                    </li>
+                    <li className="nav-item ">
+                      <NavLink
+                        className={({ isActive }) =>
+                          `nav-link ${isActive ? "active" : ""}`
+                        }
                         to={ROUTES.masterAdminServices}
                       >
                         <i className="fa fa-fw fa-th"></i> <span>Services</span>

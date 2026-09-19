@@ -1,6 +1,6 @@
  .pricing-section {
     padding-block: 100px;
-
+    position: relative;
     .headings {
       text-align: center;
     }
@@ -14,6 +14,7 @@
       margin-top: 30px;
 
       .plan {
+        position: relative;
         padding: 35px;
         border-radius: 20px;
         border: 1px solid #d4a3733d;
@@ -28,7 +29,29 @@
         &:hover {
           box-shadow: 1px 1px 20px #0000003d;
         }
+        .coming-soon-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-color: rgba(0, 0, 0, 0.7);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border-radius: 20px;
+          z-index: 10;
 
+          p {
+            color: white;
+            font-family: 'playfair display' !important;
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-align: center;
+            margin: 0px;
+          }
+        }
         .badge {
           display: flex;
           align-items: center;
@@ -76,6 +99,9 @@
           flex-direction: column;
           gap: 10px;
 
+            &.blur {
+              filter: blur(5px);
+            }
           .plan-price {
             .price {
               font-family: 'playfair display' !important;

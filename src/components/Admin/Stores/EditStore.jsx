@@ -3,10 +3,52 @@ import AdminLayout from '../Layout/Layout';
 import { useNavigate, useParams } from 'react-router-dom';
 import Loader from '../../Loader/Loader';
 import axiosClient from '../../../axios-client';
-import { Box, TextField, Button, Typography, Alert } from '@mui/material';
+import { Box, TextField, Button, Typography } from '@mui/material';
 import { ROUTES } from '../../../routes';
 import LocationPicker from '../../LocationPicker/LocationPicker';
 import { useSnackbar } from '../../../contexts/SnackBarContext';
+
+const textFieldSx = {
+  '& .MuiOutlinedInput-root': {
+    borderRadius: '10px',
+    background: '#fff',
+    fontFamily: "'Fredoka', sans-serif",
+    '& fieldset': { borderColor: 'var(--soft-pink)' },
+    '&:hover fieldset': { borderColor: 'var(--primary-color)' },
+    '&.Mui-focused fieldset': { borderColor: 'var(--primary-color)' },
+  },
+  '& .MuiInputLabel-root': { fontFamily: "'Fredoka', sans-serif" },
+  '& .MuiInputLabel-root.Mui-focused': { color: 'var(--primary-color)' },
+  '& .MuiFormHelperText-root': { fontFamily: "'Fredoka', sans-serif", color: 'var(--muted-text)' },
+};
+
+const uploadButtonSx = {
+  borderRadius: '10px',
+  borderColor: 'var(--soft-pink)',
+  color: 'var(--dark-text)',
+  fontFamily: "'Fredoka', sans-serif",
+  textTransform: 'none',
+  fontWeight: 500,
+  '&:hover': {
+    borderColor: 'var(--primary-color)',
+    background: 'rgba(212, 163, 115, 0.08)',
+  },
+};
+
+const submitButtonSx = {
+  borderRadius: '12px',
+  padding: '12px 30px',
+  fontFamily: "'Fredoka', sans-serif",
+  fontWeight: 600,
+  fontSize: '15px',
+  textTransform: 'none',
+  boxShadow: 'none',
+  background: 'linear-gradient(150deg, var(--primary-color), var(--secondary-color))',
+  '&:hover': {
+    background: 'linear-gradient(250deg, var(--primary-color), var(--secondary-color))',
+    boxShadow: 'none',
+  },
+};
 
 function EditStore() {
   const navigate = useNavigate();
@@ -26,6 +68,7 @@ function EditStore() {
   const [galleryFiles, setGalleryFiles] = useState([]);
   const [imagesToDelete, setImagesToDelete] = useState([]);
   const [thumbnailFile, setThumbnailFile] = useState(null);
+
   useEffect(() => {
     fetchStoreDetails();
   }, []);
@@ -67,8 +110,8 @@ function EditStore() {
     }
 
     const updatedGallery = storeDetails.gallery.filter((_, index) => index !== indexToRemove);
-      setStoreDetails({ ...storeDetails, gallery: updatedGallery });
-    };
+    setStoreDetails({ ...storeDetails, gallery: updatedGallery });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -82,14 +125,14 @@ function EditStore() {
     dataToSend.append('lat', storeDetails.lat);
     dataToSend.append('lng', storeDetails.lng);
     dataToSend.append('whatsapp', storeDetails.whatsapp);
-    
+
     galleryFiles.forEach((file, index) => {
       if (file instanceof File) {
         dataToSend.append(`gallery[${index}]`, file);
       }
     });
     if (thumbnailFile) {
-        dataToSend.append('thumbnail', thumbnailFile);
+      dataToSend.append('thumbnail', thumbnailFile);
     }
     imagesToDelete.forEach((id) => {
       dataToSend.append('deletedImages[]', id);
@@ -97,7 +140,7 @@ function EditStore() {
 
     try {
       await axiosClient.post(`/updateStoreDetails/${storeId}`, dataToSend);
-      navigate(ROUTES.adminStores, {
+      navigate(ROUTES.getAdminSingleStore(storeId), {
         state: { success: 'Store updated successfully!' },
       });
     } catch (err) {
@@ -111,176 +154,193 @@ function EditStore() {
       setLoading(false);
     }
   };
+
   useEffect(() => {
     if (errorMessages.length > 0) {
       errorMessages.forEach((err) => {
-        showSnackbar(err, "error");
+        showSnackbar(err, 'error');
       });
     }
   }, [errorMessages]);
+
   return (
     <AdminLayout>
-      <div className="container-fluid dashboard-content">
+      <div
+        className="container-fluid dashboard-content"
+        style={{ background: 'var(--background-color)', minHeight: '100vh', padding: '30px 0' }}
+      >
         {loading ? (
           <Loader />
         ) : (
-          <>
-
-            <Box
-              component="form"
-              onSubmit={handleSubmit}
-              sx={{ p: 3, border: '1px solid #ddd', borderRadius: 2 }}
+          <Box
+            component="form"
+            onSubmit={handleSubmit}
+            sx={{
+              p: 4,
+              maxWidth: '820px',
+              margin: '0 auto',
+              background: '#fff',
+              borderRadius: '20px',
+              boxShadow: '2px 2px 10px #EDEDED',
+              border: '1px solid var(--soft-pink)',
+            }}
+          >
+            <Typography
+              variant="h5"
+              mb={3}
+              sx={{ fontFamily: "'Playfair Display', serif", color: 'var(--dark-text)' }}
             >
-              <Typography variant="h6" mb={2}>
-                Edit Store
-              </Typography>
+              Edit Store
+            </Typography>
 
-              <TextField
-                fullWidth
-                label="Store Name"
-                name="title"
-                value={storeDetails.title}
-                onChange={handleChange}
-                sx={{ mb: 2 }}
-              />
-              <TextField
-                fullWidth
-                label="About"
-                name="about"
-                value={storeDetails.about}
-                onChange={handleChange}
-                multiline
-                rows={4}
-                sx={{ mb: 2 }}
-              />
-              <TextField
-                fullWidth
-                label="Whatsapp (Optional)"
-                name="whatsapp"
-                value={storeDetails.whatsapp}
-                onChange={handleChange}
-                helperText="Include country code. Example: +923001234567"
-                sx={{ mb: 2 }}
-              />
-              {/* <TextField
-                fullWidth
-                label="Address"
-                name="address"
-                value={storeDetails.address}
-                onChange={handleChange}
-                sx={{ mb: 2 }}
-                disabled
-              /> */}
-              {typeof window !== "undefined" ? (
-              <LocationPicker
-                initialPosition={{ lat: storeDetails.lat, lng: storeDetails.lng }}
-                onChange={(pos) => {
-                  setStoreDetails(prev => ({
-                    ...prev,
-                    lat: pos.lat,
-                    lng: pos.lng,
-                    address: pos.address,
-                  }));
-                }}
-              />
+            <TextField
+              fullWidth
+              label="Store Name"
+              name="title"
+              value={storeDetails.title}
+              onChange={handleChange}
+              sx={{ ...textFieldSx, mb: 2 }}
+            />
+            <TextField
+              fullWidth
+              label="About"
+              name="about"
+              value={storeDetails.about}
+              onChange={handleChange}
+              multiline
+              rows={4}
+              sx={{ ...textFieldSx, mb: 2 }}
+            />
+            <TextField
+              fullWidth
+              label="Whatsapp (Optional)"
+              name="whatsapp"
+              value={storeDetails.whatsapp}
+              onChange={handleChange}
+              helperText="Include country code. Example: +923001234567"
+              sx={{ ...textFieldSx, mb: 3 }}
+            />
+
+            <Box sx={{ mb: 3 }}>
+              {typeof window !== 'undefined' ? (
+                <LocationPicker
+                  initialPosition={{ lat: storeDetails.lat, lng: storeDetails.lng }}
+                  onChange={(pos) => {
+                    setStoreDetails((prev) => ({
+                      ...prev,
+                      lat: pos.lat,
+                      lng: pos.lng,
+                      address: pos.address,
+                    }));
+                  }}
+                />
               ) : (
-        <div>Loading...</div>
-      )}
-                <Typography variant="subtitle1" sx={{ mb: 1 }}>
-                    Thumbnail Image
-                    </Typography>
-
-                    {storeDetails.thumbnail && (
-                    <Box sx={{ mb: 2 }}>
-                        <img
-                        src={`${process.env.REACT_APP_IMG_URL}${storeDetails.thumbnail}`}
-                        alt="Thumbnail"
-                        style={{
-                            width: 120,
-                            height: 120,
-                            objectFit: 'cover',
-                            borderRadius: 4,
-                            border: '1px solid #ddd'
-                        }}
-                        />
-                    </Box>
-                    )}
-
-                    <Button variant="outlined" component="label" sx={{ mb: 2 }}>
-                    Upload New Thumbnail
-                    <input
-                        type="file"
-                        hidden
-                        accept="image/*"
-                        onChange={(e) => setThumbnailFile(e.target.files[0])}
-                    />
-                    </Button>
-              {/* Existing Gallery */}
-              <Typography variant="subtitle1" sx={{ mb: 1 }}>
-                Existing Gallery Images
-              </Typography>
-              {storeDetails.gallery?.length > 0 ? (
-                <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', mb: 2 }}>
-                  {storeDetails.gallery.map((img, idx) => (
-                    <Box
-                      key={img.id || idx}
-                      sx={{ position: 'relative', width: 100, height: 100 }}
-                    >
-                      <img
-                        src={`${process.env.REACT_APP_IMG_URL}${img.image}`}
-                        alt={`Gallery ${idx}`}
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover',
-                          borderRadius: 4,
-                          border: '1px solid #ddd'
-                        }}
-                      />
-                      <Box
-                        onClick={() => handleRemoveGalleryImage(idx)}
-                        sx={{
-                          position: 'absolute',
-                          top: -8,
-                          right: -8,
-                          background: '#f44336',
-                          color: '#fff',
-                          width: 20,
-                          height: 20,
-                          borderRadius: '50%',
-                          fontSize: 14,
-                          fontWeight: 'bold',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          boxShadow: '0 0 4px rgba(0,0,0,0.3)'
-                        }}
-                      >
-                        ×
-                      </Box>
-                    </Box>
-                  ))}
-                </Box>
-              ) : (
-                <Typography variant="body2" sx={{ mb: 2 }}>
-                  No gallery images available.
-                </Typography>
+                <Typography sx={{ fontFamily: "'Fredoka', sans-serif" }}>Loading...</Typography>
               )}
+            </Box>
 
-              {/* Upload New Images */}
-              <Box sx={{ mb: 2, width: "100%" }}>
-                <Button variant="outlined" component="label">
-                  Upload New Gallery Images
-                  <input type="file" multiple hidden onChange={handleGalleryChange} />
-                </Button>
+            <Typography
+              variant="subtitle1"
+              sx={{ mb: 1, fontFamily: "'Playfair Display', serif", fontSize: '20px', color: 'var(--dark-text)' }}
+            >
+              Thumbnail Image
+            </Typography>
+
+            {storeDetails.thumbnail && (
+              <Box sx={{ mb: 2 }}>
+                <img
+                  src={`${process.env.REACT_APP_IMG_URL}${storeDetails.thumbnail}`}
+                  alt="Thumbnail"
+                  style={{
+                    width: 120,
+                    height: 120,
+                    objectFit: 'cover',
+                    borderRadius: 12,
+                    border: '1px solid var(--soft-pink)',
+                  }}
+                />
               </Box>
+            )}
 
-              <Button type="submit" variant="contained">
-                Update Store
+            <Button variant="outlined" component="label" sx={{ ...uploadButtonSx, mb: 3 }}>
+              Upload New Thumbnail
+              <input
+                type="file"
+                hidden
+                accept="image/*"
+                onChange={(e) => setThumbnailFile(e.target.files[0])}
+              />
+            </Button>
+
+            <Typography
+              variant="subtitle1"
+              sx={{ mb: 1, fontFamily: "'Playfair Display', serif", fontSize: '20px', color: 'var(--dark-text)' }}
+            >
+              Existing Gallery Images
+            </Typography>
+            {storeDetails.gallery?.length > 0 ? (
+              <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', mb: 3 }}>
+                {storeDetails.gallery.map((img, idx) => (
+                  <Box
+                    key={img.id || idx}
+                    sx={{ position: 'relative', width: 100, height: 100 }}
+                  >
+                    <img
+                      src={`${process.env.REACT_APP_IMG_URL}${img.image}`}
+                      alt={`Gallery ${idx}`}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        borderRadius: 12,
+                        border: '1px solid var(--soft-pink)',
+                      }}
+                    />
+                    <Box
+                      onClick={() => handleRemoveGalleryImage(idx)}
+                      sx={{
+                        position: 'absolute',
+                        top: -8,
+                        right: -8,
+                        background: 'var(--primary-color)',
+                        color: '#fff',
+                        width: 22,
+                        height: 22,
+                        borderRadius: '50%',
+                        fontSize: 14,
+                        fontWeight: 'bold',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        boxShadow: '0 0 4px rgba(0,0,0,0.3)',
+                      }}
+                    >
+                      ×
+                    </Box>
+                  </Box>
+                ))}
+              </Box>
+            ) : (
+              <Typography
+                variant="body2"
+                sx={{ mb: 3, fontFamily: "'Fredoka', sans-serif", color: 'var(--muted-text)' }}
+              >
+                No gallery images available.
+              </Typography>
+            )}
+
+            <Box sx={{ mb: 3, width: '100%' }}>
+              <Button variant="outlined" component="label" sx={uploadButtonSx}>
+                Upload New Gallery Images
+                <input type="file" multiple hidden onChange={handleGalleryChange} />
               </Button>
             </Box>
-          </>
+
+            <Button type="submit" variant="contained" sx={submitButtonSx}>
+              Update Store
+            </Button>
+          </Box>
         )}
       </div>
     </AdminLayout>

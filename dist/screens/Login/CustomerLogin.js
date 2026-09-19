@@ -257,7 +257,7 @@ function CustomerLoginPage() {
     className: "bt-auth__eyebrow"
   }, "Customers"), /*#__PURE__*/React.createElement("h1", {
     className: "bt-auth__title"
-  }, "Welcome to ", /*#__PURE__*/React.createElement("span", null, "BeautyTrafic")), /*#__PURE__*/React.createElement("p", {
+  }, "Welcome to ", /*#__PURE__*/React.createElement("span", null, "{process.env.REACT_APP_NAME}")), /*#__PURE__*/React.createElement("p", {
     className: "bt-auth__subtitle"
   }, "Create an account or log in to book and manage your appointments."), /*#__PURE__*/React.createElement("div", {
     className: "bt-auth-form"

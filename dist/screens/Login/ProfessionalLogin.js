@@ -275,7 +275,7 @@ function ProfessionalLoginPage() {
     className: "bt-auth__eyebrow"
   }, "Professionals"), /*#__PURE__*/React.createElement("h1", {
     className: "bt-auth__title"
-  }, "Welcome to ", /*#__PURE__*/React.createElement("span", null, "BeautyTrafic")), /*#__PURE__*/React.createElement("p", {
+  }, "Welcome to ", /*#__PURE__*/React.createElement("span", null, "{process.env.REACT_APP_NAME}")), /*#__PURE__*/React.createElement("p", {
     className: "bt-auth__subtitle"
   }, "Create an account or log in to manage your business."), /*#__PURE__*/React.createElement("div", {
     className: "bt-auth-form"
@@ -332,7 +332,7 @@ function ProfessionalLoginPage() {
   }, "Looking to book an appointment?", /*#__PURE__*/React.createElement(_reactRouterDom.Link, {
     to: _routes.ROUTES.customerLogin,
     className: "bt-auth-switch__link"
-  }, "Go to BeautyTrafic for customers")))), showForm === 'password' && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+  }, "Go to {process.env.REACT_APP_NAME} for customers")))), showForm === 'password' && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
     className: "bt-auth__eyebrow"
   }, "Professionals"), /*#__PURE__*/React.createElement("h1", {
     className: "bt-auth__title"

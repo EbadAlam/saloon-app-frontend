@@ -6,6 +6,7 @@ import { useAuth } from "../../../contexts/AuthContext";
 import { Link } from "react-router-dom";
 import { ROUTES } from "../../../routes";
 import { Helmet } from "react-helmet-async";
+import MembershipUsageWidget from "../MembershipUsageWidget/MembershipUsageWidget";
 
 // ---- Design tokens ----
 const C = {
@@ -242,14 +243,14 @@ function Dashboard() {
   return (
     <>
       <Helmet>
-        <title>Vendor Dashboard - Beauty Trafic</title>
+        <title>Vendor Dashboard - {process.env.REACT_APP_NAME}</title>
       </Helmet>
       <style>{fontImport}</style>
       <AdminLayout>
         {loading && <Loader />}
         <div style={S.page}>
           <div style={S.header}>
-            <p style={S.eyebrow}>Beauty Trafic · Vendor</p>
+            <p style={S.eyebrow}>{process.env.REACT_APP_NAME} · Vendor</p>
             <h1 style={S.greeting}>{greeting}, {user?.username || "there"}</h1>
             <p style={S.dateLine}>{todayLabel}</p>
           </div>
@@ -359,6 +360,7 @@ function Dashboard() {
               </div>
             </div>
           </div>
+            {/* <MembershipUsageWidget userId={user?.id} /> */}
         </div>
       </AdminLayout>
     </>

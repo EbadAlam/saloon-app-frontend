@@ -94,7 +94,7 @@ function Home() {
   return (
     <>
       <Helmet>
-        <title>Beauty Traffic</title>
+        <title>{process.env.REACT_APP_NAME}</title>
         <meta
           name="description"
           content="A place where you can find al nearby saloons and book an appointment just by sitting at home"

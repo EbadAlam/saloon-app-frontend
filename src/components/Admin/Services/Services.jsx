@@ -68,6 +68,32 @@ const S = {
     cursor: "pointer",
     fontWeight: 500,
   },
+  planBanner: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "12px",
+    padding: "12px 16px",
+    marginBottom: "16px",
+    borderRadius: "10px",
+    background: "#fdf3e2",
+    border: "1px solid #f0dba8",
+  },
+  planBannerText: {
+    fontSize: "13px",
+    color: "#6b4e12",
+    margin: 0,
+  },
+  planBannerLink: {
+    fontSize: "12px",
+    fontWeight: 600,
+    color: "#fff",
+    background: "#c08a3e",
+    padding: "6px 14px",
+    borderRadius: "999px",
+    textDecoration: "none",
+    whiteSpace: "nowrap",
+  },
   card: {
     background: "#fff",
     borderRadius: "12px",
@@ -98,11 +124,20 @@ const S = {
     fontSize: "13px",
     borderBottom: "0.5px solid #f5f4f0",
   },
+  tdMuted: {
+    padding: "12px 14px",
+    color: "#aaa",
+    fontSize: "13px",
+    borderBottom: "0.5px solid #f5f4f0",
+  },
   tdNum: {
     padding: "12px 14px",
     color: "#aaa",
     fontSize: "12px",
     borderBottom: "0.5px solid #f5f4f0",
+  },
+  rowPlanDisabled: {
+    opacity: 0.6,
   },
   badgeActive: {
     display: "inline-block",
@@ -121,6 +156,20 @@ const S = {
     fontWeight: 500,
     background: "#fcebeb",
     color: "#791f1f",
+  },
+  badgePlanLimit: {
+    display: "inline-block",
+    padding: "3px 10px",
+    borderRadius: "999px",
+    fontSize: "11px",
+    fontWeight: 500,
+    background: "#f6ebd9",
+    color: "#8a6116",
+  },
+  planLimitNote: {
+    fontSize: "11px",
+    color: "#c08a3e",
+    fontWeight: 500,
   },
   editBtn: {
     padding: "5px 14px",
@@ -231,7 +280,10 @@ function Servicespage() {
       showSnackbar(data.message || "Service saved", "success");
     } catch (error) {
       console.error("Failed to save service:", error);
-      showSnackbar("Failed to save service", "error");
+      showSnackbar(
+        error?.response?.data?.message || "Failed to save service",
+        "error"
+      );
     } finally {
       setLoading(false);
       setShowForm(false);
@@ -254,7 +306,31 @@ function Servicespage() {
     setShowForm(true);
   };
 
-  const isActive = (s) => s.status === "active" && s.is_active_by_admin == 1;
+  // A service is disabled by the membership plan when the backend has
+  // flipped is_active_by_membership to false during reconciliation —
+  // separate from the vendor's own on/off switch and from admin disable.
+  const isPlanDisabled = (s) => s.is_active_by_membership == 0;
+  const isAdminDisabled = (s) => s.is_active_by_admin != 1;
+  const isActive = (s) =>
+    s.status === "active" && s.is_active_by_admin == 1 && !isPlanDisabled(s);
+
+  const planDisabledCount = services.filter(
+    (s) => isPlanDisabled(s) && !isAdminDisabled(s)
+  ).length;
+
+  const renderStatusBadge = (s) => {
+    if (isAdminDisabled(s)) {
+      return <span style={S.badgeDisabled}>Disabled by admin</span>;
+    }
+    if (isPlanDisabled(s)) {
+      return <span style={S.badgePlanLimit}>Inactive</span>;
+    }
+    return (
+      <span style={isActive(s) ? S.badgeActive : S.badgeDisabled}>
+        {isActive(s) ? "Active" : "Inactive"}
+      </span>
+    );
+  };
 
   return (
     <AdminLayout>
@@ -283,6 +359,20 @@ function Servicespage() {
             {showForm ? "Cancel" : "+ Add Service"}
           </button>
         </div>
+
+        {planDisabledCount > 0 && (
+          <div style={S.planBanner}>
+            <p style={S.planBannerText}>
+              {planDisabledCount} service{planDisabledCount === 1 ? "" : "s"}{" "}
+              {planDisabledCount === 1 ? "is" : "are"} currently inactive due
+              to your plan's limit. Turn one on below — if you're at capacity,
+              turn off another active service first, or upgrade for more room.
+            </p>
+            <Link to={ROUTES.vendorMembership} style={S.planBannerLink}>
+              Upgrade Plan
+            </Link>
+          </div>
+        )}
 
         {showForm && (
           <div style={S.form}>
@@ -357,7 +447,7 @@ function Servicespage() {
                 </TextField>
 
                 <FormControl fullWidth size="small">
-                  <InputLabel id="gender-label">Gender</InputLabel>
+                  <InputLabel id="gender-label">Gender (Optional)</InputLabel>
                   <Select
                     labelId="gender-label"
                     value={gender}
@@ -406,7 +496,10 @@ function Servicespage() {
                 services.map((s, i) => (
                   <tr
                     key={s.id}
-                    style={{ background: i % 2 === 0 ? "#fff" : "#fafaf8" }}
+                    style={{
+                      background: i % 2 === 0 ? "#fff" : "#fafaf8",
+                      ...(isPlanDisabled(s) ? S.rowPlanDisabled : {}),
+                    }}
                   >
                     <td style={S.tdNum}>{i + 1}</td>
                     <td style={{ ...S.td, fontWeight: 500 }}>{s.title}</td>
@@ -422,23 +515,17 @@ function Servicespage() {
                         ? s.gender.charAt(0).toUpperCase() + s.gender.slice(1)
                         : "—"}
                     </td>
+                    <td style={S.td}>{renderStatusBadge(s)}</td>
                     <td style={S.td}>
-                      <span
-                        style={isActive(s) ? S.badgeActive : S.badgeDisabled}
-                      >
-                        {s.status === "active" && s.is_active_by_admin == 1
-                          ? "Active"
-                          : s.is_active_by_admin != 1
-                            ? "Disabled by admin"
-                            : "Inactive"}
-                      </span>
-                    </td>
-                    <td style={S.td}>
-                      {s.is_active_by_admin == 1 && (
+                      {isAdminDisabled(s) ? null : (
                         <ActiveDeactiveSwitch
                           id={s.id}
                           apiUrl="/updateServicesStatus"
-                          status={s.status}
+                          status={
+                            s.status === "active" && !isPlanDisabled(s)
+                              ? "active"
+                              : "inactive"
+                          }
                           onStatusChange={handleStatusChange}
                         />
                       )}

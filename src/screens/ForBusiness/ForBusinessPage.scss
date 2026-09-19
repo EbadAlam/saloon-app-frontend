@@ -1,0 +1,344 @@
+.forBusinessPage {
+  background: var(--background-color);
+  color: var(--dark-text);
+
+  .fb-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-inline: 24px;
+  }
+
+  // ---- Hero ----
+  .fb-hero {
+    padding-block: 90px 70px;
+
+    .fb-hero-grid {
+      display: flex;
+      align-items: flex-start;
+      gap: 60px;
+
+      @media (max-width: 960px) {
+        flex-direction: column;
+      }
+    }
+
+    .fb-hero-copy {
+      width: 44%;
+      @media (max-width: 960px) {
+        width: 100%;
+      }
+    }
+
+    .fb-eyebrow {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      color: var(--secondary-color);
+      font-weight: 500;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--luxury-gold);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      line-height: 1.12;
+      font-weight: 600;
+      margin: 0 0 22px;
+      color: var(--dark-text);
+
+      @media (max-width: 600px) {
+        font-size: 36px;
+      }
+    }
+
+    p.fb-lede {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 300;
+      font-size: 19px;
+      line-height: 1.6;
+      color: var(--muted-text);
+      max-width: 46ch;
+      margin-bottom: 34px;
+    }
+
+    .fb-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+
+      a.fb-primary-btn {
+        font-family: 'Fredoka', sans-serif;
+        font-weight: 500;
+        font-size: 16px;
+        background: var(--dark-text);
+        color: #fff;
+        padding: 14px 30px;
+        border-radius: 6px;
+        text-decoration: none;
+        display: inline-block;
+        transition: background 0.25s ease;
+
+        &:hover {
+          background: #171825;
+        }
+      }
+
+      .fb-secondary-link {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 15px;
+        color: var(--dark-text);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 0;
+      }
+    }
+
+    // Annotated screenshot
+    .fb-hero-visual {
+      position: relative;
+      width: 56%;
+
+      @media (max-width: 960px) {
+        width: 100%;
+      }
+
+      img {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid #e7ded1;
+        box-shadow: 0 20px 50px -20px rgba(43, 45, 66, 0.25);
+        display: block;
+      }
+
+      .fb-callout {
+        position: absolute;
+        background: #fff;
+        border: 1px solid #e7ded1;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--dark-text);
+        box-shadow: 0 8px 20px -8px rgba(43, 45, 66, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        &::before {
+          content: '';
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--primary-color);
+          flex-shrink: 0;
+        }
+
+        &.fb-callout-1 {
+          top: 8%;
+          left: -8%;
+          @media (max-width: 960px) {
+            left: 4%;
+          }
+        }
+
+        &.fb-callout-2 {
+          bottom: 14%;
+          right: -6%;
+          @media (max-width: 960px) {
+            right: 4%;
+          }
+        }
+      }
+    }
+  }
+
+  // ---- Spec-sheet feature list (no cards, no icon boxes) ----
+  .fb-features {
+    padding-block: 70px;
+    border-top: 1px solid #e7ded1;
+
+    .fb-features-head {
+      max-width: 46ch;
+      margin-bottom: 50px;
+
+      h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 34px;
+        margin: 0 0 12px;
+        color: var(--dark-text);
+      }
+
+      p {
+        font-family: 'Fredoka', sans-serif;
+        font-weight: 300;
+        color: var(--muted-text);
+        font-size: 17px;
+      }
+    }
+
+    .fb-feature-row {
+      display: flex;
+      gap: 40px;
+      padding-block: 28px;
+      border-top: 1px solid #e7ded1;
+
+      &:last-child {
+        border-bottom: 1px solid #e7ded1;
+      }
+
+      @media (max-width: 700px) {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .fb-feature-label {
+        width: 30%;
+        font-family: 'Playfair Display', serif;
+        font-size: 22px;
+        color: var(--dark-text);
+        flex-shrink: 0;
+
+        @media (max-width: 700px) {
+          width: 100%;
+        }
+      }
+
+      .fb-feature-desc {
+        font-family: 'Fredoka', sans-serif;
+        font-weight: 300;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--muted-text);
+        max-width: 56ch;
+      }
+    }
+  }
+
+  // ---- Pull-quote testimonial ----
+  .fb-quote-section {
+    background: var(--dark-text);
+    padding-block: 90px;
+
+    .fb-quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 90px;
+      color: var(--luxury-gold);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 32px;
+      line-height: 1.4;
+      color: #fff;
+      max-width: 800px;
+      margin: 0 0 26px;
+
+      @media (max-width: 700px) {
+        font-size: 24px;
+      }
+    }
+
+    .fb-quote-attribution {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      color: #ffffffb3;
+
+      strong {
+        color: #fff;
+        font-weight: 600;
+      }
+    }
+  }
+
+  // ---- Stat strip ----
+  .fb-stats {
+    padding-block: 60px;
+    border-bottom: 1px solid #e7ded1;
+
+    .fb-stats-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .fb-stat {
+      flex: 1;
+      min-width: 140px;
+      padding-right: 30px;
+      border-right: 1px solid #e7ded1;
+
+      &:last-child {
+        border-right: none;
+      }
+
+      @media (max-width: 700px) {
+        border-right: none;
+        border-bottom: 1px solid #e7ded1;
+        padding-bottom: 20px;
+      }
+
+      .fb-stat-number {
+        font-family: 'Playfair Display', serif;
+        font-size: 40px;
+        color: var(--dark-text);
+        display: block;
+      }
+
+      .fb-stat-label {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 14px;
+        color: var(--muted-text);
+        margin-top: 4px;
+      }
+    }
+  }
+
+  // ---- Close ----
+  .fb-close {
+    padding-block: 90px;
+    text-align: left;
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      max-width: 18ch;
+      margin: 0 0 20px;
+      color: var(--dark-text);
+    }
+
+    a.fb-primary-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      background: var(--dark-text);
+      color: #fff;
+      padding: 14px 30px;
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-block;
+      margin-right: 20px;
+
+      &:hover {
+        background: #171825;
+      }
+    }
+
+    .fb-close-link {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      color: var(--dark-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}

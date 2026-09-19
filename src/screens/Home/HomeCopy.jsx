@@ -117,7 +117,7 @@ function Home() {
   return (
     <>
       <Helmet>
-        <title>Beauty Traffic</title>
+        <title>{process.env.REACT_APP_NAME}</title>
         <meta
           name="description"
           content="A place where you can find al nearby saloons and book an appointment just by sitting at home"
@@ -243,7 +243,7 @@ function Home() {
                     fontSize: "32px",
                   }}
                 >
-                  New to BeautyTrafic
+                  New to {process.env.REACT_APP_NAME}
                 </Typography>
                 <Box className="slider">
                   <Carousel stores={stores.new} />
@@ -284,8 +284,8 @@ function Home() {
                       </Box>
                     </Box>
                     <Box className="download_heading">
-                      <Typography variant="h1">Download the Beauty trafic app...</Typography>
-                      <Typography variant="h3">Book unforgettable beauty and wellness experiences with the BeautyTrafic mobile app</Typography>
+                      <Typography variant="h1">Download the {process.env.REACT_APP_NAME} app...</Typography>
+                      <Typography variant="h3">Book unforgettable beauty and wellness experiences with the {process.env.REACT_APP_NAME} mobile app</Typography>
                     </Box>
                     <Box
                       className="get_app_btn mt-5"
@@ -697,7 +697,7 @@ function Home() {
               1 Billion+
             </Typography>
             <Typography variant="h3">
-              Appointments booked on beauty trafic
+              Appointments booked on {process.env.REACT_APP_NAME}
             </Typography>
             <Box className="count_info mt-5">
               <Box className="partners">
@@ -706,7 +706,7 @@ function Home() {
               </Box>
               <Box className="partners">
                 <Typography variant="h2">110+ countries</Typography>
-                <Typography variant="h3">using BeautyTrafic</Typography>
+                <Typography variant="h3">using {process.env.REACT_APP_NAME}</Typography>
               </Box>
               <Box className="partners">
                 <Typography variant="h2">350,000+</Typography>
@@ -717,7 +717,7 @@ function Home() {
               <Box className="container">
                 <Box className="content">
                   <Typography variant="h1">
-                    Beauty trafic for Business
+                    {process.env.REACT_APP_NAME} for Business
                   </Typography>
                   <Typography variant="h2">
                     Boost your salon or spa business for free with the world’s

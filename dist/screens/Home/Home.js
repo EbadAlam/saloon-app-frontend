@@ -96,7 +96,7 @@ function Home() {
     setVisibleCount(prev => prev + 12);
   };
   const visibleCategories = categories.slice(0, visibleCount);
-  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "Beauty Traffic"), /*#__PURE__*/_react.default.createElement("meta", {
+  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "{process.env.REACT_APP_NAME}"), /*#__PURE__*/_react.default.createElement("meta", {
     name: "description",
     content: "A place where you can find al nearby saloons and book an appointment just by sitting at home"
   })), loading ? /*#__PURE__*/_react.default.createElement(_SkeletonHome.default, null) : /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_material.Box, {
@@ -294,7 +294,7 @@ function Home() {
     className: "count"
   }, "1 Billion+"), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h3"
-  }, "Appointments booked on beauty trafic"), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, "Appointments booked on {process.env.REACT_APP_NAME}"), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "count_info mt-5"
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "partners"
@@ -308,7 +308,7 @@ function Home() {
     variant: "h2"
   }, "110+ countries"), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h3"
-  }, "using BeautyTrafic")), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, "using {process.env.REACT_APP_NAME}")), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "partners"
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h2"
@@ -322,7 +322,7 @@ function Home() {
     className: "content"
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h1"
-  }, "Beauty trafic for Business"), /*#__PURE__*/_react.default.createElement(_material.Typography, {
+  }, "{process.env.REACT_APP_NAME} for Business"), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h2"
   }, "Boost your salon or spa business for free with the world\u2019s leading booking platform \u2014 rated No. 1 by industry experts."), /*#__PURE__*/_react.default.createElement(_material.Button, {
     sx: {

@@ -11,7 +11,7 @@ function StatusPage() {
                     <CheckIcon />
                 </Box>
                 <Typography variant='h2'>
-                    BeautyTrafic Services Are Operating - No Issues 
+                    {process.env.REACT_APP_NAME} Services Are Operating - No Issues 
                 </Typography>
             </Box>
             <Box className="detail_mess">
@@ -20,7 +20,7 @@ function StatusPage() {
                         <CheckIcon />
                     </Box>
                     <Box className="mess">
-                        <Typography variant='h2'>BeautyTrafic for Businesses</Typography>
+                        <Typography variant='h2'>{process.env.REACT_APP_NAME} for Businesses</Typography>
                         <Typography variant='body1'>Calendar, booking, client management and point of sale</Typography>
                     </Box>
                     <Box className="issue">
@@ -45,7 +45,7 @@ function StatusPage() {
                     </Box>
                     <Box className="mess">
                         <Typography variant='h2'>Marketplace</Typography>
-                        <Typography variant='body1'>Online booking through your website, social pages and the Beautytrafic app</Typography>
+                        <Typography variant='body1'>Online booking through your website, social pages and the {process.env.REACT_APP_NAME} app</Typography>
                     </Box>
                     <Box className="issue">
                         <Typography variant='body1'>No Issues</Typography>

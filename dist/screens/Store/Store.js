@@ -193,7 +193,7 @@ function StorePage(_ref) {
       try {
         await navigator.share({
           title: (storeDetails === null || storeDetails === void 0 ? void 0 : storeDetails.title) || "Check this out",
-          text: "Check out ".concat(storeDetails === null || storeDetails === void 0 ? void 0 : storeDetails.title, " on BeautyTrafic"),
+          text: "Check out ".concat(storeDetails === null || storeDetails === void 0 ? void 0 : storeDetails.title, " on {process.env.REACT_APP_NAME}"),
           url: storeUrl
         });
       } catch (err) {
@@ -296,9 +296,9 @@ function StorePage(_ref) {
     TileLayer,
     Marker
   } = MapComponents;
-  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, storeDetails ? "".concat(storeDetails.title, " - BeautyTrafic") : "BeautyTrafic"), /*#__PURE__*/_react.default.createElement("meta", {
+  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, storeDetails ? "".concat(storeDetails.title, " - {process.env.REACT_APP_NAME}") : "{process.env.REACT_APP_NAME}"), /*#__PURE__*/_react.default.createElement("meta", {
     name: "description",
-    content: storeDetails ? storeDetails.about : "Discover top salons on BeautyTrafic"
+    content: storeDetails ? storeDetails.about : "Discover top salons on {process.env.REACT_APP_NAME}"
   })), loading || !storeDetails ? /*#__PURE__*/_react.default.createElement(_material.Box, null, /*#__PURE__*/_react.default.createElement("div", {
     className: "container",
     style: {

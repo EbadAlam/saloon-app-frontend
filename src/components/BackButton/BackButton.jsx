@@ -1,7 +1,5 @@
-// src/components/BackButton.jsx
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Button } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 function BackButton({ fallback = '/' }) {
@@ -16,15 +14,27 @@ function BackButton({ fallback = '/' }) {
   };
 
   return (
-    <Button
-      variant="contained"
-      startIcon={<ArrowBackIcon />}
-      onClick={handleClick}
-      sx={{background:'#333333'}}
-    >
+      <button style={S.backBtn} onClick={handleClick}>
+        <ArrowBackIcon />
       Back
-    </Button>
+      </button>
   );
 }
 
 export default BackButton;
+
+const S = {
+  backBtn: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    padding: "8px 18px",
+    borderRadius: "8px",
+    background: "#1a1a2e",
+    color: "#fff",
+    border: "none",
+    fontSize: "13px",
+    cursor: "pointer",
+    fontWeight: 500,
+  },
+}

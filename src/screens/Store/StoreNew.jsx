@@ -212,15 +212,15 @@ function StorePage({ initialData }) {
       <Helmet>
         <title>
           {storeDetails
-            ? `${storeDetails.title} - BeautyTrafic`
-            : "BeautyTrafic"}
+            ? `${storeDetails.title} - {process.env.REACT_APP_NAME}`
+            : "{process.env.REACT_APP_NAME}"}
         </title>
         <meta
           name="description"
           content={
             storeDetails
               ? storeDetails.about
-              : "Discover top salons on BeautyTrafic"
+              : "Discover top salons on {process.env.REACT_APP_NAME}"
           }
         />
       </Helmet>

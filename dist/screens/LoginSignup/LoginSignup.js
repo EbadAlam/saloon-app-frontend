@@ -38,7 +38,7 @@ function LoginSignupPage() {
       replace: true
     });
   }
-  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "Beauty Traffic login page")), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "{process.env.REACT_APP_NAME} login page")), /*#__PURE__*/_react.default.createElement(_material.Box, {
     display: "flex",
     sx: {
       height: "100vh",
@@ -92,7 +92,7 @@ function LoginSignupPage() {
       fontSize: "18px",
       margin: "0"
     }
-  }, "BeautyTrafic For Customers"), /*#__PURE__*/_react.default.createElement("p", {
+  }, "{process.env.REACT_APP_NAME} For Customers"), /*#__PURE__*/_react.default.createElement("p", {
     style: {
       color: "#33333378",
       fontSize: "18px",
@@ -127,7 +127,7 @@ function LoginSignupPage() {
       fontSize: "18px",
       margin: "0"
     }
-  }, "BeautyTrafic For Professionals"), /*#__PURE__*/_react.default.createElement("p", {
+  }, "{process.env.REACT_APP_NAME} For Professionals"), /*#__PURE__*/_react.default.createElement("p", {
     style: {
       color: "#33333378",
       fontSize: "18px",

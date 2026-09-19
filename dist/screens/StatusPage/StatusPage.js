@@ -19,7 +19,7 @@ function StatusPage() {
     className: "icon"
   }, /*#__PURE__*/_react.default.createElement(_Check.default, null)), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h2"
-  }, "BeautyTrafic Services Are Operating - No Issues")), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, "{process.env.REACT_APP_NAME} Services Are Operating - No Issues")), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "detail_mess"
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "single_detail_mess"
@@ -29,7 +29,7 @@ function StatusPage() {
     className: "mess"
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h2"
-  }, "BeautyTrafic for Businesses"), /*#__PURE__*/_react.default.createElement(_material.Typography, {
+  }, "{process.env.REACT_APP_NAME} for Businesses"), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "body1"
   }, "Calendar, booking, client management and point of sale")), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "issue"
@@ -59,7 +59,7 @@ function StatusPage() {
     variant: "h2"
   }, "Marketplace"), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "body1"
-  }, "Online booking through your website, social pages and the Beautytrafic app")), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, "Online booking through your website, social pages and the {process.env.REACT_APP_NAME} app")), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "issue"
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "body1"

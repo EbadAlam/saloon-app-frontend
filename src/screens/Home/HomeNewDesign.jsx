@@ -111,7 +111,7 @@ function Home() {
   return (
     <>
       <Helmet>
-        <title>Beauty Traffic</title>
+        <title>{process.env.REACT_APP_NAME}</title>
         <meta
           name="description"
           content="A place where you can find al nearby saloons and book an appointment just by sitting at home"
@@ -278,7 +278,7 @@ function Home() {
                     fontSize: "32px",
                   }}
                 >
-                  New to BeautyTrafic
+                  New to {process.env.REACT_APP_NAME}
                 </Typography>
                 <Box className="slider">
                   <Carousel stores={stores.new} />

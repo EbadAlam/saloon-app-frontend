@@ -1,0 +1,326 @@
+    .bt-setup {
+        --bt-cream: #FFF8F0;
+        --bt-paper: #FFFFFF;
+        --bt-ink: #2B2320;
+        --bt-ink-soft: rgba(43, 35, 32, 0.56);
+        --bt-plum: #4E2E45;
+        --bt-plum-soft: rgba(78, 46, 69, 0.08);
+        --bt-rose: #C97B84;
+        --bt-rose-soft: rgba(201, 123, 132, 0.14);
+        --bt-line: #E7DACB;
+
+        min-height: 100vh;
+        background: var(--bt-cream);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--bt-ink);
+        padding: 40px 24px 64px;
+        display: flex;
+        justify-content: center;
+
+        &__shell {
+            width: 100%;
+            max-width: 560px;
+            z-index: 1;
+        }
+
+        &__topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+
+        &__back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--bt-line);
+            background: var(--bt-paper);
+            color: var(--bt-ink);
+            cursor: pointer;
+            transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+
+            &:hover {
+                background: var(--bt-plum-soft);
+                border-color: var(--bt-plum);
+                transform: translateX(-2px);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--bt-plum);
+                outline-offset: 2px;
+            }
+        }
+
+        &__progress {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        &__progress-track {
+            flex: 1;
+            height: 4px;
+            border-radius: 2px;
+            background: var(--bt-line);
+            overflow: hidden;
+        }
+
+        &__progress-fill {
+            height: 100%;
+            background: var(--bt-plum);
+            border-radius: 2px;
+            transition: width 0.25s ease;
+        }
+
+        &__progress-label {
+            flex-shrink: 0;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--bt-ink-soft);
+            letter-spacing: 0.02em;
+        }
+
+        &__content {
+            width: 100%;
+        }
+    }
+
+    .bt-setup-panel {
+        width: 100%;
+
+        &__eyebrow {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--bt-rose);
+            margin-bottom: 14px;
+        }
+
+        &__title {
+            font-family: "Fraunces", Georgia, serif;
+            font-weight: 500;
+            font-size: clamp(28px, 4.5vw, 38px);
+            line-height: 1.16;
+            margin: 0 0 12px;
+            color: var(--bt-plum);
+
+            span {
+                font-style: italic;
+                color: var(--bt-ink);
+            }
+        }
+
+        &__subtitle {
+            font-size: 15px;
+            color: var(--bt-ink-soft);
+            margin: 0 0 32px;
+        }
+
+        &--wide {
+            max-width: 100%;
+        }
+    }
+
+    .bt-setup-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--bt-ink);
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--bt-line);
+            background: var(--bt-paper);
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--bt-ink);
+            transition: border-color 0.18s ease;
+
+            &::placeholder {
+                color: rgba(43, 35, 32, 0.32);
+            }
+
+            &:hover {
+                border-color: var(--bt-plum);
+            }
+
+            &:focus {
+                outline: none;
+                border-color: var(--bt-plum);
+                box-shadow: 0 0 0 3px var(--bt-plum-soft);
+            }
+        }
+    }
+
+    .bt-setup-options {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+
+        &--compact {
+            gap: 10px;
+        }
+    }
+
+    .bt-setup-option {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        border: 1px solid var(--bt-line);
+        border-radius: 14px;
+        background: var(--bt-paper);
+        cursor: pointer;
+        transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+            padding: 18px 20px;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        &__icon {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bt-plum-soft);
+            color: var(--bt-plum);
+        }
+
+        &__label {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--bt-ink);
+        }
+
+        &:hover {
+            border-color: var(--bt-plum);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px -18px rgba(43, 35, 32, 0.35);
+        }
+
+        &.active {
+            border-color: var(--bt-plum);
+            background: var(--bt-plum-soft);
+
+            .bt-setup-option__icon {
+                background: var(--bt-plum);
+                color: var(--bt-paper);
+            }
+        }
+
+        &--pill {
+            label {
+                padding: 14px 20px;
+            }
+
+            .bt-setup-option__label {
+                font-weight: 600;
+            }
+        }
+    }
+
+    .bt-setup-map {
+        width: 100%;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--bt-line);
+    }
+
+    .bt-setup-success {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(43, 35, 32, 0.45);
+        backdrop-filter: blur(2px);
+
+        &__card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--bt-paper);
+            border-radius: 20px;
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 24px 48px -24px rgba(43, 35, 32, 0.45);
+            gap: 10pX;
+        }
+
+        &__icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--bt-plum);
+            color: var(--bt-paper);
+            // margin-bottom: 20px;
+
+            svg {
+                font-size: 28px;
+            }
+        }
+
+        &__title {
+            font-family: "Fraunces", Georgia, serif;
+            font-weight: 500;
+            font-size: 24px;
+            color: var(--bt-plum);
+            margin: 0 0 8px;
+        }
+
+        &__subtitle {
+            font-size: 14px;
+            color: var(--bt-ink-soft);
+            margin: 0 0 24px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .bt-setup {
+            padding: 24px 16px 48px;
+        }
+
+        .bt-setup-option label {
+            padding: 14px 16px;
+        }
+    }
+    .bt-setup-success__title{
+        font-size: 30px !important; 
+    }

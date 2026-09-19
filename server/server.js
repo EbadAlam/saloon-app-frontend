@@ -1,11 +1,5 @@
 
 require("ignore-styles");
-// require("@babel/register")({
-//   extensions: [".js", ".jsx"],
-//   ignore: [/node_modules/],
-//   presets: ["@babel/preset-env", "@babel/preset-react"],
-// });
-// require('dotenv').config();
 const express = require("express");
 const fs = require("fs");
 const path = require("path");
@@ -143,4 +137,3 @@ app.get(/^\/.*$/, (req, res) => {
 app.listen(PORT, () => {
   console.log(`✅ SSR server running`);
 });
-// module.exports = app;

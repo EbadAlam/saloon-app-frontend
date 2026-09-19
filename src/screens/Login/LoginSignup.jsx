@@ -38,7 +38,7 @@ function LoginSignupPage() {
   return (
     <>
       <Helmet>
-        <title>Beauty Traffic login page</title>
+        <title>{process.env.REACT_APP_NAME} login page</title>
       </Helmet>
 
       <Box className="bt-auth">
@@ -51,7 +51,7 @@ function LoginSignupPage() {
           <h1 className="bt-auth__title">
             Book it. <span>Or run it.</span>
           </h1>
-          <p className="bt-auth__subtitle">Choose how you'll use BeautyTrafic</p>
+          <p className="bt-auth__subtitle">Choose how you'll use {process.env.REACT_APP_NAME}</p>
 
           <div className="bt-auth__options">
             <Link

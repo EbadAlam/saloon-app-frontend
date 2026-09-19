@@ -71,7 +71,7 @@ function BlogDetails() {
     className: "blog_footer"
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "body1"
-  }, "Not signed up to BeautyTrafic yet? Check out what the", " ", /*#__PURE__*/_react.default.createElement("span", {
+  }, "Not signed up to {process.env.REACT_APP_NAME} yet? Check out what the", " ", /*#__PURE__*/_react.default.createElement("span", {
     style: {
       color: '#D8A7B1'
     }

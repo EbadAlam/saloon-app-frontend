@@ -213,6 +213,17 @@ function SortableRow({ category, index, pageOffset, onEdit }) {
         />
       </td>
       <td style={S.tdNum}>{pageOffset + index + 1}</td>
+      <td style={S.td}>
+        {category.thumbnail ? (
+          <img
+            src={`${process.env.REACT_APP_LARAVEL_BASE_URL}/storage/${category.thumbnail}`}
+            alt={category.title}
+            style={{ width: 36, height: 36, borderRadius: 8, objectFit: "cover" }}
+          />
+        ) : (
+          <span style={{ fontSize: 12, color: "#bbb" }}>—</span>
+        )}
+      </td>
       <td style={{ ...S.td, fontWeight: 500 }}>{category.title}</td>
       <td style={S.td}>{category.services_count ?? 0}</td>
       <td style={S.td}>
@@ -229,7 +240,10 @@ function SortableRow({ category, index, pageOffset, onEdit }) {
         />
       </td>
       <td style={S.td}>
-        <button style={S.editBtn} onClick={() => onEdit(category.id, category.title)}>
+        <button
+          style={S.editBtn}
+          onClick={() => onEdit(category.id, category.title, category.thumbnail)}
+        >
           Edit
         </button>
       </td>
@@ -250,6 +264,7 @@ function MasterCategoriesPage() {
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState("");
   const [thumbnail, setThumbnail] = useState();
+  const [existingThumbnail, setExistingThumbnail] = useState("");
   const [categoryId, setCategoryId] = useState("");
   const location = useLocation();
   const [highlightId, setHighlightId] = useState(
@@ -304,6 +319,7 @@ function MasterCategoriesPage() {
     setTitle("");
     setCategoryId("");
     setThumbnail(null);
+    setExistingThumbnail("");
     setShowForm((prev) => !prev);
   };
 
@@ -324,6 +340,7 @@ function MasterCategoriesPage() {
       fetchCategories(pagination.current_page);
       setTitle("");
       setThumbnail(null);
+      setExistingThumbnail("");
     } catch (error) {
       console.error("Failed to add/edit category:", error);
       showSnackbar("Failed to save category", "error");
@@ -349,9 +366,11 @@ function MasterCategoriesPage() {
     }
   }, [highlightId, loading, categories]);
 
-  const handleToggleEditForm = (id, title) => {
+  const handleToggleEditForm = (id, title, thumbnailPath) => {
     setCategoryId(id);
     setTitle(title);
+    setThumbnail(null);
+    setExistingThumbnail(thumbnailPath || "");
     setShowForm(true);
   };
 
@@ -500,7 +519,24 @@ function MasterCategoriesPage() {
                     onChange={(e) => setThumbnail(e.target.files[0])}
                   />
                 </label>
-                {thumbnail && <span style={S.fileName}>Selected: {thumbnail.name}</span>}
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
+                {thumbnail ? (
+                  <>
+                    <img
+                      src={URL.createObjectURL(thumbnail)}
+                      alt="New thumbnail"
+                      style={{ width: 40, height: 40, borderRadius: 8, objectFit: "cover" }}
+                    />
+                    <span style={S.fileName}>Selected: {thumbnail.name}</span>
+                  </>
+                ) : existingThumbnail ? (
+                  <img
+                    src={`${process.env.REACT_APP_LARAVEL_BASE_URL}/storage/${existingThumbnail}`}
+                    alt="Current thumbnail"
+                    style={{ width: 40, height: 40, borderRadius: 8, objectFit: "cover" }}
+                  />
+                ) : null}
               </div>
               <button type="submit" style={S.saveBtn}>
                 {categoryId ? "Update Category" : "Add Category"}
@@ -518,6 +554,7 @@ function MasterCategoriesPage() {
                   <input type="checkbox" checked={selectAll} onChange={handleSelectAll} />
                 </th>
                 <th style={S.th}>#</th>
+                <th style={S.th}>Image</th>
                 <th style={S.th}>Title</th>
                 <th style={S.th}>Services Associated</th>
                 <th style={S.th}>Status</th>
@@ -557,7 +594,7 @@ function MasterCategoriesPage() {
               ) : (
                 <tr>
                   <td
-                    colSpan={9}
+                    colSpan={10}
                     style={{ ...S.td, textAlign: "center", color: "#aaa", padding: "32px" }}
                   >
                     No Categories

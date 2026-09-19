@@ -93,7 +93,7 @@ function Home() {
   return (
     <>
       <Helmet>
-        <title>Beauty Traffic</title>
+        <title>{process.env.REACT_APP_NAME}</title>
         <meta
           name="description"
           content="A place where you can find al nearby saloons and book an appointment just by sitting at home"
@@ -388,7 +388,7 @@ function Home() {
               1 Billion+
             </Typography>
             <Typography variant="h3">
-              Appointments booked on beauty trafic
+              Appointments booked on {process.env.REACT_APP_NAME}
             </Typography>
             <Box className="count_info mt-5">
               <Box className="partners">
@@ -397,7 +397,7 @@ function Home() {
               </Box>
               <Box className="partners">
                 <Typography variant="h2">110+ countries</Typography>
-                <Typography variant="h3">using BeautyTrafic</Typography>
+                <Typography variant="h3">using {process.env.REACT_APP_NAME}</Typography>
               </Box>
               <Box className="partners">
                 <Typography variant="h2">350,000+</Typography>
@@ -408,7 +408,7 @@ function Home() {
               <Box className="container">
                 <Box className="content">
                   <Typography variant="h1">
-                    Beauty trafic for Business
+                    {process.env.REACT_APP_NAME} for Business
                   </Typography>
                   <Typography variant="h2">
                     Boost your salon or spa business for free with the world’s

@@ -27,7 +27,7 @@ import LoginModal from "../../components/LoginModal/LoginModal";
 import { useSnackbar } from "../../contexts/SnackBarContext";
 import BookingConfirmModal from "../../components/BookingConfirmModal/BookingConfirmModal";
 import ScrollContainer from "react-indiana-drag-scroll";
-
+import './BookingPage.scss'
 function BookingPage() {
   const { state } = useLocation();
   const { slug } = useParams();
@@ -123,8 +123,6 @@ function BookingPage() {
   const navigate = useNavigate();
   const handleClick = () => {
     if (step > 1) {
-      // Bundles skip the Professionals step (step 2), so going back from
-      // Time (step 3) should return to Services (step 1), not step 2.
       const prevStep = step === 3 && isBundleBooking ? 1 : step - 1;
       setStep(prevStep);
       setIndWorker(false);
@@ -144,7 +142,6 @@ function BookingPage() {
     }
   };
   const goToNextStep = () => {
-    // Bundles skip the Professionals step entirely.
     const nextStep = step === 1 && isBundleBooking ? 3 : step + 1;
     setStep(nextStep);
     setIndWorker(false);
@@ -513,7 +510,7 @@ function BookingPage() {
     return <Loader />;
   }
   return (
-    <>
+    <div className="bookingPageNew">
       <Box sx={{ paddingBlock: "20px", minHeight: "100vh" }}>
         <Box sx={{ maxWidth: "1300px", margin: "0 auto" }}>
           <Box>
@@ -746,7 +743,12 @@ function BookingPage() {
                             >
                               <h3 className="category-title">{cat.title}</h3>
                               {servicesInCategory
-                                .filter((s) => s.status == "active")
+                                .filter(
+                                  (s) =>
+                                    s.status == "active" &&
+                                    s.is_active_by_admin == 1 &&
+                                    s.is_active_by_membership != 0,
+                                )
                                 .map((singleSer, index) => (
                                   <label
                                     htmlFor={`book_checkbox_${singleSer.id}`}
@@ -759,10 +761,12 @@ function BookingPage() {
                                       <p className="price">
                                         {singleSer.currency} {singleSer.price}
                                       </p>
-                                      <p className="gender">
-                                        {singleSer.gender &&
-                                          `Only for ${singleSer.gender}`}
+                                      {singleSer.gender && (
+
+                                        <p className="gender">
+                                        Only for {singleSer.gender}
                                       </p>
+                                      )}
                                     </div>
                                     <div className="book_btn">
                                       <Checkbox
@@ -1404,7 +1408,7 @@ function BookingPage() {
           )}
         </Box>
       </Box>
-    </>
+    </div>
   );
 }
 

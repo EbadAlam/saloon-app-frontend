@@ -1,13 +1,11 @@
-import { Box, Button, Typography } from "@mui/material";
 import React from "react";
 import { Link } from "react-router-dom";
 import { ROUTES } from "../../routes";
-import StarRating from "../StarRating/StarRating";
-import LocationPinIcon from "@mui/icons-material/LocationPin";
 import StarIcon from "@mui/icons-material/Star";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import "./StoreCard.scss";
 function StoreCard({ storeDetails }) {
+  // console.log('storeDetails: ',storeDetails);
   const calculateAverageRating = (reviews = []) => {
     const total = reviews.reduce(
       (sum, r) => sum + parseFloat(r.rating || 0),
@@ -15,7 +13,20 @@ function StoreCard({ storeDetails }) {
     );
     return reviews.length > 0 ? (total / reviews.length).toFixed(1) : "0";
   };
+  const getStartingPrice = (services = [], bundles = []) => {
+    const prices = [
+      ...services.map((s) => parseFloat(s.price || 0)),
+      ...bundles.map((b) => parseFloat(b.price || 0)),
+    ].filter((p) => p > 0);
+
+    return prices.length > 0 ? Math.min(...prices) : "0";
+  };
+
   const averageRating = calculateAverageRating(storeDetails.reviews);
+  const startingPrice = getStartingPrice(
+    storeDetails.services,
+    storeDetails.bundles,
+  );
   // console.log('averageRating: ',storeDetails.title,averageRating);
   return (
     <div className="store-card">
@@ -63,7 +74,7 @@ function StoreCard({ storeDetails }) {
           <div className="start-from">
             <p>
               starting from <br />
-              <span>PKR 50</span>
+              <span>PKR {startingPrice}</span>
             </p>
           </div>
           <div className="book-now">

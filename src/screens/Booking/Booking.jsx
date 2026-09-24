@@ -396,6 +396,7 @@ function BookingPage() {
       setThankyou(true);
     } catch (err) {
       console.error("error adding booking ", err);
+      showSnackbar(err.response?.data?.message || "Booking failed", "error");
     } finally {
       setLoading(false);
       // navigate(ROUTES.userAppointment, { state: { successMessage: 'Booked successfully!' } });

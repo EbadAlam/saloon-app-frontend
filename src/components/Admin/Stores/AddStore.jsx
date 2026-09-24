@@ -4,8 +4,6 @@ import {
   TextField,
   Button,
   Typography,
-  Paper,
-  Alert,
   MenuItem,
 } from "@mui/material";
 import AdminLayout from "../Layout/Layout";
@@ -17,6 +15,66 @@ import LocationPicker from "../../LocationPicker/LocationPicker";
 import { ROUTES } from "../../../routes";
 import { useSnackbar } from "../../../contexts/SnackBarContext";
 
+const S = {
+  page: { padding: "24px", background: "#f5f4f0", minHeight: "100vh" },
+  header: { marginBottom: "24px" },
+  title: { fontSize: "20px", fontWeight: 600, color: "#1a1a2e", margin: 0 },
+  card: {
+    background: "#fff",
+    borderRadius: "12px",
+    border: "0.5px solid #e0dfd8",
+    padding: "24px",
+    maxWidth: "620px",
+  },
+  input: {
+    "& .MuiOutlinedInput-root": {
+      borderRadius: "8px",
+      background: "#fff",
+      "& fieldset": { borderColor: "#e0dfd8" },
+      "&:hover fieldset": { borderColor: "#1a1a2e" },
+      "&.Mui-focused fieldset": { borderColor: "#1a1a2e" },
+    },
+    "& .MuiInputLabel-root.Mui-focused": { color: "#1a1a2e" },
+  },
+  locationLabel: {
+    fontSize: "12px",
+    color: "#888",
+    fontWeight: 500,
+    marginBottom: "8px",
+    display: "block",
+  },
+  uploadBtn: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    padding: "8px 18px",
+    borderRadius: "8px",
+    background: "#fff",
+    color: "#1a1a2e",
+    border: "1px solid #1a1a2e",
+    fontSize: "13px",
+    cursor: "pointer",
+    fontWeight: 500,
+    textTransform: "none",
+  },
+  fileName: { fontSize: "12px", color: "#888", marginTop: "6px" },
+  saveBtn: {
+    marginTop: "24px",
+    padding: "10px 26px",
+    borderRadius: "8px",
+    background: "#1a1a2e",
+    color: "#fff",
+    border: "none",
+    fontSize: "13px",
+    cursor: "pointer",
+    fontWeight: 500,
+    textTransform: "none",
+    boxShadow: "none",
+    "&:hover": { background: "#111120", boxShadow: "none" },
+    "&.Mui-disabled": { background: "#c9c8c2", color: "#fff" },
+  },
+};
+
 function AddStore() {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -24,13 +82,12 @@ function AddStore() {
     title: "",
     address: "",
     about: "",
-    type:'',
-    lat:"",
-    lng:"",
-    whatsapp:"",
+    type: '',
+    lat: "",
+    lng: "",
+    whatsapp: "",
   });
   const [thumbnail, setThumbnail] = useState(null);
-  const [location, setLocation] = useState(null);
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -38,13 +95,6 @@ function AddStore() {
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
-  };
-  const handleLocationChange = (pos) => {
-    setLocation({ lat: pos.lat, lng: pos.lng });
-    setForm((prev) => ({
-      ...prev,
-      address: pos.address || '',
-    }));
   };
   const handleThumbnailChange = (e) => {
     if (e.target.files.length > 0) {
@@ -66,6 +116,7 @@ function AddStore() {
     formData.append("lat", form.lat);
     formData.append("lng", form.lng);
     formData.append("type", form.type);
+    formData.append("whatsapp", form.whatsapp);
     if (thumbnail) {
       formData.append("thumbnail", thumbnail);
     }
@@ -87,29 +138,28 @@ function AddStore() {
       setLoading(false);
     }
   };
-  
-    useEffect(() => {
-        if (success) {
-          showSnackbar(success, "success")
-        }
-      }, [success]);
-    useEffect(() => {
-        if (error) {
-          showSnackbar(error, "error")
-        }
-      }, [error]);
+
+  useEffect(() => {
+    if (success) {
+      showSnackbar(success, "success")
+    }
+  }, [success]);
+  useEffect(() => {
+    if (error) {
+      showSnackbar(error, "error")
+    }
+  }, [error]);
+
   return (
     <AdminLayout>
-      <div className="container-fluid dashboard-content">
-        <Typography variant="h4" gutterBottom>
-          Add Store
-        </Typography>
+      {loading && <Loader />}
+      <div style={S.page}>
+        <div style={S.header}>
+          <h5 style={S.title}>Add Store</h5>
+        </div>
 
-        <Paper sx={{ p: 3, maxWidth: 600 }}>
-
+        <div style={S.card}>
           <Box component="form" onSubmit={handleSubmit}>
-            {loading && <Loader />}
-
             <TextField
               fullWidth
               label="Title"
@@ -119,8 +169,9 @@ function AddStore() {
               margin="normal"
               required
               disabled={loading}
+              sx={S.input}
             />
-            <TextField
+            {/* <TextField
               fullWidth
               select
               label="Type"
@@ -130,6 +181,7 @@ function AddStore() {
               margin="normal"
               required
               disabled={loading}
+              sx={S.input}
             >
               <MenuItem value="">Select a type</MenuItem>
               <MenuItem value="Hair Saloon">Hair Saloon</MenuItem>
@@ -137,7 +189,7 @@ function AddStore() {
               <MenuItem value="Face Facial">Face Facial</MenuItem>
               <MenuItem value="Barber">Barber</MenuItem>
               <MenuItem value="Beauty Saloon">Beauty Saloon</MenuItem>
-            </TextField>
+            </TextField> */}
             <TextField
               fullWidth
               label="About"
@@ -148,6 +200,7 @@ function AddStore() {
               multiline
               rows={4}
               disabled={loading}
+              sx={S.input}
             />
             <TextField
               fullWidth
@@ -158,44 +211,30 @@ function AddStore() {
               helperText="Include country code. Example: +923001234567"
               margin="normal"
               disabled={loading}
+              sx={S.input}
             />
-            {/* <TextField
-              fullWidth
-              label="Address"
-              name="address"
-              value={form.address}
-              onChange={handleChange}
-              margin="normal"
-              required
-            />
-            <LocationPicker onChange={handleLocationChange} /> */}
-            {/* <TextField
-              fullWidth
-              label="Address"
-              name="address"
-              value={form.address}
-              onChange={(e) => setForm({ ...form, address: e.target.value })}
-              margin="normal"
-              required
-            /> */}
-            {typeof window !== "undefined" ? (
-              <LocationPicker
-                // onChange={(val) => setForm({ ...form, ...val })}
-                initialPosition={{ lat: form.lat ?? 24.8607, lng: form.lng ?? 67.0011 }}
-                onChange={(pos) => {
-                  setForm(prev => ({
-                    ...prev,
-                    lat: pos.lat,
-                    lng: pos.lng,
-                    address: pos.address,
-                  }));
-                }}
-              />
-            ) : (
-              <div>Loading...</div>
-            )}
+
+            <Box sx={{ mt: 2, mb: 1 }}>
+              <span style={S.locationLabel}>Location</span>
+              {typeof window !== "undefined" ? (
+                <LocationPicker
+                  initialPosition={{ lat: form.lat || 24.8607, lng: form.lng || 67.0011 }}
+                  onChange={(pos) => {
+                    setForm(prev => ({
+                      ...prev,
+                      lat: pos.lat,
+                      lng: pos.lng,
+                      address: pos.address,
+                    }));
+                  }}
+                />
+              ) : (
+                <div>Loading...</div>
+              )}
+            </Box>
+
             <Box sx={{ mt: 2, width: "100%" }}>
-              <Button variant="outlined" component="label">
+              <Button variant="outlined" component="label" sx={S.uploadBtn}>
                 Upload Thumbnail
                 <input
                   type="file"
@@ -206,21 +245,23 @@ function AddStore() {
               </Button>
             </Box>
             {thumbnail && (
-              <Typography variant="body2" sx={{ mt: 1 }}>
+              <Typography sx={S.fileName}>
                 Selected: {thumbnail.name}
               </Typography>
             )}
 
-            <Button
-              variant="contained"
-              type="submit"
-              sx={{ mt: 3 }}
-              disabled={loading}
-            >
-              Save Store
-            </Button>
+            <Box>
+              <Button
+                variant="contained"
+                type="submit"
+                sx={S.saveBtn}
+                disabled={loading}
+              >
+                Save Store
+              </Button>
+            </Box>
           </Box>
-        </Paper>
+        </div>
       </div>
     </AdminLayout>
   );

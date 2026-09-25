@@ -403,9 +403,11 @@ function StorePage({ initialData }) {
                     </>
                   )}
                 </div>
-                <div className="address">
-                  <p>{storeDetails.address}</p>
-                </div>
+                {storeDetails.address && (
+                  <div className="address">
+                    <p>{storeDetails.address}</p>
+                  </div>
+                )}
                 <div className="storeAbout">
                   <h4 className="heading">About</h4>
                   <div
@@ -432,9 +434,11 @@ function StorePage({ initialData }) {
                     <p>{getTodayTiming(storeDetails.working_hours)}</p>
                   </div>
                   <Seperator />
-                  <div className="address">
-                    <p>{storeDetails.address}</p>
-                  </div>
+                  {storeDetails.address && (
+                    <div className="address">
+                      <p>{storeDetails.address}</p>
+                    </div>
+                  )}
                   <Seperator />
                   <div className="get-dir-btn">
                     <a

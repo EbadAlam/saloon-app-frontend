@@ -58,7 +58,7 @@ function Header() {
                     )
                   ) : (
                     <img
-                      src={`https://avatar.iran.liara.run/public/boy?username=${user.username}`}
+                      src={`https://dummyimage.com/200x200/2b2b2b/ffffff.png&text=${user.username}`}
                       alt=""
                       className="user-avatar-md rounded-circle"
                     />

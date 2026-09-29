@@ -1,11 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  Box,
-  TextField,
-  Button,
-  Typography,
-  MenuItem,
-} from "@mui/material";
+import { Box, TextField, Button, Typography, MenuItem } from "@mui/material";
 import AdminLayout from "../Layout/Layout";
 import axiosClient from "../../../axios-client";
 import { useAuth } from "../../../contexts/AuthContext";
@@ -74,7 +68,10 @@ const S = {
     "&.Mui-disabled": { background: "#c9c8c2", color: "#fff" },
   },
 };
-
+const STORE_TYPES = [
+  { value: "physical_location", label: "Physical Store" },
+  { value: "mobile_operator", label: "Mobile Operator" },
+];
 function AddStore() {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -82,7 +79,8 @@ function AddStore() {
     title: "",
     address: "",
     about: "",
-    type: '',
+    type: "",
+    store_type: "physical_location",
     lat: "",
     lng: "",
     whatsapp: "",
@@ -116,6 +114,7 @@ function AddStore() {
     formData.append("lat", form.lat);
     formData.append("lng", form.lng);
     formData.append("type", form.type);
+    formData.append("store_type", form.store_type);
     formData.append("whatsapp", form.whatsapp);
     if (thumbnail) {
       formData.append("thumbnail", thumbnail);
@@ -141,12 +140,12 @@ function AddStore() {
 
   useEffect(() => {
     if (success) {
-      showSnackbar(success, "success")
+      showSnackbar(success, "success");
     }
   }, [success]);
   useEffect(() => {
     if (error) {
-      showSnackbar(error, "error")
+      showSnackbar(error, "error");
     }
   }, [error]);
 
@@ -204,6 +203,24 @@ function AddStore() {
             />
             <TextField
               fullWidth
+              select
+              label="Store Type"
+              name="store_type"
+              value={form.store_type}
+              onChange={handleChange}
+              margin="normal"
+              required
+              disabled={loading}
+              sx={S.input}
+            >
+              {STORE_TYPES.map((opt) => (
+                <MenuItem key={opt.value} value={opt.value}>
+                  {opt.label}
+                </MenuItem>
+              ))}
+            </TextField>
+            <TextField
+              fullWidth
               label="Whatsapp (Optional)"
               name="whatsapp"
               value={form.whatsapp}
@@ -214,24 +231,29 @@ function AddStore() {
               sx={S.input}
             />
 
-            <Box sx={{ mt: 2, mb: 1 }}>
-              <span style={S.locationLabel}>Location</span>
-              {typeof window !== "undefined" ? (
-                <LocationPicker
-                  initialPosition={{ lat: form.lat || 24.8607, lng: form.lng || 67.0011 }}
-                  onChange={(pos) => {
-                    setForm(prev => ({
-                      ...prev,
-                      lat: pos.lat,
-                      lng: pos.lng,
-                      address: pos.address,
-                    }));
-                  }}
-                />
-              ) : (
-                <div>Loading...</div>
-              )}
-            </Box>
+            {form.store_type === "physical_location" && (
+              <Box sx={{ mt: 2, mb: 1 }}>
+                <span style={S.locationLabel}>Location</span>
+                {typeof window !== "undefined" ? (
+                  <LocationPicker
+                    initialPosition={{
+                      lat: form.lat || 24.8607,
+                      lng: form.lng || 67.0011,
+                    }}
+                    onChange={(pos) => {
+                      setForm((prev) => ({
+                        ...prev,
+                        lat: pos.lat,
+                        lng: pos.lng,
+                        address: pos.address,
+                      }));
+                    }}
+                  />
+                ) : (
+                  <div>Loading...</div>
+                )}
+              </Box>
+            )}
 
             <Box sx={{ mt: 2, width: "100%" }}>
               <Button variant="outlined" component="label" sx={S.uploadBtn}>

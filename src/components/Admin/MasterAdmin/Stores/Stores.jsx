@@ -112,7 +112,7 @@ function MasterStoresPage() {
                 <th style={S.th}>Title</th>
                 <th style={S.th}>Owner Name</th>
                 <th style={S.th}>Thumbnail</th>
-                <th style={S.th}>Type</th>
+                {/* <th style={S.th}>Type</th> */}
                 <th style={S.th}>Categories</th>
                 <th style={S.th}>Services</th>
                 <th style={S.th}>Workers</th>
@@ -157,7 +157,7 @@ function MasterStoresPage() {
                         '-'
                       )}
                     </td>
-                    <td style={S.td}>{store.type}</td>
+                    {/* <td style={S.td}>{store.type}</td> */}
                     <td style={S.td}>{store.services_categories?.length ?? 0}</td>
                     <td style={S.td}>{store.services?.length ?? 0}</td>
                     <td style={S.td}>{store.workers?.length ?? 0}</td>

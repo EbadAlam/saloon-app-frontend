@@ -251,6 +251,11 @@ function StorePage({ initialData }) {
     captureLead("whatsapp");
   };
   useEffect(() => {
+    if (storeDetails?.id) {
+      captureLead("store");
+    }
+  }, [storeDetails]);
+  useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 30);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -387,15 +392,15 @@ function StorePage({ initialData }) {
               </div>
               <div className="store_data_mobile">
                 <div className="storeMeta">
-                  <Typography
+                  {/* <Typography
                     variant="body1"
                     sx={{ color: "#333333", fontSize: "16px" }}
                   >
                     {storeDetails.type || "Saloon"}
-                  </Typography>
+                  </Typography> */}
                   {storeDetails.reviews && (
                     <>
-                      •
+                      {/* • */}
                       <div className="rating">
                         <StarOutlinedIcon /> {averageRatingStore}
                         <span>({storeDetails.reviews.length})</span>
@@ -452,6 +457,19 @@ function StorePage({ initialData }) {
                   </div>
                 </div>
                 <div className="save_share">
+                  <div className="whatsapp-div">
+                    {storeDetails.whatsapp && (
+                      <a
+                        href={`https://wa.me/${storeDetails.whatsapp}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={handleWhatsappClick}
+                        className="whatsapp-mobile"
+                      >
+                        <WhatsAppIcon />
+                      </a>
+                    )}
+                  </div>
                   {user && token && (
                     <>
                       {loadingFav && <CircularProgress size="20px" />}
@@ -469,8 +487,8 @@ function StorePage({ initialData }) {
                     </>
                   )}
                   {/* <div className="share" onClick={handleShareToFriend}>
-                    <IosShareIcon />
-                  </div> */}
+    <IosShareIcon />
+  </div> */}
                 </div>
               </div>
             </div>
@@ -692,9 +710,7 @@ function StorePage({ initialData }) {
                     .filter((bundle) => bundle.is_active_by_membership == 1)
                     .filter((bundle) => bundle.status === "active").length >
                     0 && (
-                    <div
-                      className="bundles_div_new"
-                    >
+                    <div className="bundles_div_new">
                       <h4 className="heading">Bundles</h4>
                       <div className="services">
                         <div className="grid">
@@ -1050,6 +1066,38 @@ function StorePage({ initialData }) {
                         <button className="book_now">Book Now</button>
                       </Link>
                     </div>
+                    {storeDetails.whatsapp && (
+                      <div
+                        className="whatsapp_btn_div"
+                        style={{ marginTop: "10px" }}
+                      >
+                        <a
+                          href={`https://wa.me/${storeDetails.whatsapp}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={handleWhatsappClick}
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: "8px",
+                            padding: "10px 20px",
+                            borderRadius: "8px",
+                            border: "1px solid #25D366",
+                            color: "#25D366",
+                            fontSize: "14px",
+                            fontWeight: 500,
+                            width: "80%",
+                            margin: "0 auto",
+                            borderRadius: "30px",
+                            textDecoration: "none",
+                          }}
+                        >
+                          <WhatsAppIcon sx={{ fontSize: 18 }} />
+                          Chat on WhatsApp
+                        </a>
+                      </div>
+                    )}
                   </div>
                   <hr className="seperator" />
                   <div className="padding">

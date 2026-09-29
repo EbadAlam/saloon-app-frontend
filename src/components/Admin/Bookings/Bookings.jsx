@@ -13,6 +13,7 @@ import ReloadButton from "../../ReloadButton/ReloadButton";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import TableRowsIcon from "@mui/icons-material/TableRows";
+import AddBookingModal from "../AddBookingModal/AddBookingModal";
 import { ROUTES } from "../../../routes";
 
 const S = {
@@ -164,6 +165,10 @@ function AdminBookingsPage() {
   const [view, setView] = useState("calendar");
   const [selectedRows, setSelectedRows] = useState([]);
   const [bulkStatus, setBulkStatus] = useState("");
+  const [addModalOpen, setAddModalOpen] = useState(false);
+  const [clickedDate, setClickedDate] = useState("");
+  const [clickedTime, setClickedTime] = useState("");
+  const [workers, setWorkers] = useState([]);
   const calendarRef = useRef(null);
   const { showSnackbar } = useSnackbar();
 
@@ -209,12 +214,18 @@ function AdminBookingsPage() {
         color: getRandomLightColor(),
         textColor: "#000",
         extendedProps: {
-          username: booking.user?.username || "Guest",
+          username: booking.user?.username || booking.guest_name || "Guest",
           worker: booking.worker?.username || "Not assigned",
           booking,
         },
       };
     });
+  const handleDateClick = (info) => {
+    // dayGrid gives "2026-10-05"; timeGrid gives "2026-10-05T14:30:00+05:00"
+    setClickedDate(info.dateStr.slice(0, 10));
+    setClickedTime(info.dateStr.length > 10 ? info.dateStr.slice(11, 16) : "");
+    setAddModalOpen(true);
+  };
   const fetchStoreBookings = async () => {
     setLoading(true);
     try {
@@ -223,6 +234,7 @@ function AdminBookingsPage() {
         setBookings(data.bookings);
         setFilteredBookings(data.bookings);
         setStoreName(data.storeName || "");
+        setWorkers(data.workers || []);
         setEvents(mapBookingsToEvents(data.bookings));
         axiosClient.post(`/updateBookingSeen/${storeId}`);
       }
@@ -413,6 +425,18 @@ function AdminBookingsPage() {
           handleStatusChangeStatus={handleStatusChangeStatus}
         />
       )}
+      <AddBookingModal
+        open={addModalOpen}
+        onClose={() => setAddModalOpen(false)}
+        storeId={storeId}
+        workers={workers}
+        defaultDate={clickedDate}
+        defaultTime={clickedTime}
+        onCreated={() => {
+          showSnackbar("Booking created", "success");
+          fetchStoreBookings();
+        }}
+      />
       <div style={S.page}>
         {loading && <Loader />}
 
@@ -508,6 +532,7 @@ function AdminBookingsPage() {
                 center: "title",
                 right: "dayGridMonth,timeGridWeek,timeGridDay",
               }}
+              dateClick={handleDateClick}
               eventDisplay="block"
               events={events}
               eventContent={renderEventContent}
@@ -599,7 +624,14 @@ function AdminBookingsPage() {
                         />
                       </td>
                       <td style={S.tdNum}>{i + 1}</td>
-                      <td style={S.td}>{b.user?.username || "Guest"}</td>
+                      <td style={S.td}>
+                        {b.user?.username || b.guest_name || "Guest"}
+                        {!b.user && b.guest_phone && (
+                          <div style={{ color: "#888", fontSize: "12px" }}>
+                            {b.guest_phone}
+                          </div>
+                        )}
+                      </td>
                       <td style={S.td}>
                         {b.user?.cancelled_count || "0"}/
                         {b.user?.no_show_count || "0"}

@@ -188,7 +188,7 @@ function Carousel({ stores = [] }) {
                         }}
                         textAlign="center"
                       >
-                        <Typography
+                        {/* <Typography
                           variant="body1"
                           sx={{
                             fontSize: "18px",
@@ -197,7 +197,7 @@ function Carousel({ stores = [] }) {
                           }}
                         >
                           {singleStore.type || "Saloon"}
-                        </Typography>
+                        </Typography> */}
                       </Box>
                       <Box>
                         <Typography

@@ -8,6 +8,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../../contexts/AuthContext";
 import Loader from "../../Loader/Loader";
 import { ROUTES } from "../../../routes";
+import NotificationBell from "../../NotificationBell/NotificationBell";
 
 function Header() {
   const { user, logout } = useAuth();
@@ -35,6 +36,9 @@ function Header() {
             <Loader />
           ) : (
             <ul className="navbar-nav ml-auto navbar-right-top">
+              <li className="nav-item dropdown nav-user">
+                <NotificationBell />
+              </li>
               <li className="nav-item dropdown nav-user">
                 <a
                   onClick={headerProfileClick}

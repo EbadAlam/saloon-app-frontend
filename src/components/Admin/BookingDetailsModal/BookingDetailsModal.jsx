@@ -164,7 +164,7 @@ export default function BookingDetailsModal({
         <Typography variant="subtitle2" fontWeight="600" sx={{ color: "#1a1a2e" }} gutterBottom>Customer Information</Typography>
         <Grid container spacing={2} className='details_box'>
           <Grid item xs={12} md={6}>
-            <InfoBox label="User" value={booking.user?.username} />
+            <InfoBox label="User" value={booking.user?.username || booking.guest_name || "Guest"} />
           </Grid>
           <Grid item xs={12} md={6}>
             <InfoBox label="Date" value={new Date(booking.booking_date).toLocaleDateString("en-GB")} />

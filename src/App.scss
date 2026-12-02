@@ -68,7 +68,9 @@ $primaryColor: #ff00f6;
     transform: rotate(0deg) translateY(0);
   }
 }
-
+.navbar-right-top .nav-item {
+    display: flex;
+}
 // .header {
 //   position: fixed;
 //   top: 0;

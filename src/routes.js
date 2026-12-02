@@ -23,6 +23,7 @@ export const ROUTES = {
     adminEditStore: '/vendor/stores/:storeId/edit',
     getAdminEditStore: (storeId) => `/vendor/stores/${storeId}/edit`,
     adminAddCategory: '/vendor/stores/:storeId/category',
+    getAdminAddCategory: (storeId) => `/vendor/stores/${storeId}/category`,
 
     getAdminAddWorkingHours: (storeId) => `/vendor/stores/${storeId}/working-hours`,
     adminAddWorkingHours: '/vendor/stores/:storeId/working-hours',
@@ -39,7 +40,6 @@ export const ROUTES = {
     getAdminReviews: (storeId) => `/vendor/stores/${storeId}/reviews`,
     adminReviews: '/vendor/stores/:storeId/reviews',
 
-    getAdminAddCategory: (storeId) => `/vendor/stores/${storeId}/category`,
     adminAddServices: '/vendor/stores/:storeId/services',
     getAdminAddServices: (storeId) => `/vendor/stores/${storeId}/Services`,
     adminBundles: '/vendor/stores/:storeId/bundles',

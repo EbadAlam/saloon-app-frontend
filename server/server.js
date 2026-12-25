@@ -9,7 +9,7 @@ const { StaticRouter } = require("react-router-dom");
 const App = require("../src/App").default;
 const axios = require("axios");
 const { HelmetProvider } = require("react-helmet-async");
-const PORT = 3000;
+// const PORT = 3000;
 const app = express();
 const { SnackbarProvider } = require("../src/contexts/SnackBarContext");
 
@@ -139,6 +139,6 @@ app.get(/^\/.*$/, (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`✅ SSR server running`);
-});
+// app.listen(PORT, () => {
+//   console.log(`✅ SSR server running`);
+// });

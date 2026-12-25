@@ -1,4 +1,11 @@
+
 require("@babel/register")({
+  presets: [
+    "@babel/preset-env",
+    "@babel/preset-react"
+  ],
+  extensions: [".js"],
   ignore: [/node_modules/],
 });
-require("./server.js");
+
+module.exports = require("./server");

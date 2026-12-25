@@ -1,9 +1,11 @@
+
 {
   "version": 2,
-  "buildCommand": "npm install --legacy-peer-deps",
+  "buildCommand": "npm run build",
+  "installCommand": "npm install --legacy-peer-deps",
   "builds": [
     {
-      "src": "dist/server.js",
+      "src": "server/index.js",
       "use": "@vercel/node"
     },
     {
@@ -13,21 +15,20 @@
   ],
   "routes": [
     {
+      "src": "/static/(.*)",
+      "dest": "/build/static/$1"
+    },
+    {
       "src": "/sitemap.xml",
-      "dest": "/dist/server.js"
+      "dest": "/server/index.js"
     },
     {
       "src": "/stores/.*",
-      "dest": "/dist/server.js"
+      "dest": "/server/index.js"
     },
     {
       "src": "/.*",
-      "dest": "/dist/server.js"
-    },
-    {
-      "src": "/static/(.*)",
-      "dest": "/build/static/$1"
+      "dest": "/server/index.js"
     }
-  ],
-  "outputDirectory": "build"
+  ]
 }

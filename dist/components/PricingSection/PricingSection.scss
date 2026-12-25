@@ -1,205 +1,309 @@
- .pricing-section {
-    padding-block: 100px;
+.pricing-section {
+  $plum: #2a1b2e;
+  $plum-soft: #3d2942;
+  $muted: #67556b;
+  $cream: #faf5ef;
+  $cream-card: #fffdf9;
+  $rose: #e8667a;
+  $rose-hover: #dc5268;
+  $rose-ink: #bd3850;
+  $gold: #c9a46a;
+  $blush: #f6dcd9;
+  $border: rgba($plum, 0.11);
 
-    .headings {
-      text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  @media (min-width: 1024px) {
+    padding: 112px 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 4%;
+    width: 176px;
+    height: 176px;
+    border-radius: 50%;
+    filter: blur(48px);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  &::before {
+    left: 5%;
+    background: $blush;
+  }
+
+  &::after {
+    right: 5%;
+    background: rgba($gold, 0.6);
+  }
+
+  h2,
+  h3,
+  h4,
+  p,
+  ul {
+    margin: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 16px;
+
+    @media (min-width: 640px) {
+      padding: 0 24px;
     }
 
-    .pricing-plans {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      max-width: 90%;
-      margin: 0 auto;
-      margin-top: 30px;
+    @media (min-width: 1024px) {
+      padding: 0 32px;
+    }
+  }
 
-      .plan {
-        padding: 35px;
-        border-radius: 20px;
-        border: 1px solid #d4a3733d;
-        display: flex;
-        flex-direction: column;
-        margin-top: 20px;
-        gap: 20px;
-        height: fit-content;
-        position: relative;
-        transition: all .3s ease;
+  .headings {
+    text-align: center;
 
-        &:hover {
-          box-shadow: 1px 1px 20px #0000003d;
-        }
+    .sub_heading {
+      color: $rose-ink;
+      font-family: "Plus Jakarta Sans", sans-serif !important;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
 
-        .badge {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          position: absolute;
-          top: -18px;
-          background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-          left: 50%;
-          transform: translateX(-50%);
-          border-radius: 20px;
-          padding: 8px 25px;
+    .heading {
+      margin-top: 8px;
+      color: $plum;
+      font-family: "Plus Jakarta Sans", sans-serif !important;
+      font-size: 30px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.025em;
 
-          svg {
-            color: white;
-            width: 20px;
-            height: 20px;
-          }
-
-          p {
-            margin: 0px;
-            color: white;
-            font-family: 'fredoka' !important;
-            font-size: 14px;
-            text-transform: capitalize;
-            font-weight: 500 !important;
-          }
-        }
-
-        .plan-header {
-          .plan-title {
-            font-family: 'playfair display' !important;
-            font-size: 22px;
-            color: var(--dark-text);
-          }
-
-          .plan-desc {
-            font-family: 'fredoka' !important;
-            font-size: 16px;
-            color: var(--muted-text);
-          }
-        }
-
-        .plan-body {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-
-          .plan-price {
-            .price {
-              font-family: 'playfair display' !important;
-              font-size: 40px;
-              color: var(--primary-color) !important;
-              margin: 0px;
-            }
-
-            .billing-cycle {
-              color: var(--muted-text);
-              font-size: 16px;
-              font-weight: 300 !important;
-              margin-top: 10px;
-            }
-          }
-
-          .divider {
-            margin: 0px;
-          }
-
-          .plan-features {
-            margin-top: 10px;
-
-            .features-list {
-              list-style: none;
-              padding: 0px;
-
-              li {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                margin-bottom: 12px;
-
-                .icon {
-                  background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-                  padding: 3px;
-                  border-radius: 50%;
-                  display: flex;
-                  justify-content: center;
-                  align-items: center;
-
-                  svg {
-                    color: white;
-                    width: 15px;
-                    height: 15px;
-                  }
-                }
-
-                p {
-                  font-family: 'fredoka' !important;
-                  font-size: 16px;
-                }
-              }
-            }
-          }
-
-          .get-started {
-            background: #fff8f5;
-            border: 1px solid var(--secondary-color);
-            border-radius: 15px;
-            padding: 10px 30px;
-            font-family: 'fredoka' !important;
-            font-size: 18px;
-            color: var(--secondary-color);
-            text-align:center;
-            transition: all .3s ease;
-
-            &:hover {
-              background: #f7cad069;
-            }
-          }
-        }
-
-        &.popular {
-          margin-top: 0px;
-          background: var(--dark-text);
-          box-shadow: 1px 1px 20px #0000008f;
-
-          .plan-header {
-            margin-top: 15px;
-
-            .plan-title {
-              color: white !important;
-              font-size: 26px !important;
-            }
-
-            .plan-desc {
-              color: #ffffffd9;
-            }
-          }
-
-          .plan-body {
-            .plan-price {
-              .price {
-                font-size: 44px !important;
-              }
-            }
-
-            .billing-cycle {
-              color: #ffffffd9 !important;
-            }
-
-            li {
-              p {
-                color: #ffffffd9;
-                font-size: 18px !important;
-              }
-            }
-
-            .divider {
-              border-color: #ffffff3d;
-            }
-
-            .get-started {
-              background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-              color: white;
-              border: none;
-
-              &:hover {
-                background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
-              }
-            }
-          }
-        }
+      @media (min-width: 640px) {
+        font-size: 48px;
       }
     }
   }
+
+  .pricing-plans {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 460px;
+    margin: 56px auto 0;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: none;
+    }
+  }
+
+  .plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    border: 1px solid $border;
+    border-radius: 32px;
+    background: $cream-card;
+    color: $plum;
+    box-shadow: 0 18px 45px -18px rgba($plum, 0.14), 0 4px 14px -4px rgba($plum, 0.06);
+  }
+
+  .plan-title {
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 700;
+    color: inherit;
+  }
+
+  .plan-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    &.blur {
+      filter: blur(5px);
+      user-select: none;
+    }
+  }
+
+  .plan-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 20px;
+
+    .price {
+      color: inherit;
+      font-family: "Fraunces", serif !important;
+      font-size: 48px;
+      line-height: 1;
+      font-weight: 400;
+    }
+
+    .billing-cycle {
+      color: $muted;
+      font-size: 12px;
+    }
+  }
+
+  .plan-desc {
+    margin-top: 12px;
+    color: $muted;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .plan-features {
+    flex: 1;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid $border;
+  }
+
+  .features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 20px;
+
+      &::before {
+        content: "";
+        flex-shrink: 0;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: $rose;
+      }
+    }
+  }
+
+  .get-started {
+    width: 100%;
+    margin-top: 32px;
+    padding: 14px 24px;
+    border: 1px solid $border;
+    border-radius: 999px;
+    background: transparent;
+    color: $plum;
+    font: 600 14px/20px "Plus Jakarta Sans", sans-serif;
+    cursor: pointer;
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: $blush;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  .plan:last-child:not(.popular) .get-started {
+    border-color: $plum;
+    background: $plum;
+    color: $cream;
+
+    &:hover:not(:disabled) {
+      background: $plum-soft;
+    }
+  }
+
+  .plan.popular {
+    border: 2px solid $rose;
+    background: $plum;
+    color: $cream;
+    box-shadow: 0 24px 55px -16px rgba($plum, 0.22), 0 8px 20px -6px rgba($plum, 0.08);
+
+    @media (min-width: 1024px) {
+      transform: translateY(-12px);
+    }
+
+    .billing-cycle,
+    .plan-desc {
+      color: rgba(white, 0.75);
+    }
+
+    .plan-features {
+      border-color: rgba(white, 0.15);
+    }
+
+    li::before {
+      background: $gold;
+    }
+
+    .get-started {
+      border-color: $rose;
+      background: $rose;
+      color: $plum;
+      font-weight: 700;
+
+      &:hover:not(:disabled) {
+        background: $rose-hover;
+      }
+    }
+  }
+
+  .badge {
+    position: absolute;
+    top: -14px;
+    right: 28px;
+    z-index: 11;
+    padding: 4px 16px;
+    border-radius: 999px;
+    background: $gold;
+    color: $plum;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+  }
+
+  .coming-soon-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+
+    p {
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: $gold;
+      color: $plum;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+  }
+}

@@ -8,27 +8,30 @@ var _react = _interopRequireWildcard(require("react"));
 var _material = require("@mui/material");
 var _axiosClient = _interopRequireDefault(require("../../axios-client"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ActiveDeactiveSwitch(_ref) {
-  let {
-    id,
-    apiUrl,
-    status,
-    onStatusChange,
-    label = 'Update',
-    modal = ''
-  } = _ref;
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
+function ActiveDeactiveSwitch({
+  id,
+  apiUrl,
+  status,
+  onStatusChange,
+  label = 'Update',
+  modal = ''
+}) {
+  const [loading, setLoading] = (0, _react.useState)(false);
   const handleToggle = async () => {
+    if (loading) return;
+    let newStatus = '';
+    if (modal == 'blog') {
+      newStatus = status === 'published' ? 'draft' : 'published';
+    } else {
+      newStatus = status === 'active' ? 'inactive' : 'active';
+    }
+    setLoading(true);
     try {
-      let newStatus = '';
-      if (modal == 'blog') {
-        newStatus = status === 'published' ? 'draft' : 'published';
-      } else {
-        newStatus = status === 'active' ? 'inactive' : 'active';
-      }
       const {
         data
-      } = await _axiosClient.default.put("".concat(apiUrl, "/").concat(id), {
+      } = await _axiosClient.default.put(`${apiUrl}/${id}`, {
         status: newStatus
       });
       if (onStatusChange) {
@@ -36,13 +39,26 @@ function ActiveDeactiveSwitch(_ref) {
       }
     } catch (err) {
       console.error('Failed to update status:', err);
+      if (onStatusChange) {
+        onStatusChange({
+          success: false,
+          message: err?.response?.data?.message || 'Failed to update status. Please try again.'
+        });
+      }
+    } finally {
+      setLoading(false);
     }
   };
   return /*#__PURE__*/_react.default.createElement(_material.FormControlLabel, {
     sx: {
       display: 'block'
     },
-    control: /*#__PURE__*/_react.default.createElement(_material.Switch, {
+    control: loading ? /*#__PURE__*/_react.default.createElement(_material.CircularProgress, {
+      size: 20,
+      sx: {
+        margin: '9px 12px'
+      }
+    }) : /*#__PURE__*/_react.default.createElement(_material.Switch, {
       onChange: handleToggle,
       checked: modal == 'blog' ? status === 'published' : status === 'active',
       name: "loading",

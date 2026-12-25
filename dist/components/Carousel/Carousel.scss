@@ -1,0 +1,115 @@
+.carousel.store-cards {
+  position: relative;
+
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .carousel-hint {
+    display: none;
+    color: #67556b;
+    font-size: 12px;
+    font-weight: 500;
+
+    @media (min-width: 640px) {
+      display: inline;
+    }
+  }
+
+  .carousel-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(42, 27, 46, 0.11);
+    border-radius: 50%;
+    background: #fffdf9;
+    color: #2a1b2e;
+    cursor: pointer;
+    transition: all 0.24s ease;
+
+    svg {
+      font-size: 18px;
+    }
+
+    &:hover:not(:disabled) {
+      transform: scale(1.06);
+      border-color: #e8667a;
+      background: #f6dcd9;
+      box-shadow: 0 8px 18px -10px rgba(42, 27, 46, 0.25);
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    padding: 8px 4px 40px;
+    scrollbar-width: none;
+    cursor: grab;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
+  }
+
+  .carousel-slide {
+    flex: 0 0 300px;
+    min-width: 0;
+
+    .store-card {
+      height: 100%;
+    }
+
+    @media (min-width: 640px) {
+      flex-basis: 340px;
+    }
+  }
+}
+
+#hv2-salons .carousel.store-cards {
+  margin-top: 32px;
+
+  .carousel-controls {
+    margin: 0;
+
+    @media (min-width: 640px) {
+      position: absolute;
+      top: -76px;
+      right: max(2rem, calc((100% - 80rem) / 2 + 2rem));
+    }
+
+    @media (max-width: 639px) {
+      padding: 0 16px;
+    }
+  }
+
+  .carousel-track {
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+
+    @media (min-width: 640px) {
+      padding-inline: 24px;
+    }
+
+    @media (min-width: 1024px) {
+      padding-inline: max(2rem, calc((100% - 80rem) / 2 + 2rem));
+    }
+  }
+}

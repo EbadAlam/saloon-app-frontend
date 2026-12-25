@@ -3,7 +3,6 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import axiosClient from "../../axios-client";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 import FavoriteOutlinedIcon from "@mui/icons-material/FavoriteOutlined";
-import ReplyAllOutlinedIcon from "@mui/icons-material/ReplyAllOutlined";
 import Seperator from "../../components/Seperator/Seperator";
 import CustomGallery from "../../components/CustomGallery/CustomGallery";
 import StarOutlinedIcon from "@mui/icons-material/StarOutlined";
@@ -28,7 +27,6 @@ import {
   IconButton,
   Skeleton,
   Tooltip,
-  Typography,
   useMediaQuery,
   useTheme,
 } from "@mui/material";
@@ -105,12 +103,14 @@ function StorePage({ initialData }) {
         setMapComponents(ReactLeaflet);
       });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (window.__INITIAL_DATA__) {
       delete window.__INITIAL_DATA__;
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

@@ -1,150 +1,204 @@
 .store-card {
-    border-radius: 20px;
+    $plum: #2a1b2e;
+    $plum-soft: #3d2942;
+    $muted: #67556b;
+    $cream: #faf5ef;
+    $cream-card: #fffdf9;
+    $rose: #e8667a;
+    $gold: #c9a46a;
+    $blush: #f6dcd9;
+
+    box-sizing: border-box;
     overflow: hidden;
-    box-shadow: 1px 1px 10px #0000000d;
-    transition: all .3s ease;
+    padding: 14px;
+    border: 1px solid rgba($plum, 0.11);
+    border-radius: 30px;
+    background: $cream-card;
+    box-shadow: 0 18px 45px -18px rgba($plum, 0.14), 0 4px 14px -4px rgba($plum, 0.06);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    text-align: left;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
 
     &:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 55px -16px rgba($plum, 0.22), 0 8px 20px -6px rgba($plum, 0.08);
+    }
 
-        // box-shadow: 1px 1px 40px 5px #0000003b;
-        img {
-            transform: scale(1.1);
-        }
+    a {
+        text-decoration: none;
+    }
+
+    h3,
+    p {
+        margin: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-family: "Plus Jakarta Sans", sans-serif !important;
     }
 
     .store-img {
-        height: 250px;
+        position: relative;
+        aspect-ratio: 4 / 3;
         overflow: hidden;
+        border-radius: 22px;
+        background: transparent;
+        padding:12px;
 
+        a,
         img {
+            display: block;
             width: 100%;
             height: 100%;
+        }
+
+        img {
             object-fit: cover;
-            transition: all .3s ease;
+            border-radius: 22px;
+        }
+    }
+
+    .favorite-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: rgba($cream-card, 0.9);
+        color: $plum;
+        cursor: pointer;
+        backdrop-filter: blur(12px);
+
+        svg {
+            font-size: 20px;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        &[aria-pressed="true"] svg {
+            color: $rose;
+            transform: scale(1.15);
+        }
+    }
+
+    .rating {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba($plum, 0.85);
+        color: $cream;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 600;
+        backdrop-filter: blur(12px);
+
+        svg {
+            font-size: 13px;
+            color: $gold;
         }
     }
 
     .store-info {
-        padding: 30px 20px 15px 20px;
-        background: white;
+        padding: 16px 12px 12px;
+    }
+
+    .store-heading {
         display: flex;
-        flex-direction: column;
-        gap: 10px;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+    }
 
-        .store-title {
-            h3 {
-                font-family: 'playfair display' !important;
-                font-size: 22px;
-                margin: 0px;
-                display: -webkit-box;
-                -webkit-line-clamp: 1;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
+    .store-name {
+        min-width: 0;
+
+        h3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            white-space: normal;
+            color: $plum;
+            font-size: 20px;
+            line-height: 28px;
+            font-weight: 700;
+        }
+    }
+
+    .store-address {
+        color: $muted;
+        font-size: 12px;
+        line-height: 16px;
+    }
+
+    .start-from {
+        flex-shrink: 0;
+        color: $plum;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 700;
+    }
+
+    .store-tags {
+        display: flex;
+        gap: 6px;
+        height: 25px;
+        margin-top: 12px;
+        overflow: hidden;
+
+        span {
+            overflow: hidden;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: $cream;
+            color: $muted;
+            font-size: 11px;
+            line-height: 17px;
+            font-weight: 500;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+
+            &:first-child {
+                background: rgba($blush, 0.6);
+                color: $plum;
+                font-weight: 600;
             }
         }
+    }
 
-        .store-address {
-            display: flex;
-            align-items: center;
+    .book-now {
+        display: block;
+        width: 100%;
+        margin-top: 16px;
+        padding: 10px;
+        border-radius: 999px;
+        background: $plum;
+        color: $cream;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 600;
+        text-align: center;
+        transition: background-color 0.28s ease, box-shadow 0.28s ease;
 
-            svg {
-                color: var(--luxury-gold);
-            }
-
-            p {
-                color: var(--muted-text);
-                font-size: 16px;
-                font-family: 'fredoka' !important;
-                display: -webkit-box;
-                -webkit-line-clamp: 1;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-            }
-        }
-
-        .rating-reviews {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-
-            .rating {
-                display: flex;
-                align-items: center;
-                gap: 5px;
-                background-color: #f7cad066;
-                padding: 5px 10px;
-                border-radius: 20px;
-
-                svg {
-                    color: var(--luxury-gold);
-                }
-
-                span {
-                    margin: 0px;
-                    font-size: 16px;
-                    font-family: 'fredoka' !important;
-                    font-weight: 600;
-                    color: black;
-                }
-            }
-
-            .reviews {
-                p {
-                    margin: 0px;
-                    font-size: 16px;
-                    color: var(--muted-text);
-                    font-family: 'fredoka' !important;
-                }
-            }
-        }
-
-        .divider {
-            margin: 0px;
-            border-color: var(--background-color);
-        }
-
-        .card-footer {
-            background-color: white;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border: none;
-            padding: 0px;
-
-            .start-from {
-                p {
-                    margin: 0px;
-                    font-size: 16px;
-                    color: var(--muted-text);
-                    padding-inline: 0px;
-                    font-family: 'fredoka' !important;
-                    text-transform: capitalize;
-
-                    span {
-                        color: var(--secondary-color);
-                        font-family: 'playfair display' !important;
-                        font-size: 18px;
-                    }
-                }
-            }
-
-            .book-now {
-                button {
-                    background-color: var(--secondary-color);
-                    color: white;
-                    padding: 8px 20px;
-                    border-radius: 15px;
-                    font-family: 'fredoka' !important;
-                    font-size: 16px;
-                    border: none;
-                    transition: all .3s ease;
-                    cursor: pointer;
-
-                    &:hover {
-                        background-color: var(--primary-color);
-                    }
-                }
-            }
+        &:hover {
+            background: $plum-soft;
+            color: $cream;
+            box-shadow: 0 14px 30px -10px rgba($plum, 0.45);
         }
     }
 }

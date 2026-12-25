@@ -16,12 +16,8 @@ var _SnackBarContext = require("../../../contexts/SnackBarContext");
 var _ArrowBack = _interopRequireDefault(require("@mui/icons-material/ArrowBack"));
 var _routes = require("../../../routes");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 const S = {
   page: {
     padding: "24px",
@@ -92,6 +88,32 @@ const S = {
     cursor: "pointer",
     fontWeight: 500
   },
+  planBanner: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "12px",
+    padding: "12px 16px",
+    marginBottom: "16px",
+    borderRadius: "10px",
+    background: "#fdf3e2",
+    border: "1px solid #f0dba8"
+  },
+  planBannerText: {
+    fontSize: "13px",
+    color: "#6b4e12",
+    margin: 0
+  },
+  planBannerLink: {
+    fontSize: "12px",
+    fontWeight: 600,
+    color: "#fff",
+    background: "#c08a3e",
+    padding: "6px 14px",
+    borderRadius: "999px",
+    textDecoration: "none",
+    whiteSpace: "nowrap"
+  },
   card: {
     background: "#fff",
     borderRadius: "12px",
@@ -126,11 +148,20 @@ const S = {
     fontSize: "13px",
     borderBottom: "0.5px solid #f5f4f0"
   },
+  tdMuted: {
+    padding: "12px 14px",
+    color: "#aaa",
+    fontSize: "13px",
+    borderBottom: "0.5px solid #f5f4f0"
+  },
   tdNum: {
     padding: "12px 14px",
     color: "#aaa",
     fontSize: "12px",
     borderBottom: "0.5px solid #f5f4f0"
+  },
+  rowPlanDisabled: {
+    opacity: 0.6
   },
   badgeActive: {
     display: "inline-block",
@@ -149,6 +180,20 @@ const S = {
     fontWeight: 500,
     background: "#fcebeb",
     color: "#791f1f"
+  },
+  badgePlanLimit: {
+    display: "inline-block",
+    padding: "3px 10px",
+    borderRadius: "999px",
+    fontSize: "11px",
+    fontWeight: 500,
+    background: "#f6ebd9",
+    color: "#8a6116"
+  },
+  planLimitNote: {
+    fontSize: "11px",
+    color: "#c08a3e",
+    fontWeight: 500
   },
   editBtn: {
     padding: "5px 14px",
@@ -201,7 +246,7 @@ function Servicespage() {
     try {
       const {
         data
-      } = await _axiosClient.default.get("/getStoreCategories/".concat(storeId));
+      } = await _axiosClient.default.get(`/getStoreCategories/${storeId}`);
       setCategories(data.categories);
     } catch (error) {
       console.error("Failed to fetch categories:", error);
@@ -212,7 +257,7 @@ function Servicespage() {
     try {
       const {
         data
-      } = await _axiosClient.default.get("/getServices/".concat(storeId));
+      } = await _axiosClient.default.get(`/getServices/${storeId}`);
       setServices(data.services);
       setStoreName(data.storeName);
     } catch (error) {
@@ -240,7 +285,7 @@ function Servicespage() {
     try {
       const {
         data
-      } = await _axiosClient.default.post("/addServices", {
+      } = await _axiosClient.default.post(`/addServices`, {
         store_id: storeId,
         title,
         service_category_id: categoryId,
@@ -254,7 +299,7 @@ function Servicespage() {
       showSnackbar(data.message || "Service saved", "success");
     } catch (error) {
       console.error("Failed to save service:", error);
-      showSnackbar("Failed to save service", "error");
+      showSnackbar(error?.response?.data?.message || "Failed to save service", "error");
     } finally {
       setLoading(false);
       setShowForm(false);
@@ -274,7 +319,29 @@ function Servicespage() {
     setServiceId(service.id);
     setShowForm(true);
   };
-  const isActive = s => s.status === "active" && s.is_active_by_admin == 1;
+
+  // A service is disabled by the membership plan when the backend has
+  // flipped is_active_by_membership to false during reconciliation —
+  // separate from the vendor's own on/off switch and from admin disable.
+  const isPlanDisabled = s => s.is_active_by_membership == 0;
+  const isAdminDisabled = s => s.is_active_by_admin != 1;
+  const isActive = s => s.status === "active" && s.is_active_by_admin == 1 && !isPlanDisabled(s);
+  const planDisabledCount = services.filter(s => isPlanDisabled(s) && !isAdminDisabled(s)).length;
+  const renderStatusBadge = s => {
+    if (isAdminDisabled(s)) {
+      return /*#__PURE__*/_react.default.createElement("span", {
+        style: S.badgeDisabled
+      }, "Disabled by admin");
+    }
+    if (isPlanDisabled(s)) {
+      return /*#__PURE__*/_react.default.createElement("span", {
+        style: S.badgePlanLimit
+      }, "Inactive");
+    }
+    return /*#__PURE__*/_react.default.createElement("span", {
+      style: isActive(s) ? S.badgeActive : S.badgeDisabled
+    }, isActive(s) ? "Active" : "Inactive");
+  };
   return /*#__PURE__*/_react.default.createElement(_Layout.default, null, loading && /*#__PURE__*/_react.default.createElement(_Loader.default, null), /*#__PURE__*/_react.default.createElement("div", {
     style: S.page
   }, /*#__PURE__*/_react.default.createElement("div", {
@@ -305,7 +372,14 @@ function Servicespage() {
   }, "Services")), /*#__PURE__*/_react.default.createElement("button", {
     style: showForm ? S.cancelBtn : S.addBtn,
     onClick: handleToggleForm
-  }, showForm ? "Cancel" : "+ Add Service")), showForm && /*#__PURE__*/_react.default.createElement("div", {
+  }, showForm ? "Cancel" : "+ Add Service")), planDisabledCount > 0 && /*#__PURE__*/_react.default.createElement("div", {
+    style: S.planBanner
+  }, /*#__PURE__*/_react.default.createElement("p", {
+    style: S.planBannerText
+  }, planDisabledCount, " service", planDisabledCount === 1 ? "" : "s", " ", planDisabledCount === 1 ? "is" : "are", " currently inactive due to your plan's limit. Turn one on below \u2014 if you're at capacity, turn off another active service first, or upgrade for more room."), /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
+    to: _routes.ROUTES.vendorMembership,
+    style: S.planBannerLink
+  }, "Upgrade Plan")), showForm && /*#__PURE__*/_react.default.createElement("div", {
     style: S.form
   }, /*#__PURE__*/_react.default.createElement("form", {
     onSubmit: handleFormSubmit
@@ -334,7 +408,7 @@ function Servicespage() {
     label: "Service Category",
     onChange: e => setCategoryId(e.target.value),
     required: true
-  }, categories === null || categories === void 0 ? void 0 : categories.filter(c => c.category.status === "active").map(c => /*#__PURE__*/_react.default.createElement(_material.MenuItem, {
+  }, categories?.filter(c => c.category.status === "active").map(c => /*#__PURE__*/_react.default.createElement(_material.MenuItem, {
     key: c.id,
     value: c.category.id
   }, c.category.title)))), /*#__PURE__*/_react.default.createElement(_material.TextField, {
@@ -366,7 +440,7 @@ function Servicespage() {
     size: "small"
   }, /*#__PURE__*/_react.default.createElement(_material.InputLabel, {
     id: "gender-label"
-  }, "Gender"), /*#__PURE__*/_react.default.createElement(_material.Select, {
+  }, "Gender (Optional)"), /*#__PURE__*/_react.default.createElement(_material.Select, {
     labelId: "gender-label",
     value: gender,
     label: "Gender",
@@ -387,14 +461,16 @@ function Servicespage() {
   }, h)))), /*#__PURE__*/_react.default.createElement("tbody", null, services && services.length > 0 ? services.map((s, i) => /*#__PURE__*/_react.default.createElement("tr", {
     key: s.id,
     style: {
-      background: i % 2 === 0 ? "#fff" : "#fafaf8"
+      background: i % 2 === 0 ? "#fff" : "#fafaf8",
+      ...(isPlanDisabled(s) ? S.rowPlanDisabled : {})
     }
   }, /*#__PURE__*/_react.default.createElement("td", {
     style: S.tdNum
   }, i + 1), /*#__PURE__*/_react.default.createElement("td", {
-    style: _objectSpread(_objectSpread({}, S.td), {}, {
+    style: {
+      ...S.td,
       fontWeight: 500
-    })
+    }
   }, s.title), /*#__PURE__*/_react.default.createElement("td", {
     style: S.td
   }, s.category.title), /*#__PURE__*/_react.default.createElement("td", {
@@ -402,19 +478,18 @@ function Servicespage() {
   }, s.eta), /*#__PURE__*/_react.default.createElement("td", {
     style: S.td
   }, s.currency, " ", s.price), /*#__PURE__*/_react.default.createElement("td", {
-    style: _objectSpread(_objectSpread({}, S.td), {}, {
+    style: {
+      ...S.td,
       color: s.gender ? "#1a1a2e" : "#aaa"
-    })
+    }
   }, s.gender ? s.gender.charAt(0).toUpperCase() + s.gender.slice(1) : "—"), /*#__PURE__*/_react.default.createElement("td", {
     style: S.td
-  }, /*#__PURE__*/_react.default.createElement("span", {
-    style: isActive(s) ? S.badgeActive : S.badgeDisabled
-  }, s.status === "active" && s.is_active_by_admin == 1 ? "Active" : s.is_active_by_admin != 1 ? "Disabled by admin" : "Inactive")), /*#__PURE__*/_react.default.createElement("td", {
+  }, renderStatusBadge(s)), /*#__PURE__*/_react.default.createElement("td", {
     style: S.td
-  }, s.is_active_by_admin == 1 && /*#__PURE__*/_react.default.createElement(_ActiveDeactiveSwitch.default, {
+  }, isAdminDisabled(s) ? null : /*#__PURE__*/_react.default.createElement(_ActiveDeactiveSwitch.default, {
     id: s.id,
     apiUrl: "/updateServicesStatus",
-    status: s.status,
+    status: s.status === "active" && !isPlanDisabled(s) ? "active" : "inactive",
     onStatusChange: handleStatusChange
   })), /*#__PURE__*/_react.default.createElement("td", {
     style: S.td
@@ -429,11 +504,12 @@ function Servicespage() {
     onStatusChange: handleStatusChange
   })))) : /*#__PURE__*/_react.default.createElement("tr", null, /*#__PURE__*/_react.default.createElement("td", {
     colSpan: 10,
-    style: _objectSpread(_objectSpread({}, S.td), {}, {
+    style: {
+      ...S.td,
       textAlign: "center",
       color: "#aaa",
       padding: "32px"
-    })
+    }
   }, "No services found")))))));
 }
 var _default = exports.default = Servicespage;

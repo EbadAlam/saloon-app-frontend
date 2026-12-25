@@ -1,9 +1,7 @@
+import React from "react";
 import "./App.scss";
 import "./responsive.scss";
-import React from "react";
 import { Route, Routes } from "react-router-dom";
-// import Home from './screens/Home/HomeNew';
-import Login from "./screens/Login/Login";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Dashboard from "./components/Admin/Dashboard/Dashboard";
 import Signup from "./screens/Signup/Signup";
@@ -61,18 +59,17 @@ import Pricing from "./screens/Pricing/Pricing";
 import HelpCenter from "./screens/HelpCenter/HelpCenter";
 import MasterInqueriesPage from "./components/Admin/MasterAdmin/Inqueries/Inqueries";
 import CategoryPage from "./screens/CategoryPage/CategoryPage";
-import Home from "./screens/Home/HomeNewDesign";
 import AdminPortfolioPage from "./components/Admin/PortfolioPage/PortfolioPage";
 import Bundlespage from "./components/Admin/Bundles/Bundles";
 import MasterBundlesPage from "./components/Admin/MasterAdmin/Bundles/Bundles";
 import LoginSignupPage from "./screens/Login/LoginSignup";
 import MasterMembershipPlansPage from "./components/Admin/MasterAdmin/MembershipPlansPage/MembershipPlansPage";
 import MasterVendorsSubscriptionsPage from "./components/Admin/MasterAdmin/VendorsSubscriptions/VendorsSubscriptions";
+import Home from "./screens/Home/v2/Home";
 
 function App({ initialData }) {
   return (
     <AppWrapper>
-      {/* <BrowserRouter basename="/new-site/frontend"> */}
       <ScrollToTop />
       <Routes>
         <Route path={ROUTES.setupStore} element={<SetupStore />} />
@@ -379,7 +376,6 @@ function App({ initialData }) {
           }
         />
       </Routes>
-      {/* </BrowserRouter> */}
     </AppWrapper>
   );
 }

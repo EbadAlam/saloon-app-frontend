@@ -12,12 +12,10 @@ var _StarRating = _interopRequireDefault(require("../StarRating/StarRating"));
 var _LocationPin = _interopRequireDefault(require("@mui/icons-material/LocationPin"));
 var _Star = _interopRequireDefault(require("@mui/icons-material/Star"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function StoreCard(_ref) {
-  let {
-    storeDetails
-  } = _ref;
-  const calculateAverageRating = function () {
-    let reviews = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+function StoreCard({
+  storeDetails
+}) {
+  const calculateAverageRating = (reviews = []) => {
     const total = reviews.reduce((sum, r) => sum + parseFloat(r.rating || 0), 0);
     return reviews.length > 0 ? (total / reviews.length).toFixed(1) : "";
   };
@@ -29,10 +27,10 @@ function StoreCard(_ref) {
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "store_image"
   }, storeDetails.thumbnail ? /*#__PURE__*/_react.default.createElement("img", {
-    src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(storeDetails.thumbnail),
+    src: `${process.env.REACT_APP_IMG_URL}/${storeDetails.thumbnail}`,
     alt: ""
   }) : /*#__PURE__*/_react.default.createElement("img", {
-    src: "".concat(process.env.REACT_APP_BASE_URL, "/store-dummy-img.png"),
+    src: `${process.env.REACT_APP_BASE_URL}/store-dummy-img.png`,
     alt: ""
   })), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "store_content"

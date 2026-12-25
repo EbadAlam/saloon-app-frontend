@@ -16,14 +16,15 @@ var _reactRouterDom = require("react-router-dom");
 var _ArrowForward = _interopRequireDefault(require("@mui/icons-material/ArrowForward"));
 var _SnackBarContext = require("../../contexts/SnackBarContext");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const TIME_OPTIONS = Array.from({
   length: 24
 }, (_, i) => {
   const hour = i % 12 === 0 ? 12 : i % 12;
   const suffix = i < 12 ? 'AM' : 'PM';
-  return "".concat(hour, ":00 ").concat(suffix);
+  return `${hour}:00 ${suffix}`;
 });
 let debounceTimer;
 function SearchBar() {
@@ -99,7 +100,7 @@ function SearchBar() {
         longitude
       } = position.coords;
       try {
-        const res = await fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=".concat(latitude, "&lon=").concat(longitude));
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
         const data = await res.json();
         const address = data.display_name || 'Current Location';
         setLocation(address);
@@ -146,16 +147,13 @@ function SearchBar() {
   }, []);
   const capitalize = str => str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
   const isMobile = (0, _material.useMediaQuery)("(max-width:600px)");
-  const CustomPopper = props => {
-    var _props$anchorEl;
-    return /*#__PURE__*/_react.default.createElement(_material.Popper, _extends({}, props, {
-      style: {
-        width: "auto",
-        minWidth: (_props$anchorEl = props.anchorEl) === null || _props$anchorEl === void 0 ? void 0 : _props$anchorEl.clientWidth
-      },
-      placement: "bottom-start"
-    }));
-  };
+  const CustomPopper = props => /*#__PURE__*/_react.default.createElement(_material.Popper, _extends({}, props, {
+    style: {
+      width: "auto",
+      minWidth: props.anchorEl?.clientWidth
+    },
+    placement: "bottom-start"
+  }));
   return /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "searchBarDiv gradient-border",
     display: "flex",
@@ -277,7 +275,7 @@ function SearchBar() {
   }, /*#__PURE__*/_react.default.createElement(_material.TextField, {
     variant: "standard",
     placeholder: "Time",
-    value: startTime && endTime ? "".concat(startTime, " - ").concat(endTime) : '',
+    value: startTime && endTime ? `${startTime} - ${endTime}` : '',
     onFocus: () => setShowTimeBox(true),
     autoComplete: "off"
   })), showTimeBox && /*#__PURE__*/_react.default.createElement(_material.Box, {
@@ -342,7 +340,7 @@ function SearchBar() {
         params.append('startTime', startTime);
         params.append('endTime', endTime);
       }
-      navigate("".concat(_routes.ROUTES.searchPage, "?").concat(params.toString()));
+      navigate(`${_routes.ROUTES.searchPage}?${params.toString()}`);
     }
   }, "Search")), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "search_btn_mobile"
@@ -355,7 +353,7 @@ function SearchBar() {
         params.append('startTime', startTime);
         params.append('endTime', endTime);
       }
-      navigate("".concat(_routes.ROUTES.searchPage, "?").concat(params.toString()));
+      navigate(`${_routes.ROUTES.searchPage}?${params.toString()}`);
     }
   }, /*#__PURE__*/_react.default.createElement(_ArrowForward.default, null))));
 }

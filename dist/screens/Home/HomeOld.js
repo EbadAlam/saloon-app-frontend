@@ -19,12 +19,12 @@ var _StoreCard = _interopRequireDefault(require("../../components/StoreCard/Stor
 var _ReviewsSlider = _interopRequireDefault(require("../../components/ReviewsSlider/ReviewsSlider"));
 var _SearchBar = _interopRequireDefault(require("../../components/SearchBar/SearchBar"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 const isBrowser = typeof window !== "undefined";
 function Home() {
-  var _location$state, _stores$new, _stores$trending;
   const location = (0, _reactRouterDom.useLocation)();
-  const [successMessage, setSuccessMessage] = (0, _react.useState)(((_location$state = location.state) === null || _location$state === void 0 ? void 0 : _location$state.successMessage) || "");
+  const [successMessage, setSuccessMessage] = (0, _react.useState)(location.state?.successMessage || "");
   const [loading, setLoading] = (0, _react.useState)(true);
   const [stores, setStores] = (0, _react.useState)({});
   const [categories, setCategories] = (0, _react.useState)([]);
@@ -94,12 +94,11 @@ function Home() {
       }
     }]
   };
-  const calculateAverageRating = function () {
-    let reviews = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+  const calculateAverageRating = (reviews = []) => {
     const total = reviews.reduce((sum, r) => sum + parseFloat(r.rating || 0), 0);
     return reviews.length > 0 ? (total / reviews.length).toFixed(1) : "";
   };
-  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "{process.env.REACT_APP_NAME}"), /*#__PURE__*/_react.default.createElement("meta", {
+  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, process.env.REACT_APP_NAME), /*#__PURE__*/_react.default.createElement("meta", {
     name: "description",
     content: "A place where you can find al nearby saloons and book an appointment just by sitting at home"
   })), loading ? /*#__PURE__*/_react.default.createElement(_SkeletonHome.default, null) : /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_material.Box, {
@@ -145,8 +144,7 @@ function Home() {
     className: "view_all"
   }, "View All"))), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "stores_cards"
-  }, (stores === null || stores === void 0 || (_stores$new = stores.new) === null || _stores$new === void 0 ? void 0 : _stores$new.length) > 0 && stores.new.slice(0, 4).map((singleStore, index) => {
-    var _singleStore$reviews$;
+  }, stores?.new?.length > 0 && stores.new.slice(0, 4).map((singleStore, index) => {
     const rating = calculateAverageRating(singleStore.reviews);
     return /*#__PURE__*/_react.default.createElement(_material.Box, {
       className: "store_card",
@@ -156,10 +154,10 @@ function Home() {
     }, /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
       to: _routes.ROUTES.getStoreFrontPage(singleStore.slug)
     }, singleStore.thumbnail ? /*#__PURE__*/_react.default.createElement("img", {
-      src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(singleStore.thumbnail),
+      src: `${process.env.REACT_APP_IMG_URL}/${singleStore.thumbnail}`,
       alt: ""
     }) : /*#__PURE__*/_react.default.createElement("img", {
-      src: "".concat(process.env.REACT_APP_BASE_URL, "/store-dummy-img.png"),
+      src: `${process.env.REACT_APP_BASE_URL}/store-dummy-img.png`,
       alt: ""
     }))), /*#__PURE__*/_react.default.createElement(_material.Box, {
       className: "store_content"
@@ -173,7 +171,7 @@ function Home() {
       rating: rating,
       color: "#ffb200",
       size: "small"
-    }), " (", (_singleStore$reviews$ = singleStore.reviews.length) !== null && _singleStore$reviews$ !== void 0 ? _singleStore$reviews$ : 0, ")"), /*#__PURE__*/_react.default.createElement(_material.Box, {
+    }), " (", singleStore.reviews.length ?? 0, ")"), /*#__PURE__*/_react.default.createElement(_material.Box, {
       className: "address"
     }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
       variant: "body1"
@@ -196,8 +194,7 @@ function Home() {
     className: "view_all"
   }, "View All"))), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "stores_cards"
-  }, (stores === null || stores === void 0 || (_stores$trending = stores.trending) === null || _stores$trending === void 0 ? void 0 : _stores$trending.length) > 0 && stores.trending.slice(0, 4).map((singleStore, index) => {
-    var _singleStore$reviews$2;
+  }, stores?.trending?.length > 0 && stores.trending.slice(0, 4).map((singleStore, index) => {
     const rating = calculateAverageRating(singleStore.reviews);
     return /*#__PURE__*/_react.default.createElement(_material.Box, {
       className: "store_card",
@@ -207,10 +204,10 @@ function Home() {
     }, /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
       to: _routes.ROUTES.getStoreFrontPage(singleStore.slug)
     }, singleStore.thumbnail ? /*#__PURE__*/_react.default.createElement("img", {
-      src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(singleStore.thumbnail),
+      src: `${process.env.REACT_APP_IMG_URL}/${singleStore.thumbnail}`,
       alt: ""
     }) : /*#__PURE__*/_react.default.createElement("img", {
-      src: "".concat(process.env.REACT_APP_BASE_URL, "/store-dummy-img.png"),
+      src: `${process.env.REACT_APP_BASE_URL}/store-dummy-img.png`,
       alt: ""
     }))), /*#__PURE__*/_react.default.createElement(_material.Box, {
       className: "store_content"
@@ -224,7 +221,7 @@ function Home() {
       rating: rating,
       color: "#ffb200",
       size: "small"
-    }), " (", (_singleStore$reviews$2 = singleStore.reviews.length) !== null && _singleStore$reviews$2 !== void 0 ? _singleStore$reviews$2 : 0, ")"), /*#__PURE__*/_react.default.createElement(_material.Box, {
+    }), " (", singleStore.reviews.length ?? 0, ")"), /*#__PURE__*/_react.default.createElement(_material.Box, {
       className: "address"
     }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
       variant: "body1"

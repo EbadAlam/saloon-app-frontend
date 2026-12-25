@@ -14,7 +14,8 @@ var _DummyImage = _interopRequireDefault(require("../../DummyImage/DummyImage"))
 var _reactRouterDom = require("react-router-dom");
 var _SnackBarContext = require("../../../contexts/SnackBarContext");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 function AdminBookingsPage() {
   const {
     storeId
@@ -39,7 +40,7 @@ function AdminBookingsPage() {
     try {
       const {
         data
-      } = await _axiosClient.default.get("/getBooking/".concat(storeId));
+      } = await _axiosClient.default.get(`/getBooking/${storeId}`);
       setBookings(data.bookings);
     } catch (error) {
       console.error('Failed to fetch services:', error);
@@ -47,8 +48,7 @@ function AdminBookingsPage() {
       setLoading(false);
     }
   };
-  const handleStatusChange = function (newStatus) {
-    let fetch = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+  const handleStatusChange = (newStatus, fetch = true) => {
     setAlertMessage(newStatus.message);
     if (newStatus.success) {
       setAlertMessageType('success');
@@ -72,7 +72,7 @@ function AdminBookingsPage() {
       };
       const {
         data
-      } = await _axiosClient.default.put("/updateBookingStatus/".concat(id), payload);
+      } = await _axiosClient.default.put(`/updateBookingStatus/${id}`, payload);
       setLoading(false);
       handleStatusChange(data);
     } catch (error) {
@@ -129,7 +129,7 @@ function AdminBookingsPage() {
   })), /*#__PURE__*/_react.default.createElement(_material.TableCell, {
     component: "tr",
     scope: "row"
-  }, new Date("1970-01-01T".concat(singleBooking.booking_time)).toLocaleTimeString('en-US', {
+  }, new Date(`1970-01-01T${singleBooking.booking_time}`).toLocaleTimeString('en-US', {
     hour: 'numeric',
     minute: '2-digit',
     hour12: true

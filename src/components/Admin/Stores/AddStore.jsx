@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { Box, TextField, Button, Typography, MenuItem } from "@mui/material";
+import {
+  Box,
+  TextField,
+  Button,
+  Typography,
+  MenuItem,
+  Autocomplete,
+} from "@mui/material";
 import AdminLayout from "../Layout/Layout";
 import axiosClient from "../../../axios-client";
 import { useAuth } from "../../../contexts/AuthContext";
@@ -8,6 +15,7 @@ import Loader from "../../Loader/Loader";
 import LocationPicker from "../../LocationPicker/LocationPicker";
 import { ROUTES } from "../../../routes";
 import { useSnackbar } from "../../../contexts/SnackBarContext";
+import { CITIES } from "../../../Utils/cities";
 
 const S = {
   page: { padding: "24px", background: "#f5f4f0", minHeight: "100vh" },
@@ -78,6 +86,7 @@ function AddStore() {
   const [form, setForm] = useState({
     title: "",
     address: "",
+    city: "",
     about: "",
     type: "",
     store_type: "physical_location",
@@ -109,6 +118,7 @@ function AddStore() {
     const formData = new FormData();
     formData.append("title", form.title);
     formData.append("address", form.address);
+    formData.append("city", form.city);
     formData.append("about", form.about);
     formData.append("user_id", user.id);
     formData.append("lat", form.lat);
@@ -230,7 +240,29 @@ function AddStore() {
               disabled={loading}
               sx={S.input}
             />
-
+            <Autocomplete
+              fullWidth
+              options={CITIES}
+              value={form.city || null}
+              onChange={(event, newValue) => {
+                setForm((prev) => ({
+                  ...prev,
+                  city: newValue || "",
+                }));
+              }}
+              disabled={loading}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="City"
+                  name="city"
+                  margin="normal"
+                  required
+                  placeholder="Search city..."
+                  sx={S.input}
+                />
+              )}
+            />
             {form.store_type === "physical_location" && (
               <Box sx={{ mt: 2, mb: 1 }}>
                 <span style={S.locationLabel}>Location</span>

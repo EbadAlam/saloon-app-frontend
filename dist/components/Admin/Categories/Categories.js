@@ -12,12 +12,8 @@ var _sweetalert = _interopRequireDefault(require("sweetalert2"));
 var _reactRouterDom = require("react-router-dom");
 var _NoData = _interopRequireDefault(require("../../NoData/NoData"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 function Categories() {
   const [loading, setLoading] = (0, _react.useState)(false);
   const [categories, setCategories] = (0, _react.useState)([]);
@@ -49,7 +45,7 @@ function Categories() {
       if (result.isConfirmed) {
         setLoading(true);
         // console.log(id, 'CategoryId');
-        _axiosClient.default.delete("/categories/delete/".concat(id)).then(() => {
+        _axiosClient.default.delete(`/categories/delete/${id}`).then(() => {
           fetchCategories();
           setLoading(false);
         }).catch(e => {
@@ -67,9 +63,10 @@ function Categories() {
     const isChecked = event.target.checked;
     setSelectAll(isChecked); // Update the checked state for all checkboxes in the tbody
     const updatedCategories = categories.map(category => {
-      return _objectSpread(_objectSpread({}, category), {}, {
+      return {
+        ...category,
         isChecked
-      });
+      };
     });
     setCategories(updatedCategories);
   };
@@ -77,9 +74,10 @@ function Categories() {
     const isChecked = event.target.checked;
     const updatedCategories = categories.map(category => {
       if (category.id === categoryId) {
-        return _objectSpread(_objectSpread({}, category), {}, {
+        return {
+          ...category,
           isChecked
-        });
+        };
       }
       return category;
     });
@@ -188,11 +186,11 @@ function Categories() {
     style: {
       width: '45%'
     },
-    src: "".concat(process.env.REACT_APP_LARAVEL_BASE_URL, "/").concat(category.cat_image),
+    src: `${process.env.REACT_APP_LARAVEL_BASE_URL}/${category.cat_image}`,
     alt: category.cat_title
   })), /*#__PURE__*/_react.default.createElement("td", null, /*#__PURE__*/_react.default.createElement(_reactRouterDom.NavLink, {
     className: "btn btn-success",
-    to: "/admin/categories/edit/".concat(category.cat_title)
+    to: `/admin/categories/edit/${category.cat_title}`
   }, "Edit")), /*#__PURE__*/_react.default.createElement("td", null, /*#__PURE__*/_react.default.createElement("button", {
     className: "btn btn-danger",
     onClick: () => categoryDelete(category.id)

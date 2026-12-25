@@ -371,22 +371,6 @@ function SetupStore() {
                     onChange={handleChange}
                   />
                 </Box>
-                {/* <Box className={`bt-setup-option ${form.store_type === 'online_service' ? 'active' : ''}`}>
-                                    <label htmlFor="store_type3">
-                                        <span className="bt-setup-option__icon">
-                                            <VideocamIcon />
-                                        </span>
-                                        <span className="bt-setup-option__label">I provide virtual services online</span>
-                                    </label>
-                                    <input
-                                        type="radio"
-                                        id="store_type3"
-                                        name="store_type"
-                                        value="online_service"
-                                        checked={form.store_type === 'online_service'}
-                                        onChange={handleChange}
-                                    />
-                                </Box> */}
               </Box>
             </Box>
           ) : step === 5 ? (

@@ -9,12 +9,11 @@ var _Star = _interopRequireDefault(require("@mui/icons-material/Star"));
 var _StarHalf = _interopRequireDefault(require("@mui/icons-material/StarHalf"));
 var _StarBorder = _interopRequireDefault(require("@mui/icons-material/StarBorder"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-const StarRating = _ref => {
-  let {
-    rating,
-    size = 'medium',
-    color = '#333333'
-  } = _ref;
+const StarRating = ({
+  rating,
+  size = 'medium',
+  color = '#333333'
+}) => {
   const stars = [];
   for (let i = 0; i < 5; i++) {
     const filled = i + 1 <= rating;

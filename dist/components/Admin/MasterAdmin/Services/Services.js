@@ -16,12 +16,8 @@ var _routes = require("../../../../routes");
 var _ActiveDeactiveSwitchMaster = _interopRequireDefault(require("../../../ActiveDeactiveSwitch/ActiveDeactiveSwitchMaster"));
 var _SnackBarContext = require("../../../../contexts/SnackBarContext");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 const S = {
   page: {
     padding: '24px',
@@ -95,10 +91,9 @@ const S = {
   }
 };
 function MasterServicesPage() {
-  var _location$state$highl, _location$state;
   const [loading, setLoading] = (0, _react.useState)(true);
   const location = (0, _reactRouterDom.useLocation)();
-  const [highlightId, setHighlightId] = (0, _react.useState)((_location$state$highl = (_location$state = location.state) === null || _location$state === void 0 ? void 0 : _location$state.highlightId) !== null && _location$state$highl !== void 0 ? _location$state$highl : '');
+  const [highlightId, setHighlightId] = (0, _react.useState)(location.state?.highlightId ?? '');
   const highlightedRef = (0, _react.useRef)(null);
   const [services, setServices] = (0, _react.useState)([]);
   const {
@@ -114,13 +109,12 @@ function MasterServicesPage() {
   (0, _react.useEffect)(() => {
     fetchServices();
   }, []);
-  const fetchServices = async function () {
-    let page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
+  const fetchServices = async (page = 1) => {
     setLoading(true);
     try {
       const {
         data
-      } = await _axiosClient.default.get("/getAllServices?page=".concat(page));
+      } = await _axiosClient.default.get(`/getAllServices?page=${page}`);
       setServices(data.services.data);
       setPagination({
         current_page: data.services.current_page,
@@ -150,8 +144,7 @@ function MasterServicesPage() {
       return () => clearTimeout(timeout);
     }
   }, [highlightId, loading, services]);
-  const handleStatusChange = function (newStatus) {
-    let fetch = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+  const handleStatusChange = (newStatus, fetch = true) => {
     setAlertMessage(newStatus.message);
     if (newStatus.success) {
       setAlertMessageType('success');
@@ -204,69 +197,69 @@ function MasterServicesPage() {
     style: S.th
   }, "Change Status"), /*#__PURE__*/_react.default.createElement("th", {
     style: S.th
-  }, "Delete"))), /*#__PURE__*/_react.default.createElement("tbody", null, services && services.length > 0 ? services.map((singleSer, index) => {
-    var _singleSer$store, _singleSer$store2, _singleSer$category, _singleSer$category2, _singleSer$gender;
-    return /*#__PURE__*/_react.default.createElement("tr", {
-      key: singleSer.id,
-      ref: singleSer.id === highlightId ? highlightedRef : null,
-      style: {
-        background: index % 2 === 0 ? '#fff' : '#fafaf8'
-      }
-    }, /*#__PURE__*/_react.default.createElement("td", {
-      style: S.tdNum
-    }, index + 1), /*#__PURE__*/_react.default.createElement("td", {
-      style: _objectSpread(_objectSpread({}, S.td), {}, {
-        fontWeight: 500
-      })
-    }, singleSer.title), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
-      to: _routes.ROUTES.getStoreFrontPage((_singleSer$store = singleSer.store) === null || _singleSer$store === void 0 ? void 0 : _singleSer$store.slug),
-      target: "_blank",
-      rel: "noopener noreferrer",
-      style: S.linkText
-    }, (_singleSer$store2 = singleSer.store) === null || _singleSer$store2 === void 0 ? void 0 : _singleSer$store2.title)), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, singleSer.currency, " ", singleSer.price), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, singleSer.eta), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
-      to: _routes.ROUTES.masterAdminServicesCategories,
-      state: {
-        highlightId: (_singleSer$category = singleSer.category) === null || _singleSer$category === void 0 ? void 0 : _singleSer$category.id
-      },
-      style: S.linkText
-    }, (_singleSer$category2 = singleSer.category) === null || _singleSer$category2 === void 0 ? void 0 : _singleSer$category2.title)), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, (_singleSer$gender = singleSer.gender) !== null && _singleSer$gender !== void 0 ? _singleSer$gender : '-'), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, /*#__PURE__*/_react.default.createElement("span", {
-      style: _objectSpread(_objectSpread({}, S.statusText), {}, {
-        color: singleSer.status === 'active' && singleSer.is_active_by_admin == 1 ? '#27500a' : '#791f1f'
-      })
-    }, singleSer.status === 'active' && singleSer.is_active_by_admin == 1 ? 'active' : singleSer.is_active_by_admin != 1 ? 'Disabled by admin' : "")), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, /*#__PURE__*/_react.default.createElement(_ActiveDeactiveSwitchMaster.default, {
-      id: singleSer.id,
-      apiUrl: "/updateStatusMaster",
-      status: singleSer.is_active_by_admin,
-      model: 'Service',
-      onStatusChange: handleStatusChange
-    })), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, /*#__PURE__*/_react.default.createElement(_DeleteButton.default, {
-      id: singleSer.id,
-      url: "/deleteServices",
-      onStatusChange: handleStatusChange
-    })));
-  }) : /*#__PURE__*/_react.default.createElement("tr", null, /*#__PURE__*/_react.default.createElement("td", {
+  }, "Delete"))), /*#__PURE__*/_react.default.createElement("tbody", null, services && services.length > 0 ? services.map((singleSer, index) => /*#__PURE__*/_react.default.createElement("tr", {
+    key: singleSer.id,
+    ref: singleSer.id === highlightId ? highlightedRef : null,
+    style: {
+      background: index % 2 === 0 ? '#fff' : '#fafaf8'
+    }
+  }, /*#__PURE__*/_react.default.createElement("td", {
+    style: S.tdNum
+  }, index + 1), /*#__PURE__*/_react.default.createElement("td", {
+    style: {
+      ...S.td,
+      fontWeight: 500
+    }
+  }, singleSer.title), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
+    to: _routes.ROUTES.getStoreFrontPage(singleSer.store?.slug),
+    target: "_blank",
+    rel: "noopener noreferrer",
+    style: S.linkText
+  }, singleSer.store?.title)), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, singleSer.currency, " ", singleSer.price), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, singleSer.eta), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
+    to: _routes.ROUTES.masterAdminServicesCategories,
+    state: {
+      highlightId: singleSer.category?.id
+    },
+    style: S.linkText
+  }, singleSer.category?.title)), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, singleSer.gender ?? '-'), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, /*#__PURE__*/_react.default.createElement("span", {
+    style: {
+      ...S.statusText,
+      color: singleSer.status === 'active' && singleSer.is_active_by_admin == 1 ? '#27500a' : '#791f1f'
+    }
+  }, singleSer.status === 'active' && singleSer.is_active_by_admin == 1 ? 'active' : singleSer.is_active_by_admin != 1 ? 'Disabled by admin' : "")), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, /*#__PURE__*/_react.default.createElement(_ActiveDeactiveSwitchMaster.default, {
+    id: singleSer.id,
+    apiUrl: "/updateStatusMaster",
+    status: singleSer.is_active_by_admin,
+    model: 'Service',
+    onStatusChange: handleStatusChange
+  })), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, /*#__PURE__*/_react.default.createElement(_DeleteButton.default, {
+    id: singleSer.id,
+    url: "/deleteServices",
+    onStatusChange: handleStatusChange
+  })))) : /*#__PURE__*/_react.default.createElement("tr", null, /*#__PURE__*/_react.default.createElement("td", {
     colSpan: 10,
-    style: _objectSpread(_objectSpread({}, S.td), {}, {
+    style: {
+      ...S.td,
       textAlign: 'center',
       color: '#aaa',
       padding: '32px'
-    })
+    }
   }, "No Services"))))), /*#__PURE__*/_react.default.createElement("div", {
     style: {
       marginTop: '16px'

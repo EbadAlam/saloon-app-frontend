@@ -14,12 +14,8 @@ var _axiosClient = _interopRequireDefault(require("../../../axios-client"));
 var _SnackBarContext = require("../../../contexts/SnackBarContext");
 var _ArrowBack = _interopRequireDefault(require("@mui/icons-material/ArrowBack"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 const S = {
   page: {
     padding: "24px",
@@ -173,11 +169,11 @@ function ServiceCategoriesPage() {
     try {
       const {
         data
-      } = await _axiosClient.default.get("/getServicesCategory/".concat(storeId));
+      } = await _axiosClient.default.get(`/getServicesCategory/${storeId}`);
       setServiceCategories(data.categories || []);
-      setStoreName(data.storeName || '');
+      setStoreName(data.storeName || "");
     } catch (error) {
-      console.error('Failed to fetch categories:', error);
+      console.error("Failed to fetch categories:", error);
     } finally {
       setLoading(false);
     }
@@ -187,10 +183,10 @@ function ServiceCategoriesPage() {
     try {
       const {
         data
-      } = await _axiosClient.default.get('/getAllCategories');
+      } = await _axiosClient.default.get("/getAllCategories");
       setAllCategories(data.categories || []);
     } catch (error) {
-      console.error('Failed to fetch all categories:', error);
+      console.error("Failed to fetch all categories:", error);
     } finally {
       setAllCatLoading(false);
     }
@@ -205,12 +201,12 @@ function ServiceCategoriesPage() {
   const handleSave = async () => {
     try {
       if (selectedCategories.length > 0) {
-        await _axiosClient.default.post("/addCategoriesToStore/".concat(storeId), {
+        await _axiosClient.default.post(`/addCategoriesToStore/${storeId}`, {
           category_ids: selectedCategories
         });
       }
       if (removeCategories.length > 0) {
-        await _axiosClient.default.post("/removeCategoriesFromStore/", {
+        await _axiosClient.default.post(`/removeCategoriesFromStore/`, {
           ids: removeCategories
         });
       }
@@ -219,7 +215,7 @@ function ServiceCategoriesPage() {
       setRemoveCategories([]);
       showSnackbar("Changes saved successfully!", "success");
     } catch (error) {
-      console.error('Error saving changes:', error);
+      console.error("Error saving changes:", error);
       showSnackbar("Failed to save changes.", "error");
     }
   };
@@ -265,34 +261,32 @@ function ServiceCategoriesPage() {
     style: S.th
   }, "Title"), /*#__PURE__*/_react.default.createElement("th", {
     style: S.thRight
-  }, "Remove"))), /*#__PURE__*/_react.default.createElement("tbody", null, serviceCategories.length > 0 ? serviceCategories.filter(c => c.category.status == 'active').map((cat, i) => {
-    var _cat$category;
-    return /*#__PURE__*/_react.default.createElement("tr", {
-      key: cat.category_id
-    }, /*#__PURE__*/_react.default.createElement("td", {
-      style: S.tdNum
-    }, i + 1), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, (_cat$category = cat.category) === null || _cat$category === void 0 ? void 0 : _cat$category.title, " "), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.tdRight
-    }, /*#__PURE__*/_react.default.createElement("input", {
-      type: "checkbox",
-      checked: removeCategories.includes(cat.id),
-      onChange: () => handleRemoveCheckboxChange(cat.id),
-      style: {
-        width: 15,
-        height: 15,
-        accentColor: "#1a1a2e",
-        cursor: "pointer"
-      }
-    })));
-  }) : /*#__PURE__*/_react.default.createElement("tr", null, /*#__PURE__*/_react.default.createElement("td", {
+  }, "Remove"))), /*#__PURE__*/_react.default.createElement("tbody", null, serviceCategories.length > 0 ? serviceCategories.filter(c => c.category.status == "active").map((cat, i) => /*#__PURE__*/_react.default.createElement("tr", {
+    key: cat.category_id
+  }, /*#__PURE__*/_react.default.createElement("td", {
+    style: S.tdNum
+  }, i + 1), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, cat.category?.title, " "), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.tdRight
+  }, /*#__PURE__*/_react.default.createElement("input", {
+    type: "checkbox",
+    checked: removeCategories.includes(cat.id),
+    onChange: () => handleRemoveCheckboxChange(cat.id),
+    style: {
+      width: 15,
+      height: 15,
+      accentColor: "#1a1a2e",
+      cursor: "pointer"
+    }
+  })))) : /*#__PURE__*/_react.default.createElement("tr", null, /*#__PURE__*/_react.default.createElement("td", {
     colSpan: 3,
-    style: _objectSpread(_objectSpread({}, S.td), {}, {
+    style: {
+      ...S.td,
       textAlign: "center",
       color: "#aaa",
       padding: "28px"
-    })
+    }
   }, "No categories"))))), /*#__PURE__*/_react.default.createElement("div", {
     style: S.card
   }, /*#__PURE__*/_react.default.createElement("div", {
@@ -305,16 +299,22 @@ function ServiceCategoriesPage() {
     style: S.th
   }, "Title"), /*#__PURE__*/_react.default.createElement("th", {
     style: S.thRight
-  }, "Add"))), /*#__PURE__*/_react.default.createElement("tbody", null, availableCategories.filter(c => c.status === 'active').length > 0 ? availableCategories.filter(c => c.status === 'active').map((cat, i) => /*#__PURE__*/_react.default.createElement("tr", {
+  }, "Add"))), /*#__PURE__*/_react.default.createElement("tbody", null, availableCategories.filter(c => c.status === "active").length > 0 ? availableCategories.filter(c => c.status === "active").map((cat, i) => /*#__PURE__*/_react.default.createElement("tr", {
     key: cat.id
   }, /*#__PURE__*/_react.default.createElement("td", {
     style: S.tdNum
   }, i + 1), /*#__PURE__*/_react.default.createElement("td", {
     style: S.td
-  }, cat.title), /*#__PURE__*/_react.default.createElement("td", {
+  }, /*#__PURE__*/_react.default.createElement("label", {
+    htmlFor: `add-category-${cat.id}`,
+    style: {
+      cursor: "pointer"
+    }
+  }, cat.title)), /*#__PURE__*/_react.default.createElement("td", {
     style: S.tdRight
   }, /*#__PURE__*/_react.default.createElement("input", {
     type: "checkbox",
+    id: `add-category-${cat.id}`,
     checked: selectedCategories.includes(cat.id),
     onChange: () => handleAddCheckboxChange(cat.id),
     style: {
@@ -325,11 +325,12 @@ function ServiceCategoriesPage() {
     }
   })))) : /*#__PURE__*/_react.default.createElement("tr", null, /*#__PURE__*/_react.default.createElement("td", {
     colSpan: 3,
-    style: _objectSpread(_objectSpread({}, S.td), {}, {
+    style: {
+      ...S.td,
       textAlign: "center",
       color: "#aaa",
       padding: "28px"
-    })
+    }
   }, "No categories")))))), /*#__PURE__*/_react.default.createElement("button", {
     style: S.saveBtn(noChanges),
     onClick: handleSave,

@@ -18,12 +18,8 @@ var _routes = require("../../../../routes");
 var _SnackBarContext = require("../../../../contexts/SnackBarContext");
 var _ReloadButton = _interopRequireDefault(require("../../../ReloadButton/ReloadButton"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 const S = {
   page: {
     padding: '24px',
@@ -251,7 +247,6 @@ const S = {
   }
 };
 function UsersPage() {
-  var _location$state$highl, _location$state;
   const {
     user
   } = (0, _AuthContext.useAuth)();
@@ -265,7 +260,7 @@ function UsersPage() {
   const [stores, setStores] = (0, _react.useState)([]);
   const [showForm, setShowForm] = (0, _react.useState)(false);
   const location = (0, _reactRouterDom.useLocation)();
-  const [highlightId, setHighlightId] = (0, _react.useState)((_location$state$highl = (_location$state = location.state) === null || _location$state === void 0 ? void 0 : _location$state.highlightId) !== null && _location$state$highl !== void 0 ? _location$state$highl : '');
+  const [highlightId, setHighlightId] = (0, _react.useState)(location.state?.highlightId ?? '');
   const [alertOpen, setAlertOpen] = (0, _react.useState)(false);
   const {
     showSnackbar
@@ -296,13 +291,15 @@ function UsersPage() {
       files
     } = e.target;
     if (name === 'profileImage') {
-      setFormData(_objectSpread(_objectSpread({}, formData), {}, {
+      setFormData({
+        ...formData,
         profileImage: files[0]
-      }));
+      });
     } else {
-      setFormData(_objectSpread(_objectSpread({}, formData), {}, {
+      setFormData({
+        ...formData,
         [name]: value
-      }));
+      });
     }
   };
   (0, _react.useEffect)(() => {
@@ -319,13 +316,12 @@ function UsersPage() {
     fetchStores();
     fetchTeamMembers();
   }, []);
-  const fetchTeamMembers = async function () {
-    let page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
+  const fetchTeamMembers = async (page = 1) => {
     setLoading(true);
     try {
       const {
         data
-      } = await _axiosClient.default.get("/getAllUsers?page=".concat(page));
+      } = await _axiosClient.default.get(`/getAllUsers?page=${page}`);
       setUsers(data.users.data);
       setPagination({
         current_page: data.users.current_page,
@@ -353,14 +349,13 @@ function UsersPage() {
     setShowForm(prev => !prev);
   };
   const handleToggleEditForm = singleUser => {
-    var _singleUser$user_info, _singleUser$user_info2, _singleUser$user_info3;
     setFormData({
       id: singleUser.id,
       name: singleUser.username,
-      role: (_singleUser$user_info = singleUser.user_info) === null || _singleUser$user_info === void 0 ? void 0 : _singleUser$user_info.role,
-      designation: (_singleUser$user_info2 = singleUser.user_info) === null || _singleUser$user_info2 === void 0 ? void 0 : _singleUser$user_info2.designation,
+      role: singleUser.user_info?.role,
+      designation: singleUser.user_info?.designation,
       email: singleUser.email,
-      allowed_store: (_singleUser$user_info3 = singleUser.user_info) === null || _singleUser$user_info3 === void 0 ? void 0 : _singleUser$user_info3.allowed,
+      allowed_store: singleUser.user_info?.allowed,
       password: '',
       profileImage: null,
       store_id: null
@@ -384,7 +379,7 @@ function UsersPage() {
       dataToSend.append('allowed', formData.allowed_store);
       const {
         data
-      } = await _axiosClient.default.post("/addEditUserAdmin", dataToSend);
+      } = await _axiosClient.default.post(`/addEditUserAdmin`, dataToSend);
       if (data.success) {
         showAlert('success', formData.id ? 'User updated' : 'User added');
         fetchTeamMembers();
@@ -397,8 +392,7 @@ function UsersPage() {
       setLoading(false);
     }
   };
-  const handleStatusChange = function (newStatus) {
-    let fetch = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+  const handleStatusChange = (newStatus, fetch = true) => {
     showAlert(newStatus.success ? 'success' : 'error', newStatus.message);
     if (fetch) fetchTeamMembers();
   };
@@ -410,7 +404,7 @@ function UsersPage() {
       };
       const {
         data
-      } = await _axiosClient.default.put("/updateUserStatus/".concat(id), payload);
+      } = await _axiosClient.default.put(`/updateUserStatus/${id}`, payload);
       setLoading(false);
       handleStatusChange(data);
     } catch (error) {
@@ -434,24 +428,25 @@ function UsersPage() {
     }
   }, [alertMessage]);
   const filteredUsers = users.filter(u => {
-    var _u$user_info;
     const matchesSearch = u.username.toLowerCase().includes(search.toLowerCase()) || u.email.toLowerCase().includes(search.toLowerCase());
-    const matchesRole = roleFilter ? ((_u$user_info = u.user_info) === null || _u$user_info === void 0 ? void 0 : _u$user_info.role) === roleFilter : true;
+    const matchesRole = roleFilter ? u.user_info?.role === roleFilter : true;
     const matchesStatus = statusFilter ? u.account_status === statusFilter : true;
     return matchesSearch && matchesRole && matchesStatus;
   });
   const handleSelectAll = event => {
     const isChecked = event.target.checked;
     setSelectAll(isChecked);
-    setUsers(users.map(u => _objectSpread(_objectSpread({}, u), {}, {
+    setUsers(users.map(u => ({
+      ...u,
       isChecked
     })));
   };
   const handleCheckboxChange = (event, userId) => {
     const isChecked = event.target.checked;
-    setUsers(users.map(u => u.id === userId ? _objectSpread(_objectSpread({}, u), {}, {
+    setUsers(users.map(u => u.id === userId ? {
+      ...u,
       isChecked
-    }) : u));
+    } : u));
   };
   const handleOptionChange = event => setSelectedOption(event.target.value);
   const handleApply = () => {
@@ -490,7 +485,8 @@ function UsersPage() {
       fetchTeamMembers();
       setSelectAll(false);
       setSelectedOption('active');
-      setUsers(users.map(u => _objectSpread(_objectSpread({}, u), {}, {
+      setUsers(users.map(u => ({
+        ...u,
         isChecked: false
       })));
     } catch (error) {
@@ -633,9 +629,10 @@ function UsersPage() {
     value: search,
     onChange: e => setSearch(e.target.value)
   }), /*#__PURE__*/_react.default.createElement("select", {
-    style: _objectSpread(_objectSpread({}, S.filterInput), {}, {
+    style: {
+      ...S.filterInput,
       width: '130px'
-    }),
+    },
     value: roleFilter,
     onChange: e => setRoleFilter(e.target.value)
   }, /*#__PURE__*/_react.default.createElement("option", {
@@ -647,9 +644,10 @@ function UsersPage() {
   }, "Customer"), /*#__PURE__*/_react.default.createElement("option", {
     value: "worker"
   }, "Worker")), /*#__PURE__*/_react.default.createElement("select", {
-    style: _objectSpread(_objectSpread({}, S.filterInput), {}, {
+    style: {
+      ...S.filterInput,
       width: '130px'
-    }),
+    },
     value: statusFilter,
     onChange: e => setStatusFilter(e.target.value)
   }, /*#__PURE__*/_react.default.createElement("option", {
@@ -693,95 +691,98 @@ function UsersPage() {
     style: S.th
   }, "Edit"), /*#__PURE__*/_react.default.createElement("th", {
     style: S.th
-  }, "Delete"))), /*#__PURE__*/_react.default.createElement("tbody", null, filteredUsers && filteredUsers.length > 0 ? filteredUsers.map((singleUser, index) => {
-    var _singleUser$user_info4, _singleUser$user_info5, _singleUser$user_info6, _singleUser$user_info7, _singleUser$user_info8, _singleUser$user_info9, _singleUser$user_info0, _singleUser$stores, _singleUser$user_info1, _singleUser$worker_st, _singleUser$user_info10, _singleUser$user_info11;
-    return (singleUser === null || singleUser === void 0 || (_singleUser$user_info4 = singleUser.user_info) === null || _singleUser$user_info4 === void 0 ? void 0 : _singleUser$user_info4.role) !== 'master-admin' ? /*#__PURE__*/_react.default.createElement("tr", {
-      key: singleUser.id,
-      ref: singleUser.id === highlightId ? highlightedRef : null,
-      style: {
-        background: index % 2 === 0 ? '#fff' : '#fafaf8'
-      }
-    }, /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, /*#__PURE__*/_react.default.createElement("input", {
-      className: "allCheckboxes",
-      type: "checkbox",
-      value: singleUser.id,
-      checked: !!singleUser.isChecked,
-      onChange: event => handleCheckboxChange(event, singleUser.id)
-    })), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.tdNum
-    }, index + 1), /*#__PURE__*/_react.default.createElement("td", {
-      style: _objectSpread(_objectSpread({}, S.td), {}, {
-        fontWeight: 500
-      })
-    }, singleUser.username), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, singleUser.email, /*#__PURE__*/_react.default.createElement("span", {
-      style: _objectSpread(_objectSpread({}, S.badge), singleUser.email_verified == 'true' ? S.badgeVerified : S.badgeUnverified)
-    }, singleUser.email_verified == 'true' ? 'Verified' : 'Not Verified')), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, (_singleUser$user_info5 = singleUser.user_info) !== null && _singleUser$user_info5 !== void 0 && _singleUser$user_info5.profile_image ? ((_singleUser$user_info6 = singleUser.user_info) === null || _singleUser$user_info6 === void 0 ? void 0 : _singleUser$user_info6.signup_platform) == 'manual' ? /*#__PURE__*/_react.default.createElement("img", {
-      style: S.avatarImg,
-      src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(singleUser.user_info.profile_image),
-      alt: "Profile"
-    }) : /*#__PURE__*/_react.default.createElement("img", {
-      style: S.avatarImg,
-      src: singleUser.user_info.profile_image,
-      alt: ""
-    }) : /*#__PURE__*/_react.default.createElement(_DummyImage.default, {
-      username: singleUser.username
-    })), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, (singleUser === null || singleUser === void 0 || (_singleUser$user_info7 = singleUser.user_info) === null || _singleUser$user_info7 === void 0 ? void 0 : _singleUser$user_info7.role) == 'owner' ? 'Owner' : (singleUser === null || singleUser === void 0 || (_singleUser$user_info8 = singleUser.user_info) === null || _singleUser$user_info8 === void 0 ? void 0 : _singleUser$user_info8.role) == 'customer' ? 'Customer' : singleUser === null || singleUser === void 0 || (_singleUser$user_info9 = singleUser.user_info) === null || _singleUser$user_info9 === void 0 ? void 0 : _singleUser$user_info9.designation), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, (singleUser === null || singleUser === void 0 || (_singleUser$user_info0 = singleUser.user_info) === null || _singleUser$user_info0 === void 0 ? void 0 : _singleUser$user_info0.role) === 'owner' ? (_singleUser$stores = singleUser.stores) === null || _singleUser$stores === void 0 ? void 0 : _singleUser$stores.filter(store => store.status === 'active').map(store => /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
-      key: store.id,
-      to: _routes.ROUTES.getStoreFrontPage(store.slug),
-      target: "_blank",
-      rel: "noopener noreferrer",
-      style: S.storeLink
-    }, store.title)) : (singleUser === null || singleUser === void 0 || (_singleUser$user_info1 = singleUser.user_info) === null || _singleUser$user_info1 === void 0 ? void 0 : _singleUser$user_info1.role) === 'worker' && (singleUser === null || singleUser === void 0 || (_singleUser$worker_st = singleUser.worker_store) === null || _singleUser$worker_st === void 0 || (_singleUser$worker_st = _singleUser$worker_st.store) === null || _singleUser$worker_st === void 0 ? void 0 : _singleUser$worker_st.status) === 'active' ? /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
-      to: _routes.ROUTES.getStoreFrontPage(singleUser.worker_store.store.slug),
-      target: "_blank",
-      rel: "noopener noreferrer",
-      style: S.storeLink
-    }, singleUser.worker_store.store.title) : '-'), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, (singleUser === null || singleUser === void 0 || (_singleUser$user_info10 = singleUser.user_info) === null || _singleUser$user_info10 === void 0 ? void 0 : _singleUser$user_info10.role) == 'owner' ? (_singleUser$user_info11 = singleUser.user_info) === null || _singleUser$user_info11 === void 0 ? void 0 : _singleUser$user_info11.allowed : 0), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, /*#__PURE__*/_react.default.createElement("span", {
-      style: _objectSpread(_objectSpread({}, S.statusText), {}, {
-        color: singleUser.account_status === 'active' ? '#27500a' : '#791f1f'
-      })
-    }, singleUser.account_status)), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, /*#__PURE__*/_react.default.createElement("select", {
-      style: S.select,
-      value: ['active', 'deactive', 'suspend'].includes(singleUser.account_status) ? singleUser.account_status : 'active',
-      onChange: e => handleStatusChangeStatus(singleUser.id, e.target.value)
-    }, ['active', 'deactive', 'suspend', singleUser.email_verified == 'false' && 'verify'].filter(Boolean).map(status => /*#__PURE__*/_react.default.createElement("option", {
-      key: status,
-      value: status
-    }, status.charAt(0).toUpperCase() + status.slice(1))))), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, /*#__PURE__*/_react.default.createElement("button", {
-      style: S.editBtn,
-      onClick: () => handleToggleEditForm(singleUser)
-    }, "Edit")), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, /*#__PURE__*/_react.default.createElement(_DeleteButton.default, {
-      id: singleUser.id,
-      url: "/deleteTeamMember",
-      onStatusChange: handleStatusChange
-    }))) : null;
-  }) : /*#__PURE__*/_react.default.createElement("tr", null, /*#__PURE__*/_react.default.createElement("td", {
+  }, "Delete"))), /*#__PURE__*/_react.default.createElement("tbody", null, filteredUsers && filteredUsers.length > 0 ? filteredUsers.map((singleUser, index) => singleUser?.user_info?.role !== 'master-admin' ? /*#__PURE__*/_react.default.createElement("tr", {
+    key: singleUser.id,
+    ref: singleUser.id === highlightId ? highlightedRef : null,
+    style: {
+      background: index % 2 === 0 ? '#fff' : '#fafaf8'
+    }
+  }, /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, /*#__PURE__*/_react.default.createElement("input", {
+    className: "allCheckboxes",
+    type: "checkbox",
+    value: singleUser.id,
+    checked: !!singleUser.isChecked,
+    onChange: event => handleCheckboxChange(event, singleUser.id)
+  })), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.tdNum
+  }, index + 1), /*#__PURE__*/_react.default.createElement("td", {
+    style: {
+      ...S.td,
+      fontWeight: 500
+    }
+  }, singleUser.username), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, singleUser.email, /*#__PURE__*/_react.default.createElement("span", {
+    style: {
+      ...S.badge,
+      ...(singleUser.email_verified == 'true' ? S.badgeVerified : S.badgeUnverified)
+    }
+  }, singleUser.email_verified == 'true' ? 'Verified' : 'Not Verified')), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, singleUser.user_info?.profile_image ? singleUser.user_info?.signup_platform == 'manual' ? /*#__PURE__*/_react.default.createElement("img", {
+    style: S.avatarImg,
+    src: `${process.env.REACT_APP_IMG_URL}/${singleUser.user_info.profile_image}`,
+    alt: "Profile"
+  }) : /*#__PURE__*/_react.default.createElement("img", {
+    style: S.avatarImg,
+    src: singleUser.user_info.profile_image,
+    alt: ""
+  }) : /*#__PURE__*/_react.default.createElement(_DummyImage.default, {
+    username: singleUser.username
+  })), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, singleUser?.user_info?.role == 'owner' ? 'Owner' : singleUser?.user_info?.role == 'customer' ? 'Customer' : singleUser?.user_info?.designation), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, singleUser?.user_info?.role === 'owner' ? singleUser.stores?.filter(store => store.status === 'active').map(store => /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
+    key: store.id,
+    to: _routes.ROUTES.getStoreFrontPage(store.slug),
+    target: "_blank",
+    rel: "noopener noreferrer",
+    style: S.storeLink
+  }, store.title)) : singleUser?.user_info?.role === 'worker' && singleUser?.worker_store?.store?.status === 'active' ? /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
+    to: _routes.ROUTES.getStoreFrontPage(singleUser.worker_store.store.slug),
+    target: "_blank",
+    rel: "noopener noreferrer",
+    style: S.storeLink
+  }, singleUser.worker_store.store.title) : '-'), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, singleUser?.user_info?.role == 'owner' ? singleUser.user_info?.allowed : 0), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, /*#__PURE__*/_react.default.createElement("span", {
+    style: {
+      ...S.statusText,
+      color: singleUser.account_status === 'active' ? '#27500a' : '#791f1f'
+    }
+  }, singleUser.account_status)), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, /*#__PURE__*/_react.default.createElement("select", {
+    style: S.select,
+    value: ['active', 'deactive', 'suspend'].includes(singleUser.account_status) ? singleUser.account_status : 'active',
+    onChange: e => handleStatusChangeStatus(singleUser.id, e.target.value)
+  }, ['active', 'deactive', 'suspend', singleUser.email_verified == 'false' && 'verify'].filter(Boolean).map(status => /*#__PURE__*/_react.default.createElement("option", {
+    key: status,
+    value: status
+  }, status.charAt(0).toUpperCase() + status.slice(1))))), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, /*#__PURE__*/_react.default.createElement("button", {
+    style: S.editBtn,
+    onClick: () => handleToggleEditForm(singleUser)
+  }, "Edit")), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, /*#__PURE__*/_react.default.createElement(_DeleteButton.default, {
+    id: singleUser.id,
+    url: "/deleteTeamMember",
+    onStatusChange: handleStatusChange
+  }))) : null) : /*#__PURE__*/_react.default.createElement("tr", null, /*#__PURE__*/_react.default.createElement("td", {
     colSpan: 12,
-    style: _objectSpread(_objectSpread({}, S.td), {}, {
+    style: {
+      ...S.td,
       textAlign: 'center',
       color: '#aaa',
       padding: '32px'
-    })
+    }
   }, "No Users"))))), /*#__PURE__*/_react.default.createElement("div", {
     style: {
       marginTop: '16px'

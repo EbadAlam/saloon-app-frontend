@@ -23,15 +23,11 @@ var _LoginModal = _interopRequireDefault(require("../../components/LoginModal/Lo
 var _SnackBarContext = require("../../contexts/SnackBarContext");
 var _BookingConfirmModal = _interopRequireDefault(require("../../components/BookingConfirmModal/BookingConfirmModal"));
 var _reactIndianaDragScroll = _interopRequireDefault(require("react-indiana-drag-scroll"));
+require("./BookingPage.scss");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 function BookingPage() {
-  var _storeDetails$reviews, _storeDetails$service, _storeDetails$service2, _storeDetails$workers, _storeDetails$workers2;
   const {
     state
   } = (0, _reactRouterDom.useLocation)();
@@ -46,10 +42,10 @@ function BookingPage() {
   const scrollRef = (0, _react.useRef)(null);
 
   // ── Bundle vs Service booking mode ──────────────────────────────────────
-  const isBundleBooking = !!(state !== null && state !== void 0 && state.bundle);
-  const bundleData = (state === null || state === void 0 ? void 0 : state.bundle) || null;
-  const [storeDetails, setStoreDetails] = (0, _react.useState)((state === null || state === void 0 ? void 0 : state.storeDetails) || null);
-  const [loading, setLoading] = (0, _react.useState)(!(state !== null && state !== void 0 && state.storeDetails));
+  const isBundleBooking = !!state?.bundle;
+  const bundleData = state?.bundle || null;
+  const [storeDetails, setStoreDetails] = (0, _react.useState)(state?.storeDetails || null);
+  const [loading, setLoading] = (0, _react.useState)(!state?.storeDetails);
   const [loginLoading, setLoginLoading] = (0, _react.useState)(false);
   const [selectedCategory, setSelectedCategory] = (0, _react.useState)(null);
   const [loginMessage, setLoginMessage] = (0, _react.useState)("");
@@ -65,18 +61,20 @@ function BookingPage() {
   const [timeSlots, setTimeSlots] = (0, _react.useState)([]);
   const [selectedTimeSlot, setSelectedTimeSlot] = (0, _react.useState)("");
   const [selectedServices, setSelectedServices] = (0, _react.useState)(() => {
-    if (state !== null && state !== void 0 && state.bundle) {
-      return (state.bundle.services || []).map(s => _objectSpread(_objectSpread({}, s), {}, {
+    if (state?.bundle) {
+      return (state.bundle.services || []).map(s => ({
+        ...s,
         worker_id: "",
         worker_name: "",
         bundle_id: state.bundle.id
       }));
     }
-    if (state !== null && state !== void 0 && state.service) {
-      return [_objectSpread(_objectSpread({}, state.service), {}, {
+    if (state?.service) {
+      return [{
+        ...state.service,
         worker_id: "",
         worker_name: ""
-      })];
+      }];
     }
     return [];
   });
@@ -91,7 +89,7 @@ function BookingPage() {
       try {
         const {
           data
-        } = await _axiosClient.default.get("/getStoreBySlug/".concat(slug));
+        } = await _axiosClient.default.get(`/getStoreBySlug/${slug}`);
         // console.log('data', data.storeDetails);
         setStoreDetails(data.storeDetails);
       } catch (error) {
@@ -125,8 +123,6 @@ function BookingPage() {
   const navigate = (0, _reactRouterDom.useNavigate)();
   const handleClick = () => {
     if (step > 1) {
-      // Bundles skip the Professionals step (step 2), so going back from
-      // Time (step 3) should return to Services (step 1), not step 2.
       const prevStep = step === 3 && isBundleBooking ? 1 : step - 1;
       setStep(prevStep);
       setIndWorker(false);
@@ -146,16 +142,16 @@ function BookingPage() {
     }
   };
   const goToNextStep = () => {
-    // Bundles skip the Professionals step entirely.
     const nextStep = step === 1 && isBundleBooking ? 3 : step + 1;
     setStep(nextStep);
     setIndWorker(false);
   };
   const updateWorkerId = (serviceId, workerId, workerName) => {
-    setSelectedServices(prevServices => prevServices.map(service => service.id === serviceId ? _objectSpread(_objectSpread({}, service), {}, {
+    setSelectedServices(prevServices => prevServices.map(service => service.id === serviceId ? {
+      ...service,
       worker_id: workerId,
       worker_name: workerName
-    }) : service));
+    } : service));
   };
   const [selectedDate, setSelectedDate] = (0, _react.useState)(new Date().toISOString().split("T")[0]);
   const dates = Array.from({
@@ -217,11 +213,11 @@ function BookingPage() {
       }
     }]
   };
-  const averageRating = storeDetails !== null && storeDetails !== void 0 && (_storeDetails$reviews = storeDetails.reviews) !== null && _storeDetails$reviews !== void 0 && _storeDetails$reviews.length ? (storeDetails === null || storeDetails === void 0 ? void 0 : storeDetails.reviews.reduce((acc, review) => acc + parseFloat(review.rating), 0)) / (storeDetails === null || storeDetails === void 0 ? void 0 : storeDetails.reviews.length) : 0;
+  const averageRating = storeDetails?.reviews?.length ? storeDetails?.reviews.reduce((acc, review) => acc + parseFloat(review.rating), 0) / storeDetails?.reviews.length : 0;
   const formatTo12Hour = (hour, minute) => {
     const period = hour >= 12 ? "PM" : "AM";
     const hour12 = hour % 12 || 12;
-    return "".concat(hour12, ":").concat(String(minute).padStart(2, "0"), " ").concat(period);
+    return `${hour12}:${String(minute).padStart(2, "0")} ${period}`;
   };
   const convertTo24Hour = time12h => {
     const [time, modifier] = time12h.split(" ");
@@ -232,14 +228,14 @@ function BookingPage() {
     if (modifier === "PM" && hours !== "12") {
       hours = String(parseInt(hours, 10) + 12);
     }
-    return "".concat(hours.padStart(2, "0"), ":").concat(minutes);
+    return `${hours.padStart(2, "0")}:${minutes}`;
   };
   const addMinutesToTime = (time, minutesToAdd) => {
     const [hours, minutes] = time.split(":").map(Number);
     const totalMinutes = hours * 60 + minutes + minutesToAdd;
     const newHours = Math.floor(totalMinutes / 60) % 24;
     const newMinutes = totalMinutes % 60;
-    return "".concat(String(newHours).padStart(2, "0"), ":").concat(String(newMinutes).padStart(2, "0"));
+    return `${String(newHours).padStart(2, "0")}:${String(newMinutes).padStart(2, "0")}`;
   };
   const generateTimeSlots = (startTime, endTime) => {
     const slots = [];
@@ -253,7 +249,7 @@ function BookingPage() {
         endSlotHour += 1;
         endSlotMinute = endSlotMinute % 60;
       }
-      slots.push("".concat(startFormatted));
+      slots.push(`${startFormatted}`);
       startHour = endSlotHour;
       startMinute = endSlotMinute;
     }
@@ -264,7 +260,7 @@ function BookingPage() {
   const filteredSlots = timeSlots.filter(slot => {
     const slotStart = convertTo24Hour(slot);
     if (selectedDate === todayStr) {
-      const currentTime = "".concat(String(now.getHours()).padStart(2, "0"), ":").concat(String(now.getMinutes()).padStart(2, "0"));
+      const currentTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       if (slotStart <= currentTime) {
         return false;
       }
@@ -288,11 +284,9 @@ function BookingPage() {
       }
       workerDurations[service.worker_id] = (workerDurations[service.worker_id] || 0) + etaMinutes;
     });
-    const hasConflict = Object.entries(workerDurations).some(_ref => {
-      var _storeDetails$booking;
-      let [workerId, totalEta] = _ref;
+    const hasConflict = Object.entries(workerDurations).some(([workerId, totalEta]) => {
       const slotEnd = addMinutesToTime(slotStart, totalEta);
-      return (_storeDetails$booking = storeDetails.bookings) === null || _storeDetails$booking === void 0 ? void 0 : _storeDetails$booking.some(booking => {
+      return storeDetails.bookings?.some(booking => {
         if (booking.booking_date !== selectedDate) return false;
         if (booking.worker_id != workerId) return false;
         const bookingStart = booking.booking_time.slice(0, 5);
@@ -303,7 +297,6 @@ function BookingPage() {
     return !hasConflict;
   });
   const handleDateClick = date => {
-    var _storeDetails$working;
     setAlertMessage("");
     const isoDate = date.toISOString().split("T")[0];
     setSelectedDate(isoDate);
@@ -311,7 +304,7 @@ function BookingPage() {
     const dayName = date.toLocaleDateString("en-US", {
       weekday: "long"
     });
-    const dayWorkingHours = storeDetails === null || storeDetails === void 0 || (_storeDetails$working = storeDetails.working_hours) === null || _storeDetails$working === void 0 ? void 0 : _storeDetails$working.find(day => day.day === dayName);
+    const dayWorkingHours = storeDetails?.working_hours?.find(day => day.day === dayName);
     if (dayWorkingHours) {
       if (dayWorkingHours.is_closed === "inactive") {
         setCloseStore(true);
@@ -329,8 +322,8 @@ function BookingPage() {
   }, [storeDetails]);
 
   // ── Pricing (bundle uses its own fixed price; services sum individually) ──
-  const subtotalPrice = isBundleBooking ? Number((bundleData === null || bundleData === void 0 ? void 0 : bundleData.price) || 0) : selectedServices.reduce((acc, service) => acc + parseFloat(service.price || 0), 0);
-  const displayCurrency = isBundleBooking ? (bundleData === null || bundleData === void 0 ? void 0 : bundleData.currency) || "PKR" : "PKR";
+  const subtotalPrice = isBundleBooking ? Number(bundleData?.price || 0) : selectedServices.reduce((acc, service) => acc + parseFloat(service.price || 0), 0);
+  const displayCurrency = isBundleBooking ? bundleData?.currency || "PKR" : "PKR";
   const bookingSubmitHandle = async () => {
     setLoading(true);
     const payload = {
@@ -346,6 +339,7 @@ function BookingPage() {
       setThankyou(true);
     } catch (err) {
       console.error("error adding booking ", err);
+      showSnackbar(err.response?.data?.message || "Booking failed", "error");
     } finally {
       setLoading(false);
       // navigate(ROUTES.userAppointment, { state: { successMessage: 'Booked successfully!' } });
@@ -371,11 +365,7 @@ function BookingPage() {
   //   return workerServices.some((ws) => ws.service_id == serviceId);
   // };
   const workerCanDoService = (worker, serviceId, allWorkers) => {
-    var _worker$services;
-    const hasAssignedWorker = allWorkers.some(w => {
-      var _w$services;
-      return ((_w$services = w.services) !== null && _w$services !== void 0 ? _w$services : []).some(ws => ws.service_id == serviceId);
-    });
+    const hasAssignedWorker = allWorkers.some(w => (w.services ?? []).some(ws => ws.service_id == serviceId));
 
     // No worker assigned to this service → allow everyone
     if (!hasAssignedWorker) {
@@ -383,12 +373,12 @@ function BookingPage() {
     }
 
     // Otherwise only allow assigned workers
-    return ((_worker$services = worker.services) !== null && _worker$services !== void 0 ? _worker$services : []).some(ws => ws.service_id == serviceId);
+    return (worker.services ?? []).some(ws => ws.service_id == serviceId);
   };
   const [email, setEmail] = (0, _react.useState)("random@gmail.com");
   const [password, setPassword] = (0, _react.useState)("random123");
   const handleLoginSubmit = async e => {
-    if (e !== null && e !== void 0 && e.preventDefault) e.preventDefault();
+    if (e?.preventDefault) e.preventDefault();
     setLoginLoading(true);
     try {
       const payload = {
@@ -429,12 +419,12 @@ function BookingPage() {
     const hrs = Math.floor(totalMinutes / 60);
     const mins = totalMinutes % 60;
     if (hrs > 0 && mins > 0) {
-      return "".concat(hrs, " hour").concat(hrs > 1 ? "s" : "", " ").concat(mins, " minute").concat(mins > 1 ? "s" : "");
+      return `${hrs} hour${hrs > 1 ? "s" : ""} ${mins} minute${mins > 1 ? "s" : ""}`;
     }
     if (hrs > 0) {
-      return "".concat(hrs, " hour").concat(hrs > 1 ? "s" : "");
+      return `${hrs} hour${hrs > 1 ? "s" : ""}`;
     }
-    return "".concat(mins, " minute").concat(mins > 1 ? "s" : "");
+    return `${mins} minute${mins > 1 ? "s" : ""}`;
   };
   const scrollCategories = direction => {
     if (scrollRef.current) {
@@ -448,7 +438,9 @@ function BookingPage() {
   if (loading || !storeDetails) {
     return /*#__PURE__*/_react.default.createElement(_Loader.default, null);
   }
-  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_material.Box, {
+  return /*#__PURE__*/_react.default.createElement("div", {
+    className: "bookingPageNew"
+  }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     sx: {
       paddingBlock: "20px",
       minHeight: "100vh"
@@ -609,12 +601,12 @@ function BookingPage() {
       flex: 1,
       overflow: "hidden"
     }
-  }, storeDetails === null || storeDetails === void 0 || (_storeDetails$service = storeDetails.services_categories) === null || _storeDetails$service === void 0 ? void 0 : _storeDetails$service.filter(singleCat => singleCat.status === "active").map((singleCat, index) => /*#__PURE__*/_react.default.createElement("div", {
+  }, storeDetails?.services_categories?.filter(singleCat => singleCat.status === "active").map((singleCat, index) => /*#__PURE__*/_react.default.createElement("div", {
     key: index,
-    className: "category ".concat(selectedCategory === singleCat.id ? "active" : ""),
+    className: `category ${selectedCategory === singleCat.id ? "active" : ""}`,
     onClick: () => {
       setSelectedCategory(singleCat.id);
-      const section = document.getElementById("cat-".concat(singleCat.id));
+      const section = document.getElementById(`cat-${singleCat.id}`);
       if (section) {
         section.scrollIntoView({
           behavior: "smooth",
@@ -645,17 +637,17 @@ function BookingPage() {
     }
   }))), /*#__PURE__*/_react.default.createElement("div", {
     className: "services"
-  }, storeDetails === null || storeDetails === void 0 || (_storeDetails$service2 = storeDetails.services_categories) === null || _storeDetails$service2 === void 0 ? void 0 : _storeDetails$service2.filter(c => c.status == 'active').map(cat => {
+  }, storeDetails?.services_categories?.filter(c => c.status == 'active').map(cat => {
     const servicesInCategory = storeDetails.services.filter(s => s.service_category_id === cat.id);
     if (servicesInCategory.length === 0) return null;
     return /*#__PURE__*/_react.default.createElement("div", {
       key: cat.id,
-      id: "cat-".concat(cat.id),
+      id: `cat-${cat.id}`,
       className: "service-category-section"
     }, /*#__PURE__*/_react.default.createElement("h3", {
       className: "category-title"
-    }, cat.title), servicesInCategory.filter(s => s.status == "active").map((singleSer, index) => /*#__PURE__*/_react.default.createElement("label", {
-      htmlFor: "book_checkbox_".concat(singleSer.id),
+    }, cat.title), servicesInCategory.filter(s => s.status == "active" && s.is_active_by_admin == 1 && s.is_active_by_membership != 0).map((singleSer, index) => /*#__PURE__*/_react.default.createElement("label", {
+      htmlFor: `book_checkbox_${singleSer.id}`,
       className: "service mt-3",
       key: singleSer.id
     }, /*#__PURE__*/_react.default.createElement("div", {
@@ -666,12 +658,12 @@ function BookingPage() {
       className: "eta"
     }, singleSer.eta), /*#__PURE__*/_react.default.createElement("p", {
       className: "price"
-    }, singleSer.currency, " ", singleSer.price), /*#__PURE__*/_react.default.createElement("p", {
+    }, singleSer.currency, " ", singleSer.price), singleSer.gender && /*#__PURE__*/_react.default.createElement("p", {
       className: "gender"
-    }, singleSer.gender && "Only for ".concat(singleSer.gender))), /*#__PURE__*/_react.default.createElement("div", {
+    }, "Only for ", singleSer.gender)), /*#__PURE__*/_react.default.createElement("div", {
       className: "book_btn"
     }, /*#__PURE__*/_react.default.createElement(_material.Checkbox, {
-      id: "book_checkbox_".concat(singleSer.id),
+      id: `book_checkbox_${singleSer.id}`,
       checked: selectedServices.some(s => s.id === singleSer.id),
       onChange: e => {
         if (e.target.checked) {
@@ -689,7 +681,8 @@ function BookingPage() {
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "single-pro",
     onClick: () => {
-      setSelectedServices(prevServices => prevServices.map(service => _objectSpread(_objectSpread({}, service), {}, {
+      setSelectedServices(prevServices => prevServices.map(service => ({
+        ...service,
         worker_id: "",
         worker_name: ""
       })));
@@ -718,7 +711,7 @@ function BookingPage() {
       fontSize: "14px",
       color: "#333333"
     }
-  }, "For Maximum Availability"))), selectedServices.length > 1 && ((_storeDetails$workers = storeDetails.workers) === null || _storeDetails$workers === void 0 ? void 0 : _storeDetails$workers.length) > 0 && /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, "For Maximum Availability"))), selectedServices.length > 1 && storeDetails.workers?.length > 0 && /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "single-pro",
     onClick: () => {
       setSelectedProfessional({
@@ -740,110 +733,99 @@ function BookingPage() {
       fontSize: "14px",
       color: "#333333"
     }
-  }, "Select professional per service"))), ((_storeDetails$workers2 = storeDetails.workers) === null || _storeDetails$workers2 === void 0 ? void 0 : _storeDetails$workers2.length) > 0 && storeDetails.workers.filter(singlePro => {
-    var _singlePro$user;
-    return ((_singlePro$user = singlePro.user) === null || _singlePro$user === void 0 ? void 0 : _singlePro$user.account_status) === "active";
-  }).filter(singlePro => {
+  }, "Select professional per service"))), storeDetails.workers?.length > 0 && storeDetails.workers.filter(singlePro => singlePro.user?.account_status === "active").filter(singlePro => {
     return selectedServices.every(service => workerCanDoService(singlePro, service.id, storeDetails.workers));
-  }).map(singlePro => {
-    var _singlePro$user2, _singlePro$user3;
-    return /*#__PURE__*/_react.default.createElement(_material.Box, {
-      key: singlePro.id,
-      className: "single-pro ".concat(selectedProfessional.id === singlePro.user.id ? "active" : ""),
-      onClick: () => {
-        setSelectedServices(prevServices => prevServices.map(service => _objectSpread(_objectSpread({}, service), {}, {
-          worker_id: singlePro.user.id,
-          worker_name: singlePro.user.username
-        })));
-        setSelectedProfessional({
-          id: singlePro.user.id,
-          username: singlePro.user.username
-        });
-      }
-    }, (_singlePro$user2 = singlePro.user) !== null && _singlePro$user2 !== void 0 && (_singlePro$user2 = _singlePro$user2.user_info) !== null && _singlePro$user2 !== void 0 && _singlePro$user2.profile_image ? /*#__PURE__*/_react.default.createElement(_material.Box, {
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      sx: {
-        borderRadius: "50%",
-        width: "70px",
-        height: "70px",
-        overflow: "hidden"
-      }
-    }, ((_singlePro$user3 = singlePro.user) === null || _singlePro$user3 === void 0 || (_singlePro$user3 = _singlePro$user3.user_info) === null || _singlePro$user3 === void 0 ? void 0 : _singlePro$user3.signup_platform) == "manual" ? /*#__PURE__*/_react.default.createElement("img", {
-      style: {
-        width: "100%"
-      },
-      src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(singlePro.user.user_info.profile_image),
-      alt: "user profile img"
-    }) : /*#__PURE__*/_react.default.createElement("img", {
-      style: {
-        width: "100%"
-      },
-      src: singlePro.user.user_info.profile_image,
-      alt: "user profile img"
-    })) : /*#__PURE__*/_react.default.createElement(_DummyImage.default, {
-      username: singlePro.user.username
-    }), /*#__PURE__*/_react.default.createElement(_material.Box, null, /*#__PURE__*/_react.default.createElement(_material.Typography, {
-      variant: "body1",
-      textAlign: "center",
-      sx: {
-        fontSize: "18px",
-        color: "#333333",
-        fontWeight: "600"
-      }
-    }, singlePro.user.username), /*#__PURE__*/_react.default.createElement(_material.Typography, {
-      variant: "body1",
-      textAlign: "center",
-      sx: {
-        fontSize: "16px",
-        color: "#333333"
-      }
-    }, singlePro.user.user_info.designation)));
-  }))), indWorker && !isBundleBooking && /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_material.Typography, {
+  }).map(singlePro => /*#__PURE__*/_react.default.createElement(_material.Box, {
+    key: singlePro.id,
+    className: `single-pro ${selectedProfessional.id === singlePro.user.id ? "active" : ""}`,
+    onClick: () => {
+      setSelectedServices(prevServices => prevServices.map(service => ({
+        ...service,
+        worker_id: singlePro.user.id,
+        worker_name: singlePro.user.username
+      })));
+      setSelectedProfessional({
+        id: singlePro.user.id,
+        username: singlePro.user.username
+      });
+    }
+  }, singlePro.user?.user_info?.profile_image ? /*#__PURE__*/_react.default.createElement(_material.Box, {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    sx: {
+      borderRadius: "50%",
+      width: "70px",
+      height: "70px",
+      overflow: "hidden"
+    }
+  }, singlePro.user?.user_info?.signup_platform == "manual" ? /*#__PURE__*/_react.default.createElement("img", {
+    style: {
+      width: "100%"
+    },
+    src: `${process.env.REACT_APP_IMG_URL}/${singlePro.user.user_info.profile_image}`,
+    alt: "user profile img"
+  }) : /*#__PURE__*/_react.default.createElement("img", {
+    style: {
+      width: "100%"
+    },
+    src: singlePro.user.user_info.profile_image,
+    alt: "user profile img"
+  })) : /*#__PURE__*/_react.default.createElement(_DummyImage.default, {
+    username: singlePro.user.username
+  }), /*#__PURE__*/_react.default.createElement(_material.Box, null, /*#__PURE__*/_react.default.createElement(_material.Typography, {
+    variant: "body1",
+    textAlign: "center",
+    sx: {
+      fontSize: "18px",
+      color: "#333333",
+      fontWeight: "600"
+    }
+  }, singlePro.user.username), /*#__PURE__*/_react.default.createElement(_material.Typography, {
+    variant: "body1",
+    textAlign: "center",
+    sx: {
+      fontSize: "16px",
+      color: "#333333"
+    }
+  }, singlePro.user.user_info.designation)))))), indWorker && !isBundleBooking && /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h4",
     className: "mt-5"
   }, "Select Professional"), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "services"
-  }, selectedServices.map(singleSer => {
-    var _storeDetails$workers3;
-    return /*#__PURE__*/_react.default.createElement("div", {
-      className: "service mt-3",
-      key: singleSer.id
-    }, /*#__PURE__*/_react.default.createElement(_material.Box, {
-      className: "info",
-      sx: {
-        width: {
-          xs: "100%",
-          sm: "50%",
-          md: "33%"
-        }
+  }, selectedServices.map(singleSer => /*#__PURE__*/_react.default.createElement("div", {
+    className: "service mt-3",
+    key: singleSer.id
+  }, /*#__PURE__*/_react.default.createElement(_material.Box, {
+    className: "info",
+    sx: {
+      width: {
+        xs: "100%",
+        sm: "50%",
+        md: "33%"
       }
-    }, /*#__PURE__*/_react.default.createElement("h4", {
-      className: "title"
-    }, singleSer.title), /*#__PURE__*/_react.default.createElement("p", {
-      className: "eta"
-    }, singleSer.eta), /*#__PURE__*/_react.default.createElement(_material.FormControl, {
-      fullWidth: true,
-      className: "mt-2"
-    }, /*#__PURE__*/_react.default.createElement(_material.InputLabel, {
-      id: "demo-simple-select-label"
-    }, "Select Professional"), /*#__PURE__*/_react.default.createElement(_material.Select, {
-      labelId: "demo-simple-select-label",
-      id: "demo-simple-select",
-      value: singleSer.worker_id || "",
-      label: "Select Professional",
-      onChange: e => {
-        const selectedPro = storeDetails.workers.find(worker => worker.user.id === e.target.value);
-        updateWorkerId(singleSer.id, selectedPro.user.id, selectedPro.user.username);
-      }
-    }, ((_storeDetails$workers3 = storeDetails.workers) === null || _storeDetails$workers3 === void 0 ? void 0 : _storeDetails$workers3.length) > 0 && storeDetails.workers.filter(singlePro => {
-      var _singlePro$user4;
-      return ((_singlePro$user4 = singlePro.user) === null || _singlePro$user4 === void 0 ? void 0 : _singlePro$user4.account_status) === "active";
-    }).filter(singlePro => workerCanDoService(singlePro, singleSer.id, storeDetails.workers)).map(singlePro => /*#__PURE__*/_react.default.createElement(_material.MenuItem, {
-      value: singlePro.user.id
-    }, singlePro.user.username))))));
-  }))), step === 3 && !indWorker && /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_material.Typography, {
+    }
+  }, /*#__PURE__*/_react.default.createElement("h4", {
+    className: "title"
+  }, singleSer.title), /*#__PURE__*/_react.default.createElement("p", {
+    className: "eta"
+  }, singleSer.eta), /*#__PURE__*/_react.default.createElement(_material.FormControl, {
+    fullWidth: true,
+    className: "mt-2"
+  }, /*#__PURE__*/_react.default.createElement(_material.InputLabel, {
+    id: "demo-simple-select-label"
+  }, "Select Professional"), /*#__PURE__*/_react.default.createElement(_material.Select, {
+    labelId: "demo-simple-select-label",
+    id: "demo-simple-select",
+    value: singleSer.worker_id || "",
+    label: "Select Professional",
+    onChange: e => {
+      const selectedPro = storeDetails.workers.find(worker => worker.user.id === e.target.value);
+      updateWorkerId(singleSer.id, selectedPro.user.id, selectedPro.user.username);
+    }
+  }, storeDetails.workers?.length > 0 && storeDetails.workers.filter(singlePro => singlePro.user?.account_status === "active").filter(singlePro => workerCanDoService(singlePro, singleSer.id, storeDetails.workers)).map(singlePro => /*#__PURE__*/_react.default.createElement(_material.MenuItem, {
+    value: singlePro.user.id
+  }, singlePro.user.username))))))))), step === 3 && !indWorker && /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h4",
     className: "mt-5"
   }, "Select Time"), /*#__PURE__*/_react.default.createElement(_material.Box, {
@@ -853,11 +835,10 @@ function BookingPage() {
   }, currentMonth), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "mt-3"
   }, /*#__PURE__*/_react.default.createElement(_reactSlick.default, settings, dates.map(date => {
-    var _storeDetails$working2;
     const isoDate = getISODate(date);
     const isSelected = selectedDate === isoDate;
     const dayName = getFullDayName(date);
-    const workingDay = (_storeDetails$working2 = storeDetails.working_hours) === null || _storeDetails$working2 === void 0 ? void 0 : _storeDetails$working2.find(d => d.day.toLowerCase() === dayName.toLowerCase());
+    const workingDay = storeDetails.working_hours?.find(d => d.day.toLowerCase() === dayName.toLowerCase());
     const isDisabled = !workingDay || workingDay.is_closed !== "active";
     return /*#__PURE__*/_react.default.createElement(_material.Box, {
       key: isoDate,
@@ -963,7 +944,7 @@ function BookingPage() {
       height: "85px"
     }
   }, /*#__PURE__*/_react.default.createElement("img", {
-    src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(storeDetails.thumbnail),
+    src: `${process.env.REACT_APP_IMG_URL}/${storeDetails.thumbnail}`,
     alt: "Store Img",
     style: {
       width: "100%"
@@ -1113,7 +1094,7 @@ function BookingPage() {
       fontSize: "16px",
       color: "#333333a1"
     }
-  }, isBundleBooking ? bundleData.title : "".concat(selectedServices.length, " ").concat(selectedServices.length > 1 ? "services" : "service"), " ", "\u2022 ", getTotalEta(selectedServices))), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, isBundleBooking ? bundleData.title : `${selectedServices.length} ${selectedServices.length > 1 ? "services" : "service"}`, " ", "\u2022 ", getTotalEta(selectedServices))), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "buttn"
   }, step < 3 && /*#__PURE__*/_react.default.createElement(_material.Button, {
     sx: {
@@ -1136,47 +1117,43 @@ function BookingPage() {
   }, "Confirm Booking"))));
 }
 var _default = exports.default = BookingPage;
-const PrevArrow = _ref2 => {
-  let {
-    className,
-    style,
-    onClick
-  } = _ref2;
-  return /*#__PURE__*/_react.default.createElement(_material.IconButton, {
-    className: className,
-    onClick: onClick,
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      backgroundColor: "transparent",
-      color: "black",
-      "&:hover": {
-        color: "black"
-      },
-      position: "absolute",
-      left: "90%",
-      top: "-25px",
-      zIndex: 1
-    })
-  }, /*#__PURE__*/_react.default.createElement(_ArrowBackIos.default, null));
-};
-const NextArrow = _ref3 => {
-  let {
-    className,
-    style,
-    onClick
-  } = _ref3;
-  return /*#__PURE__*/_react.default.createElement(_material.IconButton, {
-    className: className,
-    onClick: onClick,
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      backgroundColor: "transparent",
-      color: "black",
-      "&:hover": {
-        color: "black"
-      },
-      position: "absolute",
-      right: "0",
-      top: "-25px",
-      zIndex: 1
-    })
-  }, /*#__PURE__*/_react.default.createElement(_ArrowForwardIos.default, null));
-};
+const PrevArrow = ({
+  className,
+  style,
+  onClick
+}) => /*#__PURE__*/_react.default.createElement(_material.IconButton, {
+  className: className,
+  onClick: onClick,
+  sx: {
+    ...style,
+    backgroundColor: "transparent",
+    color: "black",
+    "&:hover": {
+      color: "black"
+    },
+    position: "absolute",
+    left: "90%",
+    top: "-25px",
+    zIndex: 1
+  }
+}, /*#__PURE__*/_react.default.createElement(_ArrowBackIos.default, null));
+const NextArrow = ({
+  className,
+  style,
+  onClick
+}) => /*#__PURE__*/_react.default.createElement(_material.IconButton, {
+  className: className,
+  onClick: onClick,
+  sx: {
+    ...style,
+    backgroundColor: "transparent",
+    color: "black",
+    "&:hover": {
+      color: "black"
+    },
+    position: "absolute",
+    right: "0",
+    top: "-25px",
+    zIndex: 1
+  }
+}, /*#__PURE__*/_react.default.createElement(_ArrowForwardIos.default, null));

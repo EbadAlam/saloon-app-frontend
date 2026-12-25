@@ -11,10 +11,9 @@ var _StarRating = _interopRequireDefault(require("../StarRating/StarRating"));
 var _ArrowForwardIos = _interopRequireDefault(require("@mui/icons-material/ArrowForwardIos"));
 var _ArrowBackIos = _interopRequireDefault(require("@mui/icons-material/ArrowBackIos"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function ReviewsSlider(_ref) {
-  let {
-    reviews
-  } = _ref;
+function ReviewsSlider({
+  reviews
+}) {
   const reivewsSliderSettings = {
     dots: false,
     infinite: true,
@@ -33,10 +32,10 @@ function ReviewsSlider(_ref) {
       }
     }]
   };
-  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, (reviews === null || reviews === void 0 ? void 0 : reviews.length) > 0 && /*#__PURE__*/_react.default.createElement(_material.Box, {
+  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, reviews?.length > 0 && /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "reviews_div"
   }, /*#__PURE__*/_react.default.createElement("img", {
-    src: "".concat(process.env.REACT_APP_BASE_URL, "/reviews-bg-img.png"),
+    src: `${process.env.REACT_APP_BASE_URL}/reviews-bg-img.png`,
     alt: "",
     className: "bg_img"
   }), /*#__PURE__*/_react.default.createElement(_material.Box, {
@@ -63,53 +62,47 @@ function ReviewsSlider(_ref) {
   }, "~", singleReview.reviewer.username))))))));
 }
 var _default = exports.default = ReviewsSlider;
-const PrevArrow = _ref2 => {
-  let {
-    className,
-    style,
-    onClick
-  } = _ref2;
-  return /*#__PURE__*/_react.default.createElement(_material.IconButton, {
-    className: "arrow-prev-custom",
-    onClick: onClick,
-    sx: {
+const PrevArrow = ({
+  className,
+  style,
+  onClick
+}) => /*#__PURE__*/_react.default.createElement(_material.IconButton, {
+  className: "arrow-prev-custom",
+  onClick: onClick,
+  sx: {
+    color: "black",
+    "&:hover": {
       color: "black",
-      "&:hover": {
-        color: "black",
-        background: "transparent !important"
-      },
-      svg: {
-        fontSize: "50px"
-      },
-      position: "absolute",
-      left: "-35%",
-      top: 0,
-      zIndex: 1
-    }
-  }, /*#__PURE__*/_react.default.createElement(_ArrowBackIos.default, null));
-};
-const NextArrow = _ref3 => {
-  let {
-    className,
-    style,
-    onClick
-  } = _ref3;
-  return /*#__PURE__*/_react.default.createElement(_material.IconButton, {
-    onClick: onClick,
-    className: "arrow-next-custom",
-    sx: {
+      background: "transparent !important"
+    },
+    svg: {
+      fontSize: "50px"
+    },
+    position: "absolute",
+    left: "-35%",
+    top: 0,
+    zIndex: 1
+  }
+}, /*#__PURE__*/_react.default.createElement(_ArrowBackIos.default, null));
+const NextArrow = ({
+  className,
+  style,
+  onClick
+}) => /*#__PURE__*/_react.default.createElement(_material.IconButton, {
+  onClick: onClick,
+  className: "arrow-next-custom",
+  sx: {
+    color: "black",
+    "&:hover": {
       color: "black",
-      "&:hover": {
-        color: "black",
-        background: "transparent !important"
-      },
-      svg: {
-        fontSize: "50px"
-      },
-      position: "absolute",
-      right: "-35%",
-      top: 0,
-      zIndex: 1
-    }
-  }, /*#__PURE__*/_react.default.createElement(_ArrowForwardIos.default, null));
-};
+      background: "transparent !important"
+    },
+    svg: {
+      fontSize: "50px"
+    },
+    position: "absolute",
+    right: "-35%",
+    top: 0,
+    zIndex: 1
+  }
+}, /*#__PURE__*/_react.default.createElement(_ArrowForwardIos.default, null));

@@ -13,12 +13,8 @@ var _Loader = _interopRequireDefault(require("../../../Loader/Loader"));
 var _BackButton = _interopRequireDefault(require("../../../BackButton/BackButton"));
 var _routes = require("../../../../routes");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 const S = {
   page: {
     padding: '24px',
@@ -110,13 +106,12 @@ function MasterBookingsPage() {
   (0, _react.useEffect)(() => {
     fetchBookings();
   }, []);
-  const fetchBookings = async function () {
-    let page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
+  const fetchBookings = async (page = 1) => {
     setLoading(true);
     try {
       const {
         data
-      } = await _axiosClient.default.get("/getAllBookings?page=".concat(page));
+      } = await _axiosClient.default.get(`/getAllBookings?page=${page}`);
       setBookings(data.bookings.data);
       setPagination({
         current_page: data.bookings.current_page,
@@ -171,7 +166,6 @@ function MasterBookingsPage() {
   }, "Worker"), /*#__PURE__*/_react.default.createElement("th", {
     style: S.th
   }, "Status"))), /*#__PURE__*/_react.default.createElement("tbody", null, bookings && bookings.length > 0 ? bookings.map((booking, index) => {
-    var _booking$store, _booking$store2, _booking$user, _booking$user2, _booking$bundle, _booking$bundle2, _booking$service, _booking$service2, _booking$service3, _booking$service4, _bookedItem$eta, _booking$worker, _booking$worker2, _booking$worker3;
     const isBundle = !!booking.bundle;
     const bookedItem = isBundle ? booking.bundle : booking.service;
     return /*#__PURE__*/_react.default.createElement("tr", {
@@ -184,75 +178,78 @@ function MasterBookingsPage() {
     }, index + 1), /*#__PURE__*/_react.default.createElement("td", {
       style: S.td
     }, /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
-      to: _routes.ROUTES.getStoreFrontPage((_booking$store = booking.store) === null || _booking$store === void 0 ? void 0 : _booking$store.slug),
+      to: _routes.ROUTES.getStoreFrontPage(booking.store?.slug),
       target: "_blank",
       rel: "noopener noreferrer",
       style: S.linkText
-    }, (_booking$store2 = booking.store) === null || _booking$store2 === void 0 ? void 0 : _booking$store2.title)), /*#__PURE__*/_react.default.createElement("td", {
+    }, booking.store?.title)), /*#__PURE__*/_react.default.createElement("td", {
       style: S.td
     }, /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
       to: _routes.ROUTES.masterAdminUsers,
       state: {
-        highlightId: (_booking$user = booking.user) === null || _booking$user === void 0 ? void 0 : _booking$user.id
+        highlightId: booking.user?.id
       },
       style: S.linkText
-    }, (_booking$user2 = booking.user) === null || _booking$user2 === void 0 ? void 0 : _booking$user2.username)), /*#__PURE__*/_react.default.createElement("td", {
+    }, booking.user?.username)), /*#__PURE__*/_react.default.createElement("td", {
       style: S.td
     }, /*#__PURE__*/_react.default.createElement("span", {
-      style: _objectSpread(_objectSpread({}, S.typeBadge), {}, {
+      style: {
+        ...S.typeBadge,
         background: isBundle ? '#efe6f7' : '#f0efe8',
         color: isBundle ? '#5b2c8a' : '#555'
-      })
+      }
     }, isBundle ? 'Bundle' : 'Service')), /*#__PURE__*/_react.default.createElement("td", {
       style: S.td
     }, isBundle ? /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
       to: _routes.ROUTES.masterAdminBundles,
       state: {
-        highlightId: (_booking$bundle = booking.bundle) === null || _booking$bundle === void 0 ? void 0 : _booking$bundle.id
+        highlightId: booking.bundle?.id
       },
       style: S.linkText
-    }, (_booking$bundle2 = booking.bundle) === null || _booking$bundle2 === void 0 ? void 0 : _booking$bundle2.title) : /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
+    }, booking.bundle?.title) : /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
       to: _routes.ROUTES.masterAdminServices,
       state: {
-        highlightId: (_booking$service = booking.service) === null || _booking$service === void 0 ? void 0 : _booking$service.id
+        highlightId: booking.service?.id
       },
       style: S.linkText
-    }, (_booking$service2 = booking.service) === null || _booking$service2 === void 0 ? void 0 : _booking$service2.title)), /*#__PURE__*/_react.default.createElement("td", {
+    }, booking.service?.title)), /*#__PURE__*/_react.default.createElement("td", {
       style: S.td
     }, isBundle ? '-' : /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
       to: _routes.ROUTES.masterAdminServicesCategories,
       state: {
-        highlightId: (_booking$service3 = booking.service) === null || _booking$service3 === void 0 || (_booking$service3 = _booking$service3.category) === null || _booking$service3 === void 0 ? void 0 : _booking$service3.id
+        highlightId: booking.service?.category?.id
       },
       style: S.linkText
-    }, (_booking$service4 = booking.service) === null || _booking$service4 === void 0 || (_booking$service4 = _booking$service4.category) === null || _booking$service4 === void 0 ? void 0 : _booking$service4.title)), /*#__PURE__*/_react.default.createElement("td", {
+    }, booking.service?.category?.title)), /*#__PURE__*/_react.default.createElement("td", {
       style: S.td
-    }, (_bookedItem$eta = bookedItem === null || bookedItem === void 0 ? void 0 : bookedItem.eta) !== null && _bookedItem$eta !== void 0 ? _bookedItem$eta : '-'), /*#__PURE__*/_react.default.createElement("td", {
+    }, bookedItem?.eta ?? '-'), /*#__PURE__*/_react.default.createElement("td", {
       style: S.td
     }, booking.booking_date), /*#__PURE__*/_react.default.createElement("td", {
       style: S.td
     }, booking.booking_time), /*#__PURE__*/_react.default.createElement("td", {
       style: S.td
-    }, (_booking$worker = booking.worker) !== null && _booking$worker !== void 0 && _booking$worker.username ? /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
+    }, booking.worker?.username ? /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
       to: _routes.ROUTES.masterAdminUsers,
       state: {
-        highlightId: (_booking$worker2 = booking.worker) === null || _booking$worker2 === void 0 ? void 0 : _booking$worker2.id
+        highlightId: booking.worker?.id
       },
       style: S.linkText
-    }, (_booking$worker3 = booking.worker) === null || _booking$worker3 === void 0 ? void 0 : _booking$worker3.username) : '-'), /*#__PURE__*/_react.default.createElement("td", {
+    }, booking.worker?.username) : '-'), /*#__PURE__*/_react.default.createElement("td", {
       style: S.td
     }, /*#__PURE__*/_react.default.createElement("span", {
-      style: _objectSpread(_objectSpread({}, S.statusText), {}, {
+      style: {
+        ...S.statusText,
         color: booking.status === 'pending' ? '#a15c00' : booking.status == 'completed' ? '#27500a' : '#791f1f'
-      })
+      }
     }, booking.status)));
   }) : /*#__PURE__*/_react.default.createElement("tr", null, /*#__PURE__*/_react.default.createElement("td", {
     colSpan: 11,
-    style: _objectSpread(_objectSpread({}, S.td), {}, {
+    style: {
+      ...S.td,
       textAlign: 'center',
       color: '#aaa',
       padding: '32px'
-    })
+    }
   }, "No Bookings"))))), /*#__PURE__*/_react.default.createElement("div", {
     style: {
       marginTop: '16px'

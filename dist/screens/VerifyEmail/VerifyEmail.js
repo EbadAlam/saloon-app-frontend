@@ -10,7 +10,8 @@ var _material = require("@mui/material");
 var _axiosClient = _interopRequireDefault(require("../../axios-client"));
 var _routes = require("../../routes");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 function VerifyEmail() {
   const {
     id,
@@ -26,17 +27,17 @@ function VerifyEmail() {
       try {
         const {
           data
-        } = await _axiosClient.default.get("/verify-email/".concat(id, "/").concat(token));
+        } = await _axiosClient.default.get(`/verify-email/${id}/${token}`);
         setStatus('success');
         setMessage(data.message || 'Email verified successfully.');
       } catch (err) {
-        var _err$response;
         setStatus('error');
-        const msg = ((_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Verification failed.';
+        const msg = err.response?.data?.message || 'Verification failed.';
         setMessage(msg);
       }
     };
     verify();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return /*#__PURE__*/_react.default.createElement(_material.Box, {
     sx: {

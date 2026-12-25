@@ -19,14 +19,11 @@ var _ReloadButton = _interopRequireDefault(require("../../ReloadButton/ReloadBut
 var _ArrowBack = _interopRequireDefault(require("@mui/icons-material/ArrowBack"));
 var _CalendarMonth = _interopRequireDefault(require("@mui/icons-material/CalendarMonth"));
 var _TableRows = _interopRequireDefault(require("@mui/icons-material/TableRows"));
+var _AddBookingModal = _interopRequireDefault(require("../AddBookingModal/AddBookingModal"));
 var _routes = require("../../../routes");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 const S = {
   page: {
     padding: "24px",
@@ -188,18 +185,9 @@ const getStatusDot = status => ({
 // A booking is either tied to a single service or to a bundle (a group of
 // services booked as one). These helpers centralize the "which one do I
 // show" fallback so every render spot stays in sync.
-const getBookingTitle = booking => {
-  var _booking$bundle, _booking$service;
-  return (booking === null || booking === void 0 || (_booking$bundle = booking.bundle) === null || _booking$bundle === void 0 ? void 0 : _booking$bundle.title) || (booking === null || booking === void 0 || (_booking$service = booking.service) === null || _booking$service === void 0 ? void 0 : _booking$service.title) || "Booking";
-};
-const getBookingCurrency = booking => {
-  var _booking$bundle2, _booking$service2;
-  return (booking === null || booking === void 0 || (_booking$bundle2 = booking.bundle) === null || _booking$bundle2 === void 0 ? void 0 : _booking$bundle2.currency) || (booking === null || booking === void 0 || (_booking$service2 = booking.service) === null || _booking$service2 === void 0 ? void 0 : _booking$service2.currency) || "";
-};
-const getBookingPrice = booking => {
-  var _booking$service3;
-  return booking !== null && booking !== void 0 && booking.bundle ? booking.bundle.price : booking === null || booking === void 0 || (_booking$service3 = booking.service) === null || _booking$service3 === void 0 ? void 0 : _booking$service3.price;
-};
+const getBookingTitle = booking => booking?.bundle?.title || booking?.service?.title || "Booking";
+const getBookingCurrency = booking => booking?.bundle?.currency || booking?.service?.currency || "";
+const getBookingPrice = booking => booking?.bundle ? booking.bundle.price : booking?.service?.price;
 function AdminBookingsPage() {
   const {
     storeId
@@ -214,6 +202,10 @@ function AdminBookingsPage() {
   const [view, setView] = (0, _react.useState)("calendar");
   const [selectedRows, setSelectedRows] = (0, _react.useState)([]);
   const [bulkStatus, setBulkStatus] = (0, _react.useState)("");
+  const [addModalOpen, setAddModalOpen] = (0, _react.useState)(false);
+  const [clickedDate, setClickedDate] = (0, _react.useState)("");
+  const [clickedTime, setClickedTime] = (0, _react.useState)("");
+  const [workers, setWorkers] = (0, _react.useState)([]);
   const calendarRef = (0, _react.useRef)(null);
   const {
     showSnackbar
@@ -225,13 +217,12 @@ function AdminBookingsPage() {
     const r = Math.floor(180 + Math.random() * 75);
     const g = Math.floor(180 + Math.random() * 75);
     const b = Math.floor(180 + Math.random() * 75);
-    return "#".concat(r.toString(16).padStart(2, "0")).concat(g.toString(16).padStart(2, "0")).concat(b.toString(16).padStart(2, "0"));
+    return `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`;
   };
   const mapBookingsToEvents = list => list.map(booking => {
-    var _booking$service4, _booking$user, _booking$worker;
     const start = parseBookingDate(booking.booking_date, booking.booking_time);
     let etaMinutes = 0;
-    if ((_booking$service4 = booking.service) !== null && _booking$service4 !== void 0 && _booking$service4.eta) {
+    if (booking.service?.eta) {
       const s = booking.service.eta.toLowerCase();
       const hr = s.match(/(\d+)\s*hour/);
       const min = s.match(/(\d+)\s*minutes/);
@@ -252,24 +243,31 @@ function AdminBookingsPage() {
       color: getRandomLightColor(),
       textColor: "#000",
       extendedProps: {
-        username: ((_booking$user = booking.user) === null || _booking$user === void 0 ? void 0 : _booking$user.username) || "Guest",
-        worker: ((_booking$worker = booking.worker) === null || _booking$worker === void 0 ? void 0 : _booking$worker.username) || "Not assigned",
+        username: booking.user?.username || booking.guest_name || "Guest",
+        worker: booking.worker?.username || "Not assigned",
         booking
       }
     };
   });
+  const handleDateClick = info => {
+    // dayGrid gives "2026-10-05"; timeGrid gives "2026-10-05T14:30:00+05:00"
+    setClickedDate(info.dateStr.slice(0, 10));
+    setClickedTime(info.dateStr.length > 10 ? info.dateStr.slice(11, 16) : "");
+    setAddModalOpen(true);
+  };
   const fetchStoreBookings = async () => {
     setLoading(true);
     try {
       const {
         data
-      } = await _axiosClient.default.get("/getBooking/".concat(storeId));
+      } = await _axiosClient.default.get(`/getBooking/${storeId}`);
       if (data.success) {
         setBookings(data.bookings);
         setFilteredBookings(data.bookings);
         setStoreName(data.storeName || "");
+        setWorkers(data.workers || []);
         setEvents(mapBookingsToEvents(data.bookings));
-        _axiosClient.default.post("/updateBookingSeen/".concat(storeId));
+        _axiosClient.default.post(`/updateBookingSeen/${storeId}`);
       }
     } catch (err) {
       console.error(err);
@@ -286,7 +284,7 @@ function AdminBookingsPage() {
     try {
       const {
         data
-      } = await _axiosClient.default.put("/updateBookingStatus/".concat(id), {
+      } = await _axiosClient.default.put(`/updateBookingStatus/${id}`, {
         status: newStatus
       });
       showSnackbar(data.message, data.success ? "success" : "error");
@@ -302,7 +300,7 @@ function AdminBookingsPage() {
     try {
       const {
         data
-      } = await _axiosClient.default.post("/bulkUpdateBookingStatus", {
+      } = await _axiosClient.default.post(`/bulkUpdateBookingStatus`, {
         ids: selectedRows,
         status: bulkStatus
       });
@@ -379,10 +377,10 @@ function AdminBookingsPage() {
       style: {
         opacity: 0.6
       }
-    }, new Date("1970-01-01T".concat(booking === null || booking === void 0 ? void 0 : booking.booking_time)).toLocaleTimeString([], {
+    }, new Date(`1970-01-01T${booking?.booking_time}`).toLocaleTimeString([], {
       hour: "numeric",
       minute: "2-digit"
-    }), " – ", new Date("1970-01-01T".concat(booking === null || booking === void 0 ? void 0 : booking.booking_time_end)).toLocaleTimeString([], {
+    }), " – ", new Date(`1970-01-01T${booking?.booking_time_end}`).toLocaleTimeString([], {
       hour: "numeric",
       minute: "2-digit"
     })), /*#__PURE__*/_react.default.createElement("span", {
@@ -392,7 +390,7 @@ function AdminBookingsPage() {
         width: "8px",
         height: "8px",
         borderRadius: "50%",
-        background: getStatusDot(booking === null || booking === void 0 ? void 0 : booking.status),
+        background: getStatusDot(booking?.status),
         verticalAlign: "middle"
       }
     }));
@@ -434,6 +432,17 @@ function AdminBookingsPage() {
     onClose: () => setOpen(false),
     booking: selectedEvent.extendedProps.booking,
     handleStatusChangeStatus: handleStatusChangeStatus
+  }), /*#__PURE__*/_react.default.createElement(_AddBookingModal.default, {
+    open: addModalOpen,
+    onClose: () => setAddModalOpen(false),
+    storeId: storeId,
+    workers: workers,
+    defaultDate: clickedDate,
+    defaultTime: clickedTime,
+    onCreated: () => {
+      showSnackbar("Booking created", "success");
+      fetchStoreBookings();
+    }
   }), /*#__PURE__*/_react.default.createElement("div", {
     style: S.page
   }, loading && /*#__PURE__*/_react.default.createElement(_Loader.default, null), /*#__PURE__*/_react.default.createElement("div", {
@@ -536,6 +545,7 @@ function AdminBookingsPage() {
       center: "title",
       right: "dayGridMonth,timeGridWeek,timeGridDay"
     },
+    dateClick: handleDateClick,
     eventDisplay: "block",
     events: events,
     eventContent: renderEventContent,
@@ -549,7 +559,7 @@ function AdminBookingsPage() {
       fontSize: "13px",
       color: "#888"
     }
-  }, selectedRows.length > 0 ? "".concat(selectedRows.length, " selected") : "Select rows to bulk update"), /*#__PURE__*/_react.default.createElement("select", {
+  }, selectedRows.length > 0 ? `${selectedRows.length} selected` : "Select rows to bulk update"), /*#__PURE__*/_react.default.createElement("select", {
     style: S.bulkSelect,
     value: bulkStatus,
     onChange: e => setBulkStatus(e.target.value),
@@ -598,80 +608,85 @@ function AdminBookingsPage() {
     style: S.th
   }, "Price"), /*#__PURE__*/_react.default.createElement("th", {
     style: S.th
-  }, "Status"))), /*#__PURE__*/_react.default.createElement("tbody", null, filteredBookings.length > 0 ? filteredBookings.map((b, i) => {
-    var _b$user, _b$user2, _b$user3, _b$worker, _b$status;
-    return /*#__PURE__*/_react.default.createElement("tr", {
-      key: b.id,
-      style: {
-        background: selectedRows.includes(b.id) ? "#f0f4ff" : i % 2 === 0 ? "#fff" : "#fafaf8",
-        cursor: "pointer"
-      },
-      onClick: () => toggleRow(b.id)
-    }, /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, /*#__PURE__*/_react.default.createElement("input", {
-      type: "checkbox",
-      checked: selectedRows.includes(b.id),
-      onChange: () => toggleRow(b.id),
-      onClick: e => e.stopPropagation(),
-      style: {
-        accentColor: "#1a1a2e",
-        cursor: "pointer"
-      }
-    })), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.tdNum
-    }, i + 1), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, ((_b$user = b.user) === null || _b$user === void 0 ? void 0 : _b$user.username) || "Guest"), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, ((_b$user2 = b.user) === null || _b$user2 === void 0 ? void 0 : _b$user2.cancelled_count) || "0", "/", ((_b$user3 = b.user) === null || _b$user3 === void 0 ? void 0 : _b$user3.no_show_count) || "0"), /*#__PURE__*/_react.default.createElement("td", {
-      style: _objectSpread(_objectSpread({}, S.td), {}, {
-        fontWeight: 500
-      })
-    }, getBookingTitle(b), b.bundle && /*#__PURE__*/_react.default.createElement("span", {
-      style: {
-        marginLeft: "6px",
-        fontSize: "10px",
-        fontWeight: 600,
-        color: "#0C447C",
-        background: "#E6F1FB",
-        padding: "2px 6px",
-        borderRadius: "999px",
-        textTransform: "uppercase",
-        letterSpacing: "0.03em"
-      }
-    }, "Bundle")), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, ((_b$worker = b.worker) === null || _b$worker === void 0 ? void 0 : _b$worker.username) || "Any"), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, new Date(b.booking_date.split("-")[0], parseInt(b.booking_date.split("-")[1]) - 1, b.booking_date.split("-")[2]).toLocaleDateString("en-GB")), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, new Date("1970-01-01T".concat(b.booking_time)).toLocaleTimeString([], {
-      hour: "numeric",
-      minute: "2-digit"
-    }), " – ", new Date("1970-01-01T".concat(b.booking_time_end)).toLocaleTimeString([], {
-      hour: "numeric",
-      minute: "2-digit"
-    })), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, getBookingCurrency(b), " ", getBookingPrice(b)), /*#__PURE__*/_react.default.createElement("td", {
-      style: S.td
-    }, /*#__PURE__*/_react.default.createElement("span", {
-      style: _objectSpread(_objectSpread({}, getStatusStyle(b.status)), {}, {
-        padding: "3px 10px",
-        borderRadius: "999px",
-        fontSize: "11px",
-        fontWeight: 500,
-        textTransform: "capitalize"
-      })
-    }, (_b$status = b.status) === null || _b$status === void 0 ? void 0 : _b$status.replace("_", " "))));
-  }) : /*#__PURE__*/_react.default.createElement("tr", null, /*#__PURE__*/_react.default.createElement("td", {
+  }, "Status"))), /*#__PURE__*/_react.default.createElement("tbody", null, filteredBookings.length > 0 ? filteredBookings.map((b, i) => /*#__PURE__*/_react.default.createElement("tr", {
+    key: b.id,
+    style: {
+      background: selectedRows.includes(b.id) ? "#f0f4ff" : i % 2 === 0 ? "#fff" : "#fafaf8",
+      cursor: "pointer"
+    },
+    onClick: () => toggleRow(b.id)
+  }, /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, /*#__PURE__*/_react.default.createElement("input", {
+    type: "checkbox",
+    checked: selectedRows.includes(b.id),
+    onChange: () => toggleRow(b.id),
+    onClick: e => e.stopPropagation(),
+    style: {
+      accentColor: "#1a1a2e",
+      cursor: "pointer"
+    }
+  })), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.tdNum
+  }, i + 1), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, b.user?.username || b.guest_name || "Guest", !b.user && b.guest_phone && /*#__PURE__*/_react.default.createElement("div", {
+    style: {
+      color: "#888",
+      fontSize: "12px"
+    }
+  }, b.guest_phone)), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, b.user?.cancelled_count || "0", "/", b.user?.no_show_count || "0"), /*#__PURE__*/_react.default.createElement("td", {
+    style: {
+      ...S.td,
+      fontWeight: 500
+    }
+  }, getBookingTitle(b), b.bundle && /*#__PURE__*/_react.default.createElement("span", {
+    style: {
+      marginLeft: "6px",
+      fontSize: "10px",
+      fontWeight: 600,
+      color: "#0C447C",
+      background: "#E6F1FB",
+      padding: "2px 6px",
+      borderRadius: "999px",
+      textTransform: "uppercase",
+      letterSpacing: "0.03em"
+    }
+  }, "Bundle")), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, b.worker?.username || "Any"), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, new Date(b.booking_date.split("-")[0], parseInt(b.booking_date.split("-")[1]) - 1, b.booking_date.split("-")[2]).toLocaleDateString("en-GB")), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, new Date(`1970-01-01T${b.booking_time}`).toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit"
+  }), " – ", new Date(`1970-01-01T${b.booking_time_end}`).toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit"
+  })), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, getBookingCurrency(b), " ", getBookingPrice(b)), /*#__PURE__*/_react.default.createElement("td", {
+    style: S.td
+  }, /*#__PURE__*/_react.default.createElement("span", {
+    style: {
+      ...getStatusStyle(b.status),
+      padding: "3px 10px",
+      borderRadius: "999px",
+      fontSize: "11px",
+      fontWeight: 500,
+      textTransform: "capitalize"
+    }
+  }, b.status?.replace("_", " "))))) : /*#__PURE__*/_react.default.createElement("tr", null, /*#__PURE__*/_react.default.createElement("td", {
     colSpan: 9,
-    style: _objectSpread(_objectSpread({}, S.td), {}, {
+    style: {
+      ...S.td,
       textAlign: "center",
       color: "#aaa",
       padding: "32px"
-    })
+    }
   }, "No bookings")))))));
 }
 var _default = exports.default = AdminBookingsPage;

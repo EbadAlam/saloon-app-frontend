@@ -12,12 +12,8 @@ var _axiosClient = _interopRequireDefault(require("../../axios-client"));
 var _DummyImage = _interopRequireDefault(require("../../components/DummyImage/DummyImage"));
 var _LocationOn = _interopRequireDefault(require("@mui/icons-material/LocationOn"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 const S = {
   wrap: {
     padding: "24px",
@@ -255,7 +251,6 @@ const S = {
   }
 };
 function ProfilePage() {
-  var _user$user_info, _userData$user_info$p, _userData$user_info4, _userData$user_info$d, _userData$user_info5, _userData$user_info$g, _userData$user_info6, _userData$user_info7, _userData$user_info8, _userData$user_info9, _userData$user_info0, _userData$user_info1, _userData$user_info10;
   const {
     user,
     login,
@@ -280,12 +275,11 @@ function ProfilePage() {
   }, [user.id]);
   (0, _react.useEffect)(() => {
     if (userData) {
-      var _userData$user_info, _userData$user_info2, _userData$user_info3;
       setFormData({
         name: userData.username || "",
-        phoneNumber: ((_userData$user_info = userData.user_info) === null || _userData$user_info === void 0 ? void 0 : _userData$user_info.phone_number) || "",
-        dateOfBirth: ((_userData$user_info2 = userData.user_info) === null || _userData$user_info2 === void 0 ? void 0 : _userData$user_info2.dob) || "",
-        gender: ((_userData$user_info3 = userData.user_info) === null || _userData$user_info3 === void 0 ? void 0 : _userData$user_info3.gender) || ""
+        phoneNumber: userData.user_info?.phone_number || "",
+        dateOfBirth: userData.user_info?.dob || "",
+        gender: userData.user_info?.gender || ""
       });
     }
   }, [userData]);
@@ -294,7 +288,7 @@ function ProfilePage() {
     try {
       const {
         data
-      } = await _axiosClient.default.get("/getUserDetail/".concat(user.id));
+      } = await _axiosClient.default.get(`/getUserDetail/${user.id}`);
       setUserData(data.user);
     } catch (error) {
       console.error('Error fetching user details', error);
@@ -308,11 +302,13 @@ function ProfilePage() {
       value
     } = e.target;
     if (name === "phoneNumber") {
-      setFormData(prev => _objectSpread(_objectSpread({}, prev), {}, {
+      setFormData(prev => ({
+        ...prev,
         [name]: value.replace(/\D/g, "")
       }));
     } else {
-      setFormData(prev => _objectSpread(_objectSpread({}, prev), {}, {
+      setFormData(prev => ({
+        ...prev,
         [name]: value
       }));
     }
@@ -329,7 +325,7 @@ function ProfilePage() {
       };
       const {
         data
-      } = await _axiosClient.default.post("/updateUserInfo/".concat(user.id), payload);
+      } = await _axiosClient.default.post(`/updateUserInfo/${user.id}`, payload);
       login(data.user, token);
       setUserData(data.user);
       setShowForm(false);
@@ -348,17 +344,19 @@ function ProfilePage() {
         formDataImg.append('profile_image', file);
         const {
           data
-        } = await _axiosClient.default.post("/updateUserProfileImg/".concat(user.id), formDataImg, {
+        } = await _axiosClient.default.post(`/updateUserProfileImg/${user.id}`, formDataImg, {
           headers: {
             'Content-Type': 'multipart/form-data'
           }
         });
         let tempUser = JSON.parse(localStorage.getItem("AUTH_USER"));
-        tempUser = _objectSpread(_objectSpread({}, tempUser), {}, {
-          user_info: _objectSpread(_objectSpread({}, tempUser.user_info), {}, {
+        tempUser = {
+          ...tempUser,
+          user_info: {
+            ...tempUser.user_info,
             profile_image: data.profile_image
-          })
-        });
+          }
+        };
         localStorage.setItem("AUTH_USER", JSON.stringify(tempUser));
         login(tempUser, token);
       } catch (err) {
@@ -372,7 +370,7 @@ function ProfilePage() {
     e.preventDefault();
     setLoading(true);
     try {
-      await _axiosClient.default.post("/addUserAddress/".concat(user.id), {
+      await _axiosClient.default.post(`/addUserAddress/${user.id}`, {
         address: location,
         address_type: addressType
       });
@@ -385,10 +383,7 @@ function ProfilePage() {
       setLoading(false);
     }
   };
-  const handleAvatarClick = () => {
-    var _fileInputRef$current;
-    return (_fileInputRef$current = fileInputRef.current) === null || _fileInputRef$current === void 0 ? void 0 : _fileInputRef$current.click();
-  };
+  const handleAvatarClick = () => fileInputRef.current?.click();
   const openAddressModal = type => {
     setAddressType(type);
     setLocation('');
@@ -418,7 +413,10 @@ function ProfilePage() {
   }, /*#__PURE__*/_react.default.createElement("h1", {
     style: S.pageTitle
   }, "Profile"), /*#__PURE__*/_react.default.createElement("button", {
-    style: _objectSpread(_objectSpread({}, S.editBtn), showForm ? S.editBtnCancel : {}),
+    style: {
+      ...S.editBtn,
+      ...(showForm ? S.editBtnCancel : {})
+    },
     onClick: () => setShowForm(!showForm)
   }, showForm ? 'Cancel' : 'Edit Profile')), /*#__PURE__*/_react.default.createElement("div", {
     style: S.contentGrid
@@ -426,9 +424,9 @@ function ProfilePage() {
     style: S.card
   }, /*#__PURE__*/_react.default.createElement("div", {
     style: S.avatarWrapper
-  }, user !== null && user !== void 0 && (_user$user_info = user.user_info) !== null && _user$user_info !== void 0 && _user$user_info.profile_image ? user.user_info.signup_platform === 'manual' ? /*#__PURE__*/_react.default.createElement("img", {
+  }, user?.user_info?.profile_image ? user.user_info.signup_platform === 'manual' ? /*#__PURE__*/_react.default.createElement("img", {
     style: S.avatar,
-    src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(user.user_info.profile_image),
+    src: `${process.env.REACT_APP_IMG_URL}/${user.user_info.profile_image}`,
     alt: "Profile"
   }) : /*#__PURE__*/_react.default.createElement("img", {
     style: S.avatar,
@@ -470,21 +468,22 @@ function ProfilePage() {
     style: S.infoLabel
   }, "Mobile Number"), /*#__PURE__*/_react.default.createElement("span", {
     style: S.infoValue
-  }, (_userData$user_info$p = (_userData$user_info4 = userData.user_info) === null || _userData$user_info4 === void 0 ? void 0 : _userData$user_info4.phone_number) !== null && _userData$user_info$p !== void 0 ? _userData$user_info$p : '—')), /*#__PURE__*/_react.default.createElement("div", {
+  }, userData.user_info?.phone_number ?? '—')), /*#__PURE__*/_react.default.createElement("div", {
     style: S.infoGroup
   }, /*#__PURE__*/_react.default.createElement("span", {
     style: S.infoLabel
   }, "Date of Birth"), /*#__PURE__*/_react.default.createElement("span", {
     style: S.infoValue
-  }, (_userData$user_info$d = (_userData$user_info5 = userData.user_info) === null || _userData$user_info5 === void 0 ? void 0 : _userData$user_info5.dob) !== null && _userData$user_info$d !== void 0 ? _userData$user_info$d : '—')), /*#__PURE__*/_react.default.createElement("div", {
+  }, userData.user_info?.dob ?? '—')), /*#__PURE__*/_react.default.createElement("div", {
     style: S.infoGroup
   }, /*#__PURE__*/_react.default.createElement("span", {
     style: S.infoLabel
   }, "Gender"), /*#__PURE__*/_react.default.createElement("span", {
-    style: _objectSpread(_objectSpread({}, S.infoValue), {}, {
+    style: {
+      ...S.infoValue,
       textTransform: "capitalize"
-    })
-  }, (_userData$user_info$g = (_userData$user_info6 = userData.user_info) === null || _userData$user_info6 === void 0 ? void 0 : _userData$user_info6.gender) !== null && _userData$user_info$g !== void 0 ? _userData$user_info$g : '—'))) : /*#__PURE__*/_react.default.createElement("form", {
+    }
+  }, userData.user_info?.gender ?? '—'))) : /*#__PURE__*/_react.default.createElement("form", {
     onSubmit: handleSubmit
   }, /*#__PURE__*/_react.default.createElement("div", {
     style: S.formGrid
@@ -501,10 +500,11 @@ function ProfilePage() {
   }, /*#__PURE__*/_react.default.createElement("label", {
     style: S.formLabel
   }, "Email"), /*#__PURE__*/_react.default.createElement("input", {
-    style: _objectSpread(_objectSpread({}, S.formInput), {}, {
+    style: {
+      ...S.formInput,
       background: "#f5f4f0",
       cursor: "not-allowed"
-    }),
+    },
     type: "email",
     value: userData.email,
     disabled: true
@@ -553,17 +553,21 @@ function ProfilePage() {
   }, "Save Changes"))), /*#__PURE__*/_react.default.createElement("div", {
     style: S.card
   }, /*#__PURE__*/_react.default.createElement("h2", {
-    style: _objectSpread(_objectSpread({}, S.pageTitle), {}, {
+    style: {
+      ...S.pageTitle,
       fontSize: "16px",
       marginBottom: "16px"
-    })
+    }
   }, "My Addresses"), /*#__PURE__*/_react.default.createElement("div", {
     style: S.addressList
   }, /*#__PURE__*/_react.default.createElement("div", {
-    style: _objectSpread(_objectSpread({}, S.addressCard), (_userData$user_info7 = userData.user_info) !== null && _userData$user_info7 !== void 0 && _userData$user_info7.home_address ? {} : {
-      borderStyle: "dashed",
-      color: "#aaa"
-    }),
+    style: {
+      ...S.addressCard,
+      ...(userData.user_info?.home_address ? {} : {
+        borderStyle: "dashed",
+        color: "#aaa"
+      })
+    },
     onClick: () => openAddressModal('home')
   }, /*#__PURE__*/_react.default.createElement("div", {
     style: S.addressIcon
@@ -572,15 +576,21 @@ function ProfilePage() {
   }, /*#__PURE__*/_react.default.createElement("div", {
     style: S.addressType
   }, "Home"), /*#__PURE__*/_react.default.createElement("div", {
-    style: _objectSpread(_objectSpread({}, S.addressValue), (_userData$user_info8 = userData.user_info) !== null && _userData$user_info8 !== void 0 && _userData$user_info8.home_address ? {} : {
-      fontStyle: "italic",
-      color: "#aaa"
-    })
-  }, ((_userData$user_info9 = userData.user_info) === null || _userData$user_info9 === void 0 ? void 0 : _userData$user_info9.home_address) || 'Add a home address'))), /*#__PURE__*/_react.default.createElement("div", {
-    style: _objectSpread(_objectSpread({}, S.addressCard), (_userData$user_info0 = userData.user_info) !== null && _userData$user_info0 !== void 0 && _userData$user_info0.work_address ? {} : {
-      borderStyle: "dashed",
-      color: "#aaa"
-    }),
+    style: {
+      ...S.addressValue,
+      ...(userData.user_info?.home_address ? {} : {
+        fontStyle: "italic",
+        color: "#aaa"
+      })
+    }
+  }, userData.user_info?.home_address || 'Add a home address'))), /*#__PURE__*/_react.default.createElement("div", {
+    style: {
+      ...S.addressCard,
+      ...(userData.user_info?.work_address ? {} : {
+        borderStyle: "dashed",
+        color: "#aaa"
+      })
+    },
     onClick: () => openAddressModal('work')
   }, /*#__PURE__*/_react.default.createElement("div", {
     style: S.addressIcon
@@ -589,11 +599,14 @@ function ProfilePage() {
   }, /*#__PURE__*/_react.default.createElement("div", {
     style: S.addressType
   }, "Work"), /*#__PURE__*/_react.default.createElement("div", {
-    style: _objectSpread(_objectSpread({}, S.addressValue), (_userData$user_info1 = userData.user_info) !== null && _userData$user_info1 !== void 0 && _userData$user_info1.work_address ? {} : {
-      fontStyle: "italic",
-      color: "#aaa"
-    })
-  }, ((_userData$user_info10 = userData.user_info) === null || _userData$user_info10 === void 0 ? void 0 : _userData$user_info10.work_address) || 'Add a work address'))))))), showAddressModal && /*#__PURE__*/_react.default.createElement("div", {
+    style: {
+      ...S.addressValue,
+      ...(userData.user_info?.work_address ? {} : {
+        fontStyle: "italic",
+        color: "#aaa"
+      })
+    }
+  }, userData.user_info?.work_address || 'Add a work address'))))))), showAddressModal && /*#__PURE__*/_react.default.createElement("div", {
     style: S.modalOverlay,
     onClick: () => setShowAddressModal(false)
   }, /*#__PURE__*/_react.default.createElement("div", {
@@ -618,11 +631,17 @@ function ProfilePage() {
     style: S.modalActions
   }, /*#__PURE__*/_react.default.createElement("button", {
     type: "button",
-    style: _objectSpread(_objectSpread({}, S.modalBtn), S.modalBtnSecondary),
+    style: {
+      ...S.modalBtn,
+      ...S.modalBtnSecondary
+    },
     onClick: () => setShowAddressModal(false)
   }, "Cancel"), /*#__PURE__*/_react.default.createElement("button", {
     type: "submit",
-    style: _objectSpread(_objectSpread({}, S.modalBtn), S.modalBtnPrimary)
+    style: {
+      ...S.modalBtn,
+      ...S.modalBtnPrimary
+    }
   }, "Save Address")))))))));
 }
 var _default = exports.default = ProfilePage;

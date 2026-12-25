@@ -12,10 +12,9 @@ var _reactRouterDom = require("react-router-dom");
 var _AuthContext = require("../../../contexts/AuthContext");
 var _routes = require("../../../routes");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function AdminLayout(_ref) {
-  let {
-    children
-  } = _ref;
+function AdminLayout({
+  children
+}) {
   const {
     token,
     user

@@ -1,0 +1,270 @@
+.bookingPageNew {
+  background-color: var(--background-color);
+  min-height: 100vh;
+
+  // ── Top back/close bar ────────────────────────────────────────────────
+  .backButtonCp {
+    button {
+      background-color: transparent;
+      border: 1px solid #dcdcdc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: var(--dark-text);
+
+      &:hover {
+        background-color: #f4f4f4;
+        border-color: var(--secondary-color);
+      }
+    }
+  }
+
+  // ── Step breadcrumbs ─────────────────────────────────────────────────
+  .booking_breadCrumbs {
+    p {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--muted-text);
+      margin: 0;
+      cursor: default;
+    }
+
+    .prev-active {
+      color: var(--dark-text);
+      opacity: 0.7;
+      cursor: pointer;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+
+    .active {
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    svg {
+      color: var(--muted-text);
+    }
+  }
+
+  // ── Step headings ("Services", "Select Time", etc.) ─────────────────
+  h4.MuiTypography-root {
+    font-family: 'Playfair Display', serif !important;
+    color: var(--dark-text) !important;
+  }
+
+  // ── Category pill scroller ───────────────────────────────────────────
+  .services_categories_scroll,
+  .services_categories {
+    .category {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--soft-pink);
+      color: var(--dark-text);
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+
+      &:hover {
+        background-color: rgba(216, 167, 177, 0.15);
+      }
+
+      &.active {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        color: white;
+      }
+    }
+  }
+
+  .MuiIconButton-root {
+    // border: 1px solid var(--soft-pink) !important;
+    // color: var(--dark-text) !important;
+    // background: white !important;
+    width: fit-content;
+    height: auto;
+    // &:hover {
+    //   background-color: rgba(216, 167, 177, 0.15) !important;
+    // }
+  }
+
+  // ── Category section titles ("Hair cut", "Stone Massage") ───────────
+  .service-category-section {
+    .category-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--dark-text);
+      margin-bottom: 5px;
+    }
+  }
+
+  // ── Service rows ──────────────────────────────────────────────────────
+  .services {
+    .service {
+      border: 1px solid var(--soft-pink);
+      border-radius: 14px;
+      padding: 16px 20px;
+      background: white;
+      transition: all 0.3s ease;
+
+      &:hover {
+        border-color: var(--primary-color);
+        box-shadow: 0 4px 12px rgba(212, 163, 115, 0.12);
+      }
+
+      .title {
+        font-family: 'Playfair Display', serif;
+        color: var(--dark-text);
+        font-size: 18px;
+      }
+
+      .eta,
+      .price {
+        font-family: 'Fredoka', sans-serif;
+        color: var(--muted-text);
+        font-size: 15px;
+      }
+
+      .price {
+        color: var(--dark-text);
+        font-weight: 600;
+      }
+
+      .gender {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 13px;
+        color: var(--secondary-color);
+        border: 1px solid var(--secondary-color);
+        background-color: var(--background-color);
+        border-radius: 15px;
+        padding: 2px 10px;
+        width: fit-content;
+      }
+
+      // Checkbox brand override
+      .MuiCheckbox-root {
+        color: var(--muted-text) !important;
+
+        &.Mui-checked {
+          color: var(--primary-color) !important;
+        }
+      }
+    }
+  }
+
+  // ── Professional selection cards ─────────────────────────────────────
+  .professionals {
+    .single-pro {
+      border: 1px solid var(--soft-pink);
+      background: white;
+      border-radius: 14px;
+      transition: all 0.3s ease;
+
+      &:hover,
+      &.active {
+        border-color: var(--primary-color);
+        box-shadow: 0 4px 12px rgba(212, 163, 115, 0.15);
+      }
+
+      p,
+      h4 {
+        font-family: 'Fredoka', sans-serif;
+        color: var(--dark-text) !important;
+      }
+
+      svg path {
+        fill: var(--secondary-color);
+      }
+    }
+  }
+
+  // ── Date slider + time slots ─────────────────────────────────────────
+  .singleDate {
+    .day p {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--muted-text);
+    }
+
+    .date {
+      border: 1px solid var(--soft-pink) !important;
+
+      p {
+        font-family: 'Fredoka', sans-serif;
+      }
+    }
+  }
+
+  .slick-slider button svg {
+    color: var(--dark-text);
+  }
+
+  .timeSlots {
+    > div > div {
+      font-family: 'Fredoka', sans-serif;
+      border-color: var(--soft-pink) !important;
+
+      &:hover {
+        border-color: var(--primary-color) !important;
+      }
+    }
+  }
+
+  // ── Sidebar summary card ──────────────────────────────────────────────
+  .booking_details {
+    .rating_filter {
+      border: 1px solid var(--soft-pink);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      background: white;
+    }
+
+    h4.MuiTypography-root {
+      font-size: 24px !important;
+    }
+
+    p.MuiTypography-root {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--dark-text);
+    }
+
+    hr {
+      border-color: var(--soft-pink);
+    }
+
+    .MuiButton-contained {
+      background: linear-gradient(150deg, var(--primary-color), var(--secondary-color)) !important;
+      font-family: 'Fredoka', sans-serif;
+      text-transform: capitalize;
+      box-shadow: none !important;
+
+      &:hover {
+        background: linear-gradient(250deg, var(--primary-color), var(--secondary-color)) !important;
+      }
+    }
+  }
+
+  // ── Mobile sticky next/confirm bar ───────────────────────────────────
+  .mobile_next_btn {
+    .details_mobile {
+      p.MuiTypography-root {
+        font-family: 'Fredoka', sans-serif;
+        color: var(--dark-text);
+      }
+    }
+
+    .MuiButton-contained {
+      background: linear-gradient(150deg, var(--primary-color), var(--secondary-color)) !important;
+      font-family: 'Fredoka', sans-serif;
+      text-transform: capitalize;
+    }
+  }
+}

@@ -21,36 +21,47 @@ const style = {
   maxHeight: "93vh",
   overflowY: "auto"
 };
-const InfoBox = _ref => {
-  let {
-    label,
-    value
-  } = _ref;
-  return /*#__PURE__*/_react.default.createElement(_material.Box, {
-    sx: {
-      mb: 2
-    }
-  }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
-    variant: "body2",
-    color: "text.secondary"
-  }, label), /*#__PURE__*/_react.default.createElement(_material.Typography, {
-    variant: "subtitle1",
-    sx: {
-      fontWeight: 500,
-      bgcolor: "#f9f9f9",
-      p: 1.2,
-      borderRadius: "6px"
-    }
-  }, value !== null && value !== void 0 ? value : "-"));
+const selectSx = {
+  borderRadius: "8px",
+  "& .MuiOutlinedInput-notchedOutline": {
+    borderColor: "#e0dfd8"
+  },
+  "&:hover .MuiOutlinedInput-notchedOutline": {
+    borderColor: "#1a1a2e"
+  },
+  "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+    borderColor: "#1a1a2e"
+  }
 };
-function BookingDetailsModal(_ref2) {
-  var _booking$worker, _booking$worker2, _booking$bundle, _booking$bundle$curre, _booking$bundle2, _booking$bundle$price, _booking$bundle3, _booking$bundle4, _booking$bundle5, _booking$bundle$curre2, _booking$bundle6, _booking$bundle7, _booking$bundle8, _booking$service, _booking$service2, _booking$service3, _booking$service4, _booking$service$gend, _booking$service5, _booking$user, _booking$worker3, _booking$worker4, _booking$worker5;
-  let {
-    open,
-    onClose,
-    booking,
-    handleStatusChangeStatus
-  } = _ref2;
+const InfoBox = ({
+  label,
+  value
+}) => /*#__PURE__*/_react.default.createElement(_material.Box, {
+  sx: {
+    mb: 2
+  }
+}, /*#__PURE__*/_react.default.createElement(_material.Typography, {
+  variant: "body2",
+  sx: {
+    color: "#888"
+  }
+}, label), /*#__PURE__*/_react.default.createElement(_material.Typography, {
+  variant: "subtitle1",
+  sx: {
+    fontWeight: 500,
+    color: "#1a1a2e",
+    bgcolor: "#f9f9f9",
+    border: "0.5px solid #e0dfd8",
+    p: 1.2,
+    borderRadius: "8px"
+  }
+}, value ?? "-"));
+function BookingDetailsModal({
+  open,
+  onClose,
+  booking,
+  handleStatusChangeStatus
+}) {
   if (!booking) return null;
   const isBundleBooking = !!booking.bundle;
   return /*#__PURE__*/_react.default.createElement(_material.Modal, {
@@ -66,12 +77,19 @@ function BookingDetailsModal(_ref2) {
     mb: 2
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h6",
-    fontWeight: "600"
-  }, "Booking Details ", (_booking$worker = booking.worker) !== null && _booking$worker !== void 0 && _booking$worker.username ? "\u2014 ".concat((_booking$worker2 = booking.worker) === null || _booking$worker2 === void 0 ? void 0 : _booking$worker2.username) : ""), /*#__PURE__*/_react.default.createElement(_material.IconButton, {
-    onClick: onClose
+    fontWeight: "600",
+    sx: {
+      color: "#1a1a2e"
+    }
+  }, "Booking Details ", booking.worker?.username ? `— ${booking.worker?.username}` : ""), /*#__PURE__*/_react.default.createElement(_material.IconButton, {
+    onClick: onClose,
+    sx: {
+      color: "#1a1a2e"
+    }
   }, /*#__PURE__*/_react.default.createElement(_Close.default, null))), /*#__PURE__*/_react.default.createElement(_material.Divider, {
     sx: {
-      mb: 3
+      mb: 3,
+      borderColor: "#f0efe8"
     }
   }), /*#__PURE__*/_react.default.createElement(_material.Box, {
     display: "flex",
@@ -80,7 +98,10 @@ function BookingDetailsModal(_ref2) {
     mb: 1
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "subtitle2",
-    fontWeight: "600"
+    fontWeight: "600",
+    sx: {
+      color: "#1a1a2e"
+    }
   }, isBundleBooking ? "Bundle Information" : "Service Information"), isBundleBooking && /*#__PURE__*/_react.default.createElement(_material.Chip, {
     label: "Bundle",
     size: "small",
@@ -90,8 +111,8 @@ function BookingDetailsModal(_ref2) {
       fontWeight: 600,
       textTransform: "uppercase",
       letterSpacing: "0.03em",
-      bgcolor: "#E6F1FB",
-      color: "#0C447C"
+      bgcolor: "#1a1a2e",
+      color: "#fff"
     }
   })), isBundleBooking ? /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_material.Grid, {
     container: true,
@@ -103,42 +124,43 @@ function BookingDetailsModal(_ref2) {
     md: 6
   }, /*#__PURE__*/_react.default.createElement(InfoBox, {
     label: "Bundle Name",
-    value: (_booking$bundle = booking.bundle) === null || _booking$bundle === void 0 ? void 0 : _booking$bundle.title
+    value: booking.bundle?.title
   })), /*#__PURE__*/_react.default.createElement(_material.Grid, {
     item: true,
     xs: 12,
     md: 6
   }, /*#__PURE__*/_react.default.createElement(InfoBox, {
     label: "Bundle Price",
-    value: "".concat((_booking$bundle$curre = (_booking$bundle2 = booking.bundle) === null || _booking$bundle2 === void 0 ? void 0 : _booking$bundle2.currency) !== null && _booking$bundle$curre !== void 0 ? _booking$bundle$curre : "", " ").concat((_booking$bundle$price = (_booking$bundle3 = booking.bundle) === null || _booking$bundle3 === void 0 ? void 0 : _booking$bundle3.price) !== null && _booking$bundle$price !== void 0 ? _booking$bundle$price : "-")
-  })), ((_booking$bundle4 = booking.bundle) === null || _booking$bundle4 === void 0 ? void 0 : _booking$bundle4.original_price) > ((_booking$bundle5 = booking.bundle) === null || _booking$bundle5 === void 0 ? void 0 : _booking$bundle5.price) && /*#__PURE__*/_react.default.createElement(_material.Grid, {
+    value: `${booking.bundle?.currency ?? ""} ${booking.bundle?.price ?? "-"}`
+  })), booking.bundle?.original_price > booking.bundle?.price && /*#__PURE__*/_react.default.createElement(_material.Grid, {
     item: true,
     xs: 12,
     md: 6
   }, /*#__PURE__*/_react.default.createElement(InfoBox, {
     label: "Original Price (before bundle discount)",
-    value: "".concat((_booking$bundle$curre2 = (_booking$bundle6 = booking.bundle) === null || _booking$bundle6 === void 0 ? void 0 : _booking$bundle6.currency) !== null && _booking$bundle$curre2 !== void 0 ? _booking$bundle$curre2 : "", " ").concat((_booking$bundle7 = booking.bundle) === null || _booking$bundle7 === void 0 ? void 0 : _booking$bundle7.original_price)
+    value: `${booking.bundle?.currency ?? ""} ${booking.bundle?.original_price}`
   }))), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "body2",
-    color: "text.secondary",
     sx: {
+      color: "#888",
       mt: 2,
       mb: 1
     }
   }, "Services included in this bundle"), /*#__PURE__*/_react.default.createElement(_material.Box, {
     sx: {
       bgcolor: "#f9f9f9",
-      borderRadius: "6px",
+      border: "0.5px solid #e0dfd8",
+      borderRadius: "8px",
       p: 1.5
     }
-  }, ((_booking$bundle8 = booking.bundle) === null || _booking$bundle8 === void 0 || (_booking$bundle8 = _booking$bundle8.services) === null || _booking$bundle8 === void 0 ? void 0 : _booking$bundle8.length) > 0 ? booking.bundle.services.map(s => /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, booking.bundle?.services?.length > 0 ? booking.bundle.services.map(s => /*#__PURE__*/_react.default.createElement(_material.Box, {
     key: s.id,
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
     sx: {
       py: 1,
-      borderBottom: "0.5px solid #e5e5e5",
+      borderBottom: "0.5px solid #e5e3dc",
       "&:last-of-type": {
         borderBottom: "none"
       }
@@ -146,14 +168,19 @@ function BookingDetailsModal(_ref2) {
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "body2",
     sx: {
-      fontWeight: 500
+      fontWeight: 500,
+      color: "#1a1a2e"
     }
   }, s.title), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "body2",
-    color: "text.secondary"
-  }, s.eta ? "".concat(s.eta, " \u2022 ") : "", s.currency, " ", s.price))) : /*#__PURE__*/_react.default.createElement(_material.Typography, {
+    sx: {
+      color: "#888"
+    }
+  }, s.eta ? `${s.eta} • ` : "", s.currency, " ", s.price))) : /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "body2",
-    color: "text.secondary"
+    sx: {
+      color: "#888"
+    }
   }, "No services found for this bundle."))) : /*#__PURE__*/_react.default.createElement(_material.Grid, {
     container: true,
     spacing: 2,
@@ -164,35 +191,39 @@ function BookingDetailsModal(_ref2) {
     md: 6
   }, /*#__PURE__*/_react.default.createElement(InfoBox, {
     label: "Service Name",
-    value: (_booking$service = booking.service) === null || _booking$service === void 0 ? void 0 : _booking$service.title
+    value: booking.service?.title
   })), /*#__PURE__*/_react.default.createElement(_material.Grid, {
     item: true,
     xs: 12,
     md: 6
   }, /*#__PURE__*/_react.default.createElement(InfoBox, {
     label: "Service Price",
-    value: "".concat((_booking$service2 = booking.service) === null || _booking$service2 === void 0 ? void 0 : _booking$service2.currency, " ").concat((_booking$service3 = booking.service) === null || _booking$service3 === void 0 ? void 0 : _booking$service3.price)
+    value: `${booking.service?.currency} ${booking.service?.price}`
   })), /*#__PURE__*/_react.default.createElement(_material.Grid, {
     item: true,
     xs: 12,
     md: 6
   }, /*#__PURE__*/_react.default.createElement(InfoBox, {
     label: "Estimated Time",
-    value: (_booking$service4 = booking.service) === null || _booking$service4 === void 0 ? void 0 : _booking$service4.eta
+    value: booking.service?.eta
   })), /*#__PURE__*/_react.default.createElement(_material.Grid, {
     item: true,
     xs: 12,
     md: 6
   }, /*#__PURE__*/_react.default.createElement(InfoBox, {
     label: "Gender",
-    value: (_booking$service$gend = (_booking$service5 = booking.service) === null || _booking$service5 === void 0 ? void 0 : _booking$service5.gender) !== null && _booking$service$gend !== void 0 ? _booking$service$gend : "-"
+    value: booking.service?.gender ?? "-"
   }))), /*#__PURE__*/_react.default.createElement(_material.Divider, {
     sx: {
-      my: 3
+      my: 3,
+      borderColor: "#f0efe8"
     }
   }), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "subtitle2",
     fontWeight: "600",
+    sx: {
+      color: "#1a1a2e"
+    },
     gutterBottom: true
   }, "Customer Information"), /*#__PURE__*/_react.default.createElement(_material.Grid, {
     container: true,
@@ -204,7 +235,7 @@ function BookingDetailsModal(_ref2) {
     md: 6
   }, /*#__PURE__*/_react.default.createElement(InfoBox, {
     label: "User",
-    value: (_booking$user = booking.user) === null || _booking$user === void 0 ? void 0 : _booking$user.username
+    value: booking.user?.username || booking.guest_name || "Guest"
   })), /*#__PURE__*/_react.default.createElement(_material.Grid, {
     item: true,
     xs: 12,
@@ -214,11 +245,15 @@ function BookingDetailsModal(_ref2) {
     value: new Date(booking.booking_date).toLocaleDateString("en-GB")
   }))), /*#__PURE__*/_react.default.createElement(_material.Divider, {
     sx: {
-      my: 3
+      my: 3,
+      borderColor: "#f0efe8"
     }
   }), !isBundleBooking && /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "subtitle2",
     fontWeight: "600",
+    sx: {
+      color: "#1a1a2e"
+    },
     gutterBottom: true
   }, "Worker Information"), /*#__PURE__*/_react.default.createElement(_material.Grid, {
     container: true,
@@ -230,28 +265,32 @@ function BookingDetailsModal(_ref2) {
     md: 6
   }, /*#__PURE__*/_react.default.createElement(InfoBox, {
     label: "Worker",
-    value: (_booking$worker3 = booking.worker) === null || _booking$worker3 === void 0 ? void 0 : _booking$worker3.username
+    value: booking.worker?.username
   })), /*#__PURE__*/_react.default.createElement(_material.Grid, {
     item: true,
     xs: 12,
     md: 6
   }, /*#__PURE__*/_react.default.createElement(InfoBox, {
     label: "Role",
-    value: (_booking$worker4 = booking.worker) === null || _booking$worker4 === void 0 || (_booking$worker4 = _booking$worker4.user_info) === null || _booking$worker4 === void 0 ? void 0 : _booking$worker4.designation
+    value: booking.worker?.user_info?.designation
   })), /*#__PURE__*/_react.default.createElement(_material.Grid, {
     item: true,
     xs: 12,
     md: 6
   }, /*#__PURE__*/_react.default.createElement(InfoBox, {
     label: "Email",
-    value: (_booking$worker5 = booking.worker) === null || _booking$worker5 === void 0 ? void 0 : _booking$worker5.email
+    value: booking.worker?.email
   }))), /*#__PURE__*/_react.default.createElement(_material.Divider, {
     sx: {
-      my: 3
+      my: 3,
+      borderColor: "#f0efe8"
     }
   })), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "subtitle2",
     fontWeight: "600",
+    sx: {
+      color: "#1a1a2e"
+    },
     gutterBottom: true
   }, "Schedule"), /*#__PURE__*/_react.default.createElement(_material.Grid, {
     container: true,
@@ -263,7 +302,7 @@ function BookingDetailsModal(_ref2) {
     md: 6
   }, /*#__PURE__*/_react.default.createElement(InfoBox, {
     label: "Start Time",
-    value: new Date("1970-01-01T".concat(booking.booking_time)).toLocaleTimeString([], {
+    value: new Date(`1970-01-01T${booking.booking_time}`).toLocaleTimeString([], {
       hour: "numeric",
       minute: "2-digit"
     })
@@ -273,23 +312,28 @@ function BookingDetailsModal(_ref2) {
     md: 6
   }, /*#__PURE__*/_react.default.createElement(InfoBox, {
     label: "End Time",
-    value: new Date("1970-01-01T".concat(booking.booking_time_end)).toLocaleTimeString([], {
+    value: new Date(`1970-01-01T${booking.booking_time_end}`).toLocaleTimeString([], {
       hour: "numeric",
       minute: "2-digit"
     })
   }))), /*#__PURE__*/_react.default.createElement(_material.Divider, {
     sx: {
-      my: 3
+      my: 3,
+      borderColor: "#f0efe8"
     }
   }), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "subtitle2",
     fontWeight: "600",
+    sx: {
+      color: "#1a1a2e"
+    },
     gutterBottom: true
   }, "Update Status"), /*#__PURE__*/_react.default.createElement(_material.FormControl, {
     fullWidth: true
   }, /*#__PURE__*/_react.default.createElement(_material.Select, {
     defaultValue: booking.status,
-    onChange: e => handleStatusChangeStatus(booking.id, e.target.value)
+    onChange: e => handleStatusChangeStatus(booking.id, e.target.value),
+    sx: selectSx
   }, ["pending", "confirmed", "no show", "cancelled", "completed"].map(status => /*#__PURE__*/_react.default.createElement(_material.MenuItem, {
     key: status,
     value: status

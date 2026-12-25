@@ -8,10 +8,9 @@ var _react = _interopRequireDefault(require("react"));
 var _material = require("@mui/material");
 var _Refresh = _interopRequireDefault(require("@mui/icons-material/Refresh"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function ReloadButton(_ref) {
-  let {
-    onReload
-  } = _ref;
+function ReloadButton({
+  onReload
+}) {
   return /*#__PURE__*/_react.default.createElement(_material.IconButton, {
     onClick: onReload,
     sx: {

@@ -4,11 +4,10 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
+var _react = _interopRequireDefault(require("react"));
 require("./App.scss");
 require("./responsive.scss");
-var _react = _interopRequireDefault(require("react"));
 var _reactRouterDom = require("react-router-dom");
-var _Login = _interopRequireDefault(require("./screens/Login/Login"));
 var _ProtectedRoute = _interopRequireDefault(require("./components/ProtectedRoute"));
 var _Dashboard = _interopRequireDefault(require("./components/Admin/Dashboard/Dashboard"));
 var _Signup = _interopRequireDefault(require("./screens/Signup/Signup"));
@@ -66,18 +65,17 @@ var _Pricing = _interopRequireDefault(require("./screens/Pricing/Pricing"));
 var _HelpCenter = _interopRequireDefault(require("./screens/HelpCenter/HelpCenter"));
 var _Inqueries = _interopRequireDefault(require("./components/Admin/MasterAdmin/Inqueries/Inqueries"));
 var _CategoryPage = _interopRequireDefault(require("./screens/CategoryPage/CategoryPage"));
-var _HomeNewDesign = _interopRequireDefault(require("./screens/Home/HomeNewDesign"));
 var _PortfolioPage = _interopRequireDefault(require("./components/Admin/PortfolioPage/PortfolioPage"));
 var _Bundles = _interopRequireDefault(require("./components/Admin/Bundles/Bundles"));
 var _Bundles2 = _interopRequireDefault(require("./components/Admin/MasterAdmin/Bundles/Bundles"));
 var _LoginSignup = _interopRequireDefault(require("./screens/Login/LoginSignup"));
+var _MembershipPlansPage = _interopRequireDefault(require("./components/Admin/MasterAdmin/MembershipPlansPage/MembershipPlansPage"));
+var _VendorsSubscriptions = _interopRequireDefault(require("./components/Admin/MasterAdmin/VendorsSubscriptions/VendorsSubscriptions"));
+var _Home = _interopRequireDefault(require("./screens/Home/v2/Home"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-// import Home from './screens/Home/HomeNew';
-
-function App(_ref) {
-  let {
-    initialData
-  } = _ref;
+function App({
+  initialData
+}) {
   return /*#__PURE__*/_react.default.createElement(_ServerCheck.default, null, /*#__PURE__*/_react.default.createElement(_ScrollToTop.default, null), /*#__PURE__*/_react.default.createElement(_reactRouterDom.Routes, null, /*#__PURE__*/_react.default.createElement(_reactRouterDom.Route, {
     path: _routes.ROUTES.setupStore,
     element: /*#__PURE__*/_react.default.createElement(_SetupStore.default, null)
@@ -85,7 +83,7 @@ function App(_ref) {
     element: /*#__PURE__*/_react.default.createElement(_MainComponent.default, null)
   }, /*#__PURE__*/_react.default.createElement(_reactRouterDom.Route, {
     path: _routes.ROUTES.home,
-    element: /*#__PURE__*/_react.default.createElement(_HomeNewDesign.default, null)
+    element: /*#__PURE__*/_react.default.createElement(_Home.default, null)
   }), /*#__PURE__*/_react.default.createElement(_reactRouterDom.Route, {
     path: _routes.ROUTES.status,
     element: /*#__PURE__*/_react.default.createElement(_StatusPage.default, null)
@@ -145,6 +143,9 @@ function App(_ref) {
   }), /*#__PURE__*/_react.default.createElement(_reactRouterDom.Route, {
     path: _routes.ROUTES.storeGalleryPage,
     element: /*#__PURE__*/_react.default.createElement(_StoreGallery.default, null)
+  }), /*#__PURE__*/_react.default.createElement(_reactRouterDom.Route, {
+    path: "*",
+    element: /*#__PURE__*/_react.default.createElement(_Page.default, null)
   })), /*#__PURE__*/_react.default.createElement(_reactRouterDom.Route, {
     path: _routes.ROUTES.allReviewPage,
     element: /*#__PURE__*/_react.default.createElement(_AllReviews.default, null)
@@ -209,9 +210,6 @@ function App(_ref) {
     path: _routes.ROUTES.workerReviews,
     element: /*#__PURE__*/_react.default.createElement(_ProtectedRoute.default, null, /*#__PURE__*/_react.default.createElement(_Reviews.default, null))
   }), /*#__PURE__*/_react.default.createElement(_reactRouterDom.Route, {
-    path: "*",
-    element: /*#__PURE__*/_react.default.createElement(_Page.default, null)
-  }), /*#__PURE__*/_react.default.createElement(_reactRouterDom.Route, {
     path: _routes.ROUTES.masterAdminLogin,
     element: /*#__PURE__*/_react.default.createElement(_MasterAdminLogin.default, null)
   }), /*#__PURE__*/_react.default.createElement(_reactRouterDom.Route, {
@@ -229,6 +227,16 @@ function App(_ref) {
     element: /*#__PURE__*/_react.default.createElement(_ProtectedRoute.default, {
       admin: true
     }, /*#__PURE__*/_react.default.createElement(_Categories.default, null))
+  }), /*#__PURE__*/_react.default.createElement(_reactRouterDom.Route, {
+    path: _routes.ROUTES.masterAdminMemberships,
+    element: /*#__PURE__*/_react.default.createElement(_ProtectedRoute.default, {
+      admin: true
+    }, /*#__PURE__*/_react.default.createElement(_MembershipPlansPage.default, null))
+  }), /*#__PURE__*/_react.default.createElement(_reactRouterDom.Route, {
+    path: _routes.ROUTES.masterAdminVendorsSubscriptions,
+    element: /*#__PURE__*/_react.default.createElement(_ProtectedRoute.default, {
+      admin: true
+    }, /*#__PURE__*/_react.default.createElement(_VendorsSubscriptions.default, null))
   }), /*#__PURE__*/_react.default.createElement(_reactRouterDom.Route, {
     path: _routes.ROUTES.masterAdminServices,
     element: /*#__PURE__*/_react.default.createElement(_ProtectedRoute.default, {

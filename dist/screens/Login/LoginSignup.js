@@ -14,13 +14,12 @@ var _reactHelmetAsync = require("react-helmet-async");
 require("./login-signup.scss");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 function LoginSignupPage() {
-  var _location$state;
   const {
     showSnackbar
   } = (0, _SnackBarContext.useSnackbar)();
   const navigate = (0, _reactRouterDom.useNavigate)();
   const location = (0, _reactRouterDom.useLocation)();
-  const redirectToState = (_location$state = location.state) === null || _location$state === void 0 ? void 0 : _location$state.redirectToState;
+  const redirectToState = location.state?.redirectToState;
   const handleClick = () => {
     if (redirectToState == "home") {
       navigate(_routes.ROUTES.home);
@@ -39,7 +38,7 @@ function LoginSignupPage() {
       replace: true
     });
   }
-  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "{process.env.REACT_APP_NAME} login page")), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, process.env.REACT_APP_NAME, " login page")), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "bt-auth"
   }, /*#__PURE__*/_react.default.createElement("button", {
     className: "bt-auth__back",
@@ -55,11 +54,11 @@ function LoginSignupPage() {
     className: "bt-auth__title"
   }, "Book it. ", /*#__PURE__*/_react.default.createElement("span", null, "Or run it.")), /*#__PURE__*/_react.default.createElement("p", {
     className: "bt-auth__subtitle"
-  }, "Choose how you'll use {process.env.REACT_APP_NAME}"), /*#__PURE__*/_react.default.createElement("div", {
+  }, "Choose how you'll use ", process.env.REACT_APP_NAME), /*#__PURE__*/_react.default.createElement("div", {
     className: "bt-auth__options"
   }, /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
     className: "bt-auth-card",
-    to: redirectTo ? "".concat(_routes.ROUTES.customerLogin, "?redirectTo=").concat(encodeURIComponent(redirectTo)) : _routes.ROUTES.customerLogin
+    to: redirectTo ? `${_routes.ROUTES.customerLogin}?redirectTo=${encodeURIComponent(redirectTo)}` : _routes.ROUTES.customerLogin
   }, /*#__PURE__*/_react.default.createElement("span", {
     className: "bt-auth-card__icon",
     "aria-hidden": "true"
@@ -97,7 +96,7 @@ function LoginSignupPage() {
     strokeLinejoin: "round"
   })))), /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
     className: "bt-auth-card bt-auth-card--pro",
-    to: redirectTo ? "".concat(_routes.ROUTES.ownerLogin, "?redirectTo=").concat(encodeURIComponent(redirectTo)) : _routes.ROUTES.ownerLogin
+    to: redirectTo ? `${_routes.ROUTES.ownerLogin}?redirectTo=${encodeURIComponent(redirectTo)}` : _routes.ROUTES.ownerLogin
   }, /*#__PURE__*/_react.default.createElement("span", {
     className: "bt-auth-card__icon",
     "aria-hidden": "true"

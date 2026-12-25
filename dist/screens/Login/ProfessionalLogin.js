@@ -11,50 +11,58 @@ var _reactRouterDom = require("react-router-dom");
 var _react = require("react");
 var _axiosClient = _interopRequireDefault(require("../../axios-client"));
 var _Loader = _interopRequireDefault(require("../../components/Loader/Loader"));
-var _Close = _interopRequireDefault(require("@mui/icons-material/Close"));
+var _Visibility = _interopRequireDefault(require("@mui/icons-material/Visibility"));
+var _VisibilityOff = _interopRequireDefault(require("@mui/icons-material/VisibilityOff"));
 var _AuthContext = require("../../contexts/AuthContext");
+var _SnackBarContext = require("../../contexts/SnackBarContext");
 require("./login-signup.scss");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 const textFieldSx = {
-  '& .MuiOutlinedInput-root': {
-    borderRadius: '10px',
-    background: '#FFFFFF',
-    '& fieldset': {
-      borderColor: '#E7DACB'
+  "& .MuiOutlinedInput-root": {
+    borderRadius: "10px",
+    background: "#FFFFFF",
+    "& fieldset": {
+      borderColor: "#E7DACB"
     },
-    '&:hover fieldset': {
-      borderColor: '#4E2E45'
+    "&:hover fieldset": {
+      borderColor: "#4E2E45"
     },
-    '&.Mui-focused fieldset': {
-      borderColor: '#4E2E45'
+    "&.Mui-focused fieldset": {
+      borderColor: "#4E2E45"
     }
   },
-  '& .MuiInputLabel-root.Mui-focused': {
-    color: '#4E2E45'
+  "& .MuiInputLabel-root.Mui-focused": {
+    color: "#4E2E45"
   }
 };
 const primaryButtonSx = {
   mt: 2,
-  background: '#4E2E45',
-  borderRadius: '10px',
-  padding: '13px',
+  background: "#4E2E45",
+  borderRadius: "10px",
+  padding: "13px",
   fontWeight: 600,
-  textTransform: 'none',
-  fontSize: '15px',
-  boxShadow: 'none',
-  '&:hover': {
-    background: '#3c2337',
-    boxShadow: 'none'
+  textTransform: "none",
+  fontSize: "15px",
+  boxShadow: "none",
+  "&:hover": {
+    background: "#3c2337",
+    boxShadow: "none"
   }
 };
 function ProfessionalLoginPage() {
   const navigate = (0, _reactRouterDom.useNavigate)();
   const {
+    state
+  } = (0, _reactRouterDom.useLocation)();
+  const {
     login
   } = (0, _AuthContext.useAuth)();
+  const {
+    showSnackbar
+  } = (0, _SnackBarContext.useSnackbar)();
   const handleClick = () => {
-    if (showForm != 'basic') {
-      setShowForm('basic');
+    if (showForm != "basic") {
+      setShowForm("basic");
     } else {
       if (window.history.length > 1) {
         navigate(-1);
@@ -63,45 +71,65 @@ function ProfessionalLoginPage() {
       }
     }
   };
-  const [email, setEmail] = (0, _react.useState)('alexanderhigh69@gmail.com');
-  const [password, setPassword] = (0, _react.useState)('hello123');
-  const [verificationCode, setVerificationCode] = (0, _react.useState)('');
-  const [passwordConfirm, setPasswordConfirm] = (0, _react.useState)('');
-  const [username, setUsername] = (0, _react.useState)('');
-  const [phoneNumber, setPhoneNumber] = (0, _react.useState)('');
+  const [email, setEmail] = (0, _react.useState)("");
+  const [password, setPassword] = (0, _react.useState)("");
+  const [verificationCode, setVerificationCode] = (0, _react.useState)("");
+  const [passwordConfirm, setPasswordConfirm] = (0, _react.useState)("");
+  const [username, setUsername] = (0, _react.useState)("");
+  const [phoneNumber, setPhoneNumber] = (0, _react.useState)("");
   const [loading, setLoading] = (0, _react.useState)(false);
-  const [showForm, setShowForm] = (0, _react.useState)('basic');
+  const [showForm, setShowForm] = (0, _react.useState)("basic");
   const [profileImage, setProfileImage] = (0, _react.useState)(null);
-  const [showAlert, setShowAlert] = (0, _react.useState)(false);
-  const [alertMessage, setAlertMessage] = (0, _react.useState)();
-  const [alertType, setAlertType] = (0, _react.useState)('error');
-  const [errors, setErrors] = (0, _react.useState)([]);
   const [acceptedTerms, setAcceptedTerms] = (0, _react.useState)(false);
+  const [showPassword, setShowPassword] = (0, _react.useState)(false);
+  const [showPasswordConfirm, setShowPasswordConfirm] = (0, _react.useState)(false);
   const handleEmailCheck = async e => {
     e.preventDefault();
     setLoading(true);
     const payload = {
       email: email,
-      roles: ['owner', 'worker']
+      roles: ["owner", "worker"]
     };
     try {
       const {
         data
-      } = await _axiosClient.default.post('/check-user-email', payload);
+      } = await _axiosClient.default.post("/check-user-email", payload);
       if (data.userExists) {
-        setShowForm('password');
+        setShowForm("password");
       } else {
-        setShowForm('completeForm');
+        setShowForm("completeForm");
       }
     } catch (err) {
-      var _err$response;
-      console.error('user check failed', ((_err$response = err.response) === null || _err$response === void 0 ? void 0 : _err$response.data) || err.message);
+      console.error("user check failed", err.response?.data || err.message);
+      showSnackbar(err.response?.data?.message || "Something went wrong.", "error");
     } finally {
       setLoading(false);
     }
   };
   const handleFileChange = e => {
     setProfileImage(e.target.files[0]);
+  };
+
+  // If we arrived here carrying an intended plan (e.g. from PricingSection
+  // while logged out), activate it now that we have a token, then resume
+  // wherever the caller wanted us to land. Returns true if it handled
+  // navigation itself, so callers know not to also run their own redirect.
+  const resumePendingPlanActivation = async () => {
+    if (!state?.activatePlanId) {
+      return false;
+    }
+    try {
+      const {
+        data
+      } = await _axiosClient.default.post("/activateMembershipPlan", {
+        plan_id: state.activatePlanId
+      });
+      showSnackbar(data.message, "success");
+    } catch (err) {
+      showSnackbar(err.response?.data?.message || "Failed to activate plan", "error");
+    }
+    navigate(state.redirectTo || _routes.ROUTES.adminDashboard);
+    return true;
   };
   const handleLogin = async e => {
     e.preventDefault();
@@ -113,27 +141,27 @@ function ProfessionalLoginPage() {
     try {
       const {
         data
-      } = await _axiosClient.default.post('/login', payload);
+      } = await _axiosClient.default.post("/login", payload);
       if (data.success === true) {
         login(data.user, data.token);
-        setAlertType('success');
-        setAlertMessage(data.message || "Login Succesfull!");
-        setShowAlert(true);
-        setTimeout(() => {
-          var _data$user$user_info;
-          if (((_data$user$user_info = data.user.user_info) === null || _data$user$user_info === void 0 ? void 0 : _data$user$user_info.role) == 'owner') {
+        showSnackbar(data.message || "Login successful!", "success");
+        setTimeout(async () => {
+          const handledByPendingPlan = await resumePendingPlanActivation();
+          if (handledByPendingPlan) {
+            return;
+          }
+          if (data.user.user_info?.role == "owner") {
             navigate(_routes.ROUTES.adminDashboard);
           } else {
             navigate(_routes.ROUTES.workerDashboard);
           }
         }, 100);
       } else {
-        setAlertMessage(data.message || "Something went wrong!");
-        setShowAlert(true);
+        showSnackbar(data.message || "Something went wrong!", "error");
       }
     } catch (err) {
-      var _err$response2;
-      console.error('error login: ', ((_err$response2 = err.response) === null || _err$response2 === void 0 ? void 0 : _err$response2.data) || err.message);
+      console.error("error login: ", err.response?.data || err.message);
+      showSnackbar(err.response?.data?.message || "Login failed.", "error");
     } finally {
       setLoading(false);
     }
@@ -141,45 +169,39 @@ function ProfessionalLoginPage() {
   const handleSignup = async e => {
     e.preventDefault();
     setLoading(true);
-    setErrors([]);
-    setAlertMessage(null);
-    setAlertType(null);
     const payload = new FormData();
-    payload.append('username', username);
-    payload.append('email', email);
-    payload.append('phone_number', phoneNumber);
-    payload.append('password', password);
-    payload.append('password_confirmation', passwordConfirm);
-    payload.append('role', 'owner');
+    payload.append("username", username);
+    payload.append("email", email);
+    payload.append("phone_number", phoneNumber);
+    payload.append("password", password);
+    payload.append("password_confirmation", passwordConfirm);
+    payload.append("role", "owner");
     if (profileImage) {
-      payload.append('profile_image', profileImage);
+      payload.append("profile_image", profileImage);
     }
     try {
       const {
         data
-      } = await _axiosClient.default.post('/signup', payload);
+      } = await _axiosClient.default.post("/signup", payload);
       if (data.success === false) {
-        setErrors([data.message || 'Signup failed.']);
+        showSnackbar(data.message || "Signup failed.", "error");
         return;
       }
-      setAlertMessage(data.message || 'Signup successful! Check your email.');
-      setAlertType('success');
-      setShowAlert(true);
+      login(data.user, data.token);
+      showSnackbar(data.message || "Signup successful! Check your email.", "success");
       setProfileImage(null);
-      setUsername('');
-      setPhoneNumber('');
+      setUsername("");
+      setPhoneNumber("");
       setEmail(email);
-      setPassword('');
-      setPasswordConfirm('');
-      setShowForm('verifyEmail');
+      setPassword("");
+      setPasswordConfirm("");
+      setShowForm("verifyEmail");
     } catch (err) {
-      var _err$response3;
-      if ((_err$response3 = err.response) !== null && _err$response3 !== void 0 && (_err$response3 = _err$response3.data) !== null && _err$response3 !== void 0 && _err$response3.errors) {
+      if (err.response?.data?.errors) {
         const errorList = Object.values(err.response.data.errors).flat();
-        setErrors(errorList);
+        showSnackbar(errorList.join(" "), "error");
       } else {
-        var _err$response4;
-        setErrors([((_err$response4 = err.response) === null || _err$response4 === void 0 || (_err$response4 = _err$response4.data) === null || _err$response4 === void 0 ? void 0 : _err$response4.message) || 'Signup failed.']);
+        showSnackbar(err.response?.data?.message || "Signup failed.", "error");
       }
     } finally {
       setLoading(false);
@@ -195,16 +217,27 @@ function ProfessionalLoginPage() {
       };
       const {
         data
-      } = await _axiosClient.default.post('/verifyEmailByCode', payload);
+      } = await _axiosClient.default.post("/verifyEmailByCode", payload);
       if (data.success) {
+        // NOTE: a brand-new signup has no token yet at this point
+        // (verifyEmailByCode doesn't call login()), so a pending
+        // activatePlanId can't be redeemed here -- there's no
+        // authenticated session to attach it to. It's carried
+        // through to setupStore in case that flow logs the user in
+        // and can resume it the same way handleLogin does above.
         navigate(_routes.ROUTES.setupStore, {
           state: {
-            userId: data.user.id
+            userId: data.user.id,
+            activatePlanId: state?.activatePlanId,
+            redirectTo: state?.redirectTo
           }
         });
+      } else {
+        showSnackbar(data.message || "Verification failed.", "error");
       }
     } catch (error) {
-      console.error('Error sending email: ', error);
+      console.error("Error sending email: ", error);
+      showSnackbar(error.response?.data?.message || "Verification failed.", "error");
     } finally {
       setLoading(false);
     }
@@ -217,18 +250,15 @@ function ProfessionalLoginPage() {
       };
       const {
         data
-      } = await _axiosClient.default.post('/forgotPassword', payload);
+      } = await _axiosClient.default.post("/forgotPassword", payload);
       if (data.success) {
-        setAlertType('success');
-        setAlertMessage(data.message || 'Email sent');
-        setShowAlert(true);
+        showSnackbar(data.message || "Email sent", "success");
       } else {
-        setAlertType('error');
-        setAlertMessage(data.message || 'Something went wrong, try again later');
-        setShowAlert(true);
+        showSnackbar(data.message || "Something went wrong, try again later", "error");
       }
     } catch (error) {
-      console.error('Error sending email: ', error);
+      console.error("Error sending email: ", error);
+      showSnackbar(error.response?.data?.message || "Something went wrong, try again later", "error");
     } finally {
       setLoading(false);
     }
@@ -243,39 +273,11 @@ function ProfessionalLoginPage() {
     fontSize: "small"
   })), /*#__PURE__*/React.createElement("div", {
     className: "bt-auth__content bt-auth__content--center"
-  }, showAlert && /*#__PURE__*/React.createElement(_material.Alert, {
-    className: "bt-auth-alert",
-    action: /*#__PURE__*/React.createElement(_material.IconButton, {
-      "aria-label": "close",
-      color: "inherit",
-      size: "small",
-      onClick: () => setShowAlert(false)
-    }, /*#__PURE__*/React.createElement(_Close.default, {
-      fontSize: "inherit"
-    })),
-    sx: {
-      mb: 2
-    },
-    severity: alertType
-  }, alertMessage), errors.length > 0 && /*#__PURE__*/React.createElement(_material.Alert, {
-    className: "bt-auth-alert",
-    severity: "error",
-    sx: {
-      mb: 2
-    }
-  }, /*#__PURE__*/React.createElement("ul", {
-    style: {
-      margin: 0,
-      paddingLeft: '1.2em',
-      textAlign: 'left'
-    }
-  }, errors.map((err, i) => /*#__PURE__*/React.createElement("li", {
-    key: i
-  }, err)))), showForm === 'basic' && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+  }, showForm === "basic" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
     className: "bt-auth__eyebrow"
   }, "Professionals"), /*#__PURE__*/React.createElement("h1", {
     className: "bt-auth__title"
-  }, "Welcome to ", /*#__PURE__*/React.createElement("span", null, "{process.env.REACT_APP_NAME}")), /*#__PURE__*/React.createElement("p", {
+  }, "Welcome to ", /*#__PURE__*/React.createElement("span", null, process.env.REACT_APP_NAME)), /*#__PURE__*/React.createElement("p", {
     className: "bt-auth__subtitle"
   }, "Create an account or log in to manage your business."), /*#__PURE__*/React.createElement("div", {
     className: "bt-auth-form"
@@ -303,7 +305,7 @@ function ProfessionalLoginPage() {
     className: "bt-auth-divider"
   }, /*#__PURE__*/React.createElement("span", null, "or")), /*#__PURE__*/React.createElement(_reactRouterDom.Link, {
     className: "bt-auth-social",
-    to: "".concat(process.env.REACT_APP_LARAVEL_BASE_URL, "/auth/google/redirect?login_type=owner")
+    to: `${process.env.REACT_APP_LARAVEL_BASE_URL}/auth/google/redirect?login_type=owner`
   }, /*#__PURE__*/React.createElement("span", {
     className: "bt-auth-social__icon"
   }, /*#__PURE__*/React.createElement("svg", {
@@ -332,7 +334,7 @@ function ProfessionalLoginPage() {
   }, "Looking to book an appointment?", /*#__PURE__*/React.createElement(_reactRouterDom.Link, {
     to: _routes.ROUTES.customerLogin,
     className: "bt-auth-switch__link"
-  }, "Go to {process.env.REACT_APP_NAME} for customers")))), showForm === 'password' && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+  }, "Go to ", process.env.REACT_APP_NAME, " for customers")))), showForm === "password" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
     className: "bt-auth__eyebrow"
   }, "Professionals"), /*#__PURE__*/React.createElement("h1", {
     className: "bt-auth__title"
@@ -348,12 +350,25 @@ function ProfessionalLoginPage() {
     variant: "outlined",
     fullWidth: true,
     margin: "normal",
-    type: "password",
+    type: showPassword ? "text" : "password",
     value: password,
     onChange: e => setPassword(e.target.value),
     required: true,
     disabled: loading,
-    sx: textFieldSx
+    sx: textFieldSx,
+    InputProps: {
+      endAdornment: /*#__PURE__*/React.createElement(_material.InputAdornment, {
+        position: "end"
+      }, /*#__PURE__*/React.createElement(_material.IconButton, {
+        onClick: () => setShowPassword(prev => !prev),
+        edge: "end",
+        "aria-label": showPassword ? "Hide password" : "Show password"
+      }, showPassword ? /*#__PURE__*/React.createElement(_VisibilityOff.default, {
+        fontSize: "small"
+      }) : /*#__PURE__*/React.createElement(_Visibility.default, {
+        fontSize: "small"
+      })))
+    }
   }), /*#__PURE__*/React.createElement(_material.Button, {
     type: "submit",
     variant: "contained",
@@ -362,10 +377,10 @@ function ProfessionalLoginPage() {
     disabled: loading
   }, "Login")), /*#__PURE__*/React.createElement("p", {
     className: "bt-auth-note"
-  }, "Forgot password?", ' ', /*#__PURE__*/React.createElement("span", {
+  }, "Forgot password?", " ", /*#__PURE__*/React.createElement("span", {
     className: "bt-auth-note__action",
     onClick: forgotPasswordHandle
-  }, "Click here to reset.")))), showForm === 'completeForm' && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+  }, "Click here to reset.")))), showForm === "completeForm" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
     className: "bt-auth__eyebrow"
   }, "Professionals"), /*#__PURE__*/React.createElement("h1", {
     className: "bt-auth__title"
@@ -403,23 +418,49 @@ function ProfessionalLoginPage() {
     variant: "outlined",
     fullWidth: true,
     margin: "normal",
-    type: "password",
+    type: showPassword ? "text" : "password",
     value: password,
     onChange: e => setPassword(e.target.value),
     required: true,
     disabled: loading,
-    sx: textFieldSx
+    sx: textFieldSx,
+    InputProps: {
+      endAdornment: /*#__PURE__*/React.createElement(_material.InputAdornment, {
+        position: "end"
+      }, /*#__PURE__*/React.createElement(_material.IconButton, {
+        onClick: () => setShowPassword(prev => !prev),
+        edge: "end",
+        "aria-label": showPassword ? "Hide password" : "Show password"
+      }, showPassword ? /*#__PURE__*/React.createElement(_VisibilityOff.default, {
+        fontSize: "small"
+      }) : /*#__PURE__*/React.createElement(_Visibility.default, {
+        fontSize: "small"
+      })))
+    }
   }), /*#__PURE__*/React.createElement(_material.TextField, {
     label: "Confirm password",
     variant: "outlined",
     fullWidth: true,
     margin: "normal",
-    type: "password",
+    type: showPasswordConfirm ? "text" : "password",
     value: passwordConfirm,
     onChange: e => setPasswordConfirm(e.target.value),
     required: true,
     disabled: loading,
-    sx: textFieldSx
+    sx: textFieldSx,
+    InputProps: {
+      endAdornment: /*#__PURE__*/React.createElement(_material.InputAdornment, {
+        position: "end"
+      }, /*#__PURE__*/React.createElement(_material.IconButton, {
+        onClick: () => setShowPasswordConfirm(prev => !prev),
+        edge: "end",
+        "aria-label": showPasswordConfirm ? "Hide password" : "Show password"
+      }, showPasswordConfirm ? /*#__PURE__*/React.createElement(_VisibilityOff.default, {
+        fontSize: "small"
+      }) : /*#__PURE__*/React.createElement(_Visibility.default, {
+        fontSize: "small"
+      })))
+    }
   }), /*#__PURE__*/React.createElement(_material.Button, {
     variant: "outlined",
     component: "label",
@@ -437,7 +478,7 @@ function ProfessionalLoginPage() {
     variant: "body2",
     sx: {
       mt: 1,
-      color: 'var(--bt-ink-soft)'
+      color: "var(--bt-ink-soft)"
     }
   }, "Selected: ", profileImage.name), /*#__PURE__*/React.createElement(_material.FormControlLabel, {
     control: /*#__PURE__*/React.createElement(_material.Checkbox, {
@@ -445,9 +486,9 @@ function ProfessionalLoginPage() {
       onChange: e => setAcceptedTerms(e.target.checked),
       disabled: loading,
       sx: {
-        color: '#4E2E45',
-        '&.Mui-checked': {
-          color: '#4E2E45'
+        color: "#4E2E45",
+        "&.Mui-checked": {
+          color: "#4E2E45"
         }
       }
     }),
@@ -463,7 +504,7 @@ function ProfessionalLoginPage() {
     fullWidth: true,
     sx: primaryButtonSx,
     disabled: loading || !acceptedTerms
-  }, "Sign up")))), showForm === 'verifyEmail' && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+  }, "Sign up")))), showForm === "verifyEmail" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
     className: "bt-auth__eyebrow"
   }, "Professionals"), /*#__PURE__*/React.createElement("h1", {
     className: "bt-auth__title"
@@ -493,7 +534,7 @@ function ProfessionalLoginPage() {
     disabled: loading
   }, "Verify")), /*#__PURE__*/React.createElement("p", {
     className: "bt-auth-note"
-  }, "Forgot password?", ' ', /*#__PURE__*/React.createElement("span", {
+  }, "Forgot password?", " ", /*#__PURE__*/React.createElement("span", {
     className: "bt-auth-note__action",
     onClick: forgotPasswordHandle
   }, "Click here to reset."))))));

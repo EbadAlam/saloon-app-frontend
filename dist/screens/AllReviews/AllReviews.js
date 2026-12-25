@@ -16,7 +16,8 @@ var _Star = _interopRequireDefault(require("@mui/icons-material/Star"));
 var _axiosClient = _interopRequireDefault(require("../../axios-client"));
 var _Loader = _interopRequireDefault(require("../../components/Loader/Loader"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 function AllReviewsPage() {
   const {
     state
@@ -24,8 +25,8 @@ function AllReviewsPage() {
   const {
     slug
   } = (0, _reactRouterDom.useParams)();
-  const [storeDetails, setStoreDetails] = (0, _react.useState)((state === null || state === void 0 ? void 0 : state.storeDetails) || null);
-  const [loading, setLoading] = (0, _react.useState)(!(state !== null && state !== void 0 && state.storeDetails));
+  const [storeDetails, setStoreDetails] = (0, _react.useState)(state?.storeDetails || null);
+  const [loading, setLoading] = (0, _react.useState)(!state?.storeDetails);
   const [sortBy, setSortBy] = (0, _react.useState)("latest");
   const [selectedRatings, setSelectedRatings] = (0, _react.useState)([]);
   const {
@@ -39,7 +40,7 @@ function AllReviewsPage() {
       try {
         const {
           data
-        } = await _axiosClient.default.get("/getStoreBySlug/".concat(slug));
+        } = await _axiosClient.default.get(`/getStoreBySlug/${slug}`);
         setStoreDetails(data.storeDetails);
       } catch (error) {
         console.error("Failed to fetch store details:", error);
@@ -129,44 +130,41 @@ function AllReviewsPage() {
     value: "worst"
   }, "Worst")))), /*#__PURE__*/_react.default.createElement("hr", null), /*#__PURE__*/_react.default.createElement("div", {
     className: "all-reviews"
-  }, filteredReviews.length > 0 ? filteredReviews.filter(review => review.status === "active").map(singleReview => {
-    var _singleReview$reviewe;
-    return /*#__PURE__*/_react.default.createElement("div", {
-      className: "review mt-3",
-      key: singleReview.id
-    }, /*#__PURE__*/_react.default.createElement("div", {
-      className: "user_info"
-    }, /*#__PURE__*/_react.default.createElement("div", {
-      className: "user_img"
-    }, singleReview.reviewer.user_info && singleReview.reviewer.user_info.profile_image ? ((_singleReview$reviewe = singleReview.reviewer.user_info) === null || _singleReview$reviewe === void 0 ? void 0 : _singleReview$reviewe.signup_platform) == "manual" ? /*#__PURE__*/_react.default.createElement("img", {
-      src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(singleReview.reviewer.user_info.profile_image),
-      alt: "Profile"
-    }) : /*#__PURE__*/_react.default.createElement("img", {
-      src: singleReview.reviewer.user_info.profile_image,
-      alt: "",
-      style: {
-        width: 40,
-        height: 40,
-        borderRadius: "50%",
-        objectFit: "cover"
-      }
-    }) : /*#__PURE__*/_react.default.createElement(_DummyImage.default, {
-      username: singleReview.reviewer.username
-    })), /*#__PURE__*/_react.default.createElement("div", {
-      className: "user-name-time"
-    }, /*#__PURE__*/_react.default.createElement("p", {
-      className: "username"
-    }, singleReview.reviewer.username), /*#__PURE__*/_react.default.createElement("p", {
-      className: "time"
-    }, formatDate(singleReview.reviewed_at)))), /*#__PURE__*/_react.default.createElement("div", {
-      className: "rating"
-    }, /*#__PURE__*/_react.default.createElement(_StarRating.default, {
-      rating: singleReview.rating,
-      color: "gold"
-    })), /*#__PURE__*/_react.default.createElement("div", {
-      className: "review-text"
-    }, /*#__PURE__*/_react.default.createElement("p", null, singleReview.review)));
-  }) : /*#__PURE__*/_react.default.createElement(_material.Typography, null, "No reviews found for selected filter"))), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, filteredReviews.length > 0 ? filteredReviews.filter(review => review.status === "active").map(singleReview => /*#__PURE__*/_react.default.createElement("div", {
+    className: "review mt-3",
+    key: singleReview.id
+  }, /*#__PURE__*/_react.default.createElement("div", {
+    className: "user_info"
+  }, /*#__PURE__*/_react.default.createElement("div", {
+    className: "user_img"
+  }, singleReview.reviewer.user_info && singleReview.reviewer.user_info.profile_image ? singleReview.reviewer.user_info?.signup_platform == "manual" ? /*#__PURE__*/_react.default.createElement("img", {
+    src: `${process.env.REACT_APP_IMG_URL}/${singleReview.reviewer.user_info.profile_image}`,
+    alt: "Profile"
+  }) : /*#__PURE__*/_react.default.createElement("img", {
+    src: singleReview.reviewer.user_info.profile_image,
+    alt: "",
+    style: {
+      width: 40,
+      height: 40,
+      borderRadius: "50%",
+      objectFit: "cover"
+    }
+  }) : /*#__PURE__*/_react.default.createElement(_DummyImage.default, {
+    username: singleReview.reviewer.username
+  })), /*#__PURE__*/_react.default.createElement("div", {
+    className: "user-name-time"
+  }, /*#__PURE__*/_react.default.createElement("p", {
+    className: "username"
+  }, singleReview.reviewer.username), /*#__PURE__*/_react.default.createElement("p", {
+    className: "time"
+  }, formatDate(singleReview.reviewed_at)))), /*#__PURE__*/_react.default.createElement("div", {
+    className: "rating"
+  }, /*#__PURE__*/_react.default.createElement(_StarRating.default, {
+    rating: singleReview.rating,
+    color: "gold"
+  })), /*#__PURE__*/_react.default.createElement("div", {
+    className: "review-text"
+  }, /*#__PURE__*/_react.default.createElement("p", null, singleReview.review)))) : /*#__PURE__*/_react.default.createElement(_material.Typography, null, "No reviews found for selected filter"))), /*#__PURE__*/_react.default.createElement(_material.Box, {
     ref: filterRef,
     className: "all-reviews-filter",
     sx: {
@@ -199,11 +197,10 @@ function AllReviewsPage() {
     className: "filter_by mt-3"
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h6"
-  }, "Filter By", /*#__PURE__*/_react.default.createElement(_material.Box, null, ratingCounts.map(_ref => {
-    let {
-      value,
-      count
-    } = _ref;
+  }, "Filter By", /*#__PURE__*/_react.default.createElement(_material.Box, null, ratingCounts.map(({
+    value,
+    count
+  }) => {
     const percentage = totalReviews ? count / totalReviews * 100 : 0;
     return /*#__PURE__*/_react.default.createElement(_material.Box, {
       key: value,

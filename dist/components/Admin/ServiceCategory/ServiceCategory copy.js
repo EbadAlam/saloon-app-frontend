@@ -14,7 +14,8 @@ var _axiosClient = _interopRequireDefault(require("../../../axios-client"));
 var _BackButton = _interopRequireDefault(require("../../BackButton/BackButton"));
 var _SnackBarContext = require("../../../contexts/SnackBarContext");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 function ServiceCategoriesPage() {
   const [loading, setLoading] = (0, _react.useState)(true);
   const [allCatLoading, setAllCatLoading] = (0, _react.useState)(true);
@@ -38,7 +39,7 @@ function ServiceCategoriesPage() {
     try {
       const {
         data
-      } = await _axiosClient.default.get("/getServicesCategory/".concat(storeId));
+      } = await _axiosClient.default.get(`/getServicesCategory/${storeId}`);
       setServiceCategories(data.categories || []);
     } catch (error) {
       console.error('Failed to fetch categories:', error);
@@ -70,12 +71,12 @@ function ServiceCategoriesPage() {
   const handleSave = async () => {
     try {
       if (selectedCategories.length > 0) {
-        await _axiosClient.default.post("/addCategoriesToStore/".concat(storeId), {
+        await _axiosClient.default.post(`/addCategoriesToStore/${storeId}`, {
           category_ids: selectedCategories
         });
       }
       if (removeCategories.length > 0) {
-        await _axiosClient.default.post("/removeCategoriesFromStore/", {
+        await _axiosClient.default.post(`/removeCategoriesFromStore/`, {
           ids: removeCategories
         });
       }
@@ -101,7 +102,7 @@ function ServiceCategoriesPage() {
     to: _routes.ROUTES.adminStores
   }, "Stores"), " \u203A", " ", /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
     to: _routes.ROUTES.getAdminSingleStore(storeId)
-  }, storeName !== null && storeName !== void 0 ? storeName : "...", " "), "\u203A Service Categories")), /*#__PURE__*/_react.default.createElement(_material.Stack, {
+  }, storeName ?? "...", " "), "\u203A Service Categories")), /*#__PURE__*/_react.default.createElement(_material.Stack, {
     className: "btn_headss",
     direction: "row",
     justifyContent: "space-between",
@@ -141,20 +142,17 @@ function ServiceCategoriesPage() {
     align: "left"
   }, "#"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Title"), /*#__PURE__*/_react.default.createElement(_material.TableCell, {
     align: "right"
-  }, "Remove from store"))), /*#__PURE__*/_react.default.createElement(_material.TableBody, null, serviceCategories && serviceCategories.length > 0 ? serviceCategories.map((singleCat, index) => {
-    var _singleCat$category;
-    return /*#__PURE__*/_react.default.createElement(_material.TableRow, {
-      key: singleCat.category_id
-    }, /*#__PURE__*/_react.default.createElement(_material.TableCell, {
-      align: "left"
-    }, index + 1), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, (_singleCat$category = singleCat.category) === null || _singleCat$category === void 0 ? void 0 : _singleCat$category.title), /*#__PURE__*/_react.default.createElement(_material.TableCell, {
-      align: "right"
-    }, /*#__PURE__*/_react.default.createElement("input", {
-      type: "checkbox",
-      checked: removeCategories.includes(singleCat.id),
-      onChange: () => handleRemoveCheckboxChange(singleCat.id)
-    })));
-  }) : /*#__PURE__*/_react.default.createElement(_material.TableRow, null, /*#__PURE__*/_react.default.createElement(_material.TableCell, {
+  }, "Remove from store"))), /*#__PURE__*/_react.default.createElement(_material.TableBody, null, serviceCategories && serviceCategories.length > 0 ? serviceCategories.map((singleCat, index) => /*#__PURE__*/_react.default.createElement(_material.TableRow, {
+    key: singleCat.category_id
+  }, /*#__PURE__*/_react.default.createElement(_material.TableCell, {
+    align: "left"
+  }, index + 1), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, singleCat.category?.title), /*#__PURE__*/_react.default.createElement(_material.TableCell, {
+    align: "right"
+  }, /*#__PURE__*/_react.default.createElement("input", {
+    type: "checkbox",
+    checked: removeCategories.includes(singleCat.id),
+    onChange: () => handleRemoveCheckboxChange(singleCat.id)
+  })))) : /*#__PURE__*/_react.default.createElement(_material.TableRow, null, /*#__PURE__*/_react.default.createElement(_material.TableCell, {
     colSpan: 3,
     align: "center"
   }, "No Categories"))))), /*#__PURE__*/_react.default.createElement(_material.TableContainer, {

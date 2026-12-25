@@ -20,7 +20,8 @@ var _reactRouterDom = require("react-router-dom");
 var _routes = require("../../../routes");
 var _SnackBarContext = require("../../../contexts/SnackBarContext");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 function Stores() {
   const {
     user
@@ -34,8 +35,7 @@ function Stores() {
   } = (0, _SnackBarContext.useSnackbar)();
   const [success, setSuccess] = (0, _react.useState)("");
   (0, _react.useEffect)(() => {
-    var _location$state;
-    if ((_location$state = location.state) !== null && _location$state !== void 0 && _location$state.success) {
+    if (location.state?.success) {
       setSuccess(location.state.success);
       window.history.replaceState({}, document.title);
       const timer = setTimeout(() => {
@@ -52,7 +52,7 @@ function Stores() {
       try {
         const {
           data
-        } = await _axiosClient.default.post("/getStores", payload);
+        } = await _axiosClient.default.post(`/getStores`, payload);
         // console.log(data.stores);
         setStores(data.stores);
       } catch (err) {
@@ -69,7 +69,7 @@ function Stores() {
     }
   }, [success]);
   (0, _react.useEffect)(() => {
-    if (stores && stores.length === 1) {
+    if (stores && stores.length === 1 && stores.length === user.user_info.allowed) {
       navigate(_routes.ROUTES.getAdminSingleStore(stores[0].id));
     }
   }, [stores]);
@@ -89,7 +89,7 @@ function Stores() {
     style: {
       color: "white"
     }
-  }, "Add Store")), stores && stores.length > 1 ? /*#__PURE__*/_react.default.createElement("div", {
+  }, "Add Store")), stores && stores.length > 0 ? /*#__PURE__*/_react.default.createElement("div", {
     style: {
       display: "grid",
       gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
@@ -107,7 +107,7 @@ function Stores() {
       flexDirection: "column"
     }
   }, singleStore.thumbnail ? /*#__PURE__*/_react.default.createElement("img", {
-    src: "".concat(process.env.REACT_APP_IMG_URL).concat(singleStore.thumbnail),
+    src: `${process.env.REACT_APP_IMG_URL}${singleStore.thumbnail}`,
     alt: "Thumbnail",
     style: {
       width: "100%",
@@ -249,6 +249,6 @@ function Stores() {
       textDecoration: "underline",
       color: "inherit"
     }
-  }, "Add now")) : null /* single store = redirected via useEffect */));
+  }, "Add now")) : null));
 }
 var _default = exports.default = Stores;

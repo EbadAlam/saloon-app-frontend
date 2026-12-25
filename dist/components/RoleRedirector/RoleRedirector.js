@@ -7,15 +7,13 @@ exports.default = void 0;
 var _react = require("react");
 var _reactRouterDom = require("react-router-dom");
 var _routes = require("../../routes");
-function RoleRedirector(_ref) {
-  let {
-    user
-  } = _ref;
+function RoleRedirector({
+  user
+}) {
   const navigate = (0, _reactRouterDom.useNavigate)();
   (0, _react.useEffect)(() => {
-    var _user$user_info;
     if (!user) return;
-    switch ((_user$user_info = user.user_info) === null || _user$user_info === void 0 ? void 0 : _user$user_info.role) {
+    switch (user.user_info?.role) {
       case 'master-admin':
         navigate(_routes.ROUTES.masterAdminDashboard);
         break;

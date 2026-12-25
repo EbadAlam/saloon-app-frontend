@@ -7,14 +7,14 @@ exports.default = void 0;
 var _react = _interopRequireWildcard(require("react"));
 var _material = require("@mui/material");
 var _SnackBarContext = require("../../contexts/SnackBarContext");
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-const AddReviewForm = _ref => {
-  let {
-    onSubmit,
-    storeId,
-    userId,
-    storeUsers = []
-  } = _ref;
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
+const AddReviewForm = ({
+  onSubmit,
+  storeId,
+  userId,
+  storeUsers = []
+}) => {
   const [rating, setRating] = (0, _react.useState)(0);
   const [review, setReview] = (0, _react.useState)("");
   const [title, setTitle] = (0, _react.useState)("");
@@ -58,7 +58,7 @@ const AddReviewForm = _ref => {
   return /*#__PURE__*/_react.default.createElement(_material.Box, {
     component: "form",
     onSubmit: handleSubmit,
-    className: "reviewFormDiv ".concat(showForm ? 'show' : ''),
+    className: `reviewFormDiv ${showForm ? 'show' : ''}`,
     sx: {
       display: "flex",
       flexDirection: "column",
@@ -104,13 +104,10 @@ const AddReviewForm = _ref => {
     onChange: e => setTargetUserId(e.target.value)
   }, /*#__PURE__*/_react.default.createElement(_material.MenuItem, {
     value: ""
-  }, "None"), storeUsers.map(user => {
-    var _user$user, _user$user2, _user$user3, _user$user4, _user$user5;
-    return /*#__PURE__*/_react.default.createElement(_material.MenuItem, {
-      key: (_user$user = user.user) === null || _user$user === void 0 ? void 0 : _user$user.id,
-      value: (_user$user2 = user.user) === null || _user$user2 === void 0 ? void 0 : _user$user2.id
-    }, ((_user$user3 = user.user) === null || _user$user3 === void 0 ? void 0 : _user$user3.username) || ((_user$user4 = user.user) === null || _user$user4 === void 0 ? void 0 : _user$user4.name) || "User #".concat((_user$user5 = user.user) === null || _user$user5 === void 0 ? void 0 : _user$user5.id));
-  }))), /*#__PURE__*/_react.default.createElement(_material.Button, {
+  }, "None"), storeUsers.map(user => /*#__PURE__*/_react.default.createElement(_material.MenuItem, {
+    key: user.user?.id,
+    value: user.user?.id
+  }, user.user?.username || user.user?.name || `User #${user.user?.id}`)))), /*#__PURE__*/_react.default.createElement(_material.Button, {
     type: "submit",
     variant: "contained",
     disabled: loading,

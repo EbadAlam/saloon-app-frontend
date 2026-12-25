@@ -15,11 +15,23 @@ const initialData = window.__INITIAL_DATA__ || {};
 const helmetContext = {};
 const app = (
   <React.StrictMode>
+    <Snowfall
+      color="#a9c4e8"
+      // snowflakeCount={120}
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        width: "100vw",
+        height: "100vh",
+        zIndex: 9999,
+        pointerEvents: "none",
+      }}
+    />
     <HelmetProvider context={helmetContext}>
       <BrowserRouter>
         <AuthProvider>
           <SnackbarProvider>
-            {/* <Snowfall radius={[0.5, 4.0]} color="#d8b4fe" /> */}
             <App initialData={initialData.storeDetails} />
           </SnackbarProvider>
         </AuthProvider>

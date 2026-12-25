@@ -12,7 +12,8 @@ var _axiosClient = _interopRequireDefault(require("../../../axios-client"));
 var _Cards = _interopRequireDefault(require("../Cards/Cards"));
 var _BackButton = _interopRequireDefault(require("../../BackButton/BackButton"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 function SingleStore() {
   const {
     storeId
@@ -24,7 +25,7 @@ function SingleStore() {
       try {
         const {
           data
-        } = await _axiosClient.default.get("/getStoreDetails/".concat(storeId));
+        } = await _axiosClient.default.get(`/getStoreDetails/${storeId}`);
         setStoreData(data.storeDetails);
         setLoading(false);
       } catch (error) {

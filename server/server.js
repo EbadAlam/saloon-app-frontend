@@ -15,57 +15,62 @@ const { SnackbarProvider } = require("../src/contexts/SnackBarContext");
 
 app.use(express.static(path.resolve(__dirname, "../build"), { index: false }));
 app.get("/health", (req, res) => {
-  res.send("✅ Server working on Vercel");
+  res.send("✅ Server working on production");
 });
 app.get("/stores/:slug", async (req, res) => {
-  const { slug } = req.params;
+  try {
+    const { slug } = req.params;
 
-  const response = await axios.get(
-    `https://gardencitykhi.com/new-site/backend/public/api/getStoreBySlug/${slug}`
-  );
-  const storeDetails = response.data.storeDetails;
-  const helmetContext = {};
-  const appHtml = ReactDOMServer.renderToString(
-    <HelmetProvider context={helmetContext}>
-      <StaticRouter location={req.url}>
-        <SnackbarProvider>
-        <App initialData={storeDetails} />
-        </SnackbarProvider>
-      </StaticRouter>
-    </HelmetProvider>
-  );
+    const response = await axios.get(
+      `https://lightgray-loris-224365.hostingersite.com/backend/public/api/getStoreBySlug/${slug}`
+    );
+    const storeDetails = response.data.storeDetails;
+    const helmetContext = {};
+    const appHtml = ReactDOMServer.renderToString(
+      <HelmetProvider context={helmetContext}>
+        <StaticRouter location={req.url}>
+          <SnackbarProvider>
+            <App initialData={storeDetails} />
+          </SnackbarProvider>
+        </StaticRouter>
+      </HelmetProvider>
+    );
 
-  const { helmet } = helmetContext;
+    const { helmet } = helmetContext;
 
-  const indexFile = path.resolve(__dirname, "../build/index.html");
-  fs.readFile(indexFile, "utf8", (err, htmlData) => {
-    if (err) {
-      console.error("Failed to read index.html:", err);
-      return res.status(500).send("An error occurred");
-    }
+    const indexFile = path.resolve(__dirname, "../build/index.html");
+    fs.readFile(indexFile, "utf8", (err, htmlData) => {
+      if (err) {
+        console.error("Failed to read index.html:", err);
+        return res.status(500).send("An error occurred");
+      }
 
-    const finalHtml = htmlData
-      .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
-      .replace(
-        "</head>",
-        `<title>${storeDetails.title}</title><meta name="description" content="${storeDetails.about}" /></head>`
-      )
-      .replace(
-        "</body>",
-        `<script>window.__INITIAL_DATA__=${JSON.stringify({
-          storeDetails,
-        }).replace(/</g, "\\u003c")}</script></body>`
-      );
+      const finalHtml = htmlData
+        .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
+        .replace(
+          "</head>",
+          `<title>${storeDetails.title}</title><meta name="description" content="${storeDetails.about}" /></head>`
+        )
+        .replace(
+          "</body>",
+          `<script>window.__INITIAL_DATA__=${JSON.stringify({
+            storeDetails,
+          }).replace(/</g, "\\u003c")}</script></body>`
+        );
 
-    res.send(finalHtml);
-  });
+      res.send(finalHtml);
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Could not load store");
+  }
 });
 app.get("/sitemap.xml", async (req, res) => {
   try {
-    const response = await axios.get("https://gardencitykhi.com/new-site/backend/public/api/getAllStoresSlug");
+    const response = await axios.get("https://lightgray-loris-224365.hostingersite.com/backend/public/api/getAllStoresSlug");
     const stores = response.data.stores || [];
 
-    const baseUrl = "https://saloon-app-frontend.vercel.app";
+    const baseUrl = "https://lightgray-loris-224365.hostingersite.com/";
 
     const staticUrls = [
       "",
@@ -84,15 +89,15 @@ app.get("/sitemap.xml", async (req, res) => {
 <urlset 
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   ${urls
-    .map(
-      url => `
+        .map(
+          url => `
     <url>
       <loc>${url}</loc>
       <changefreq>weekly</changefreq>
       <priority>${url.includes("/stores/") ? "0.8" : "1.0"}</priority>
     </url>`
-    )
-    .join("")}
+        )
+        .join("")}
 </urlset>`;
 
     res.header("Content-Type", "application/xml");

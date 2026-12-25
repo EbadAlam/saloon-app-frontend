@@ -14,12 +14,8 @@ var _UserSidebar = _interopRequireDefault(require("../../components/UserSidebar/
 var _StarRating = _interopRequireDefault(require("../../components/StarRating/StarRating"));
 var _routes = require("../../routes");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 const S = {
   wrap: {
     padding: "24px",
@@ -175,32 +171,33 @@ const S = {
     color: "#555",
     padding: "3px 0"
   },
-  statusBadge: status => _objectSpread({
+  statusBadge: status => ({
     display: "inline-block",
     padding: "2px 10px",
     borderRadius: "999px",
     fontSize: "10px",
     fontWeight: 600,
     textTransform: "capitalize",
-    whiteSpace: "nowrap"
-  }, status === "pending" ? {
-    background: "#FFF4E5",
-    color: "#e07b00"
-  } : status === "confirmed" ? {
-    background: "#E6F1FB",
-    color: "#0C447C"
-  } : status === "in_progress" ? {
-    background: "#EEEDFE",
-    color: "#3C3489"
-  } : status === "completed" ? {
-    background: "#EAF3DE",
-    color: "#27500a"
-  } : status === "no show" ? {
-    background: "#F1EFE8",
-    color: "#444441"
-  } : {
-    background: "#FCEBEB",
-    color: "#791f1f"
+    whiteSpace: "nowrap",
+    ...(status === "pending" ? {
+      background: "#FFF4E5",
+      color: "#e07b00"
+    } : status === "confirmed" ? {
+      background: "#E6F1FB",
+      color: "#0C447C"
+    } : status === "in_progress" ? {
+      background: "#EEEDFE",
+      color: "#3C3489"
+    } : status === "completed" ? {
+      background: "#EAF3DE",
+      color: "#27500a"
+    } : status === "no show" ? {
+      background: "#F1EFE8",
+      color: "#444441"
+    } : {
+      background: "#FCEBEB",
+      color: "#791f1f"
+    })
   }),
   serviceMeta: {
     display: "flex",
@@ -245,17 +242,15 @@ const S = {
     display: "flex",
     gap: "6px"
   },
-  actionBtn: function () {
-    let type = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "secondary";
-    return _objectSpread({
-      padding: "6px 14px",
-      borderRadius: "8px",
-      border: "none",
-      fontSize: "12px",
-      cursor: "pointer",
-      fontWeight: 500,
-      transition: "all 0.15s"
-    }, type === "primary" ? {
+  actionBtn: (type = "secondary") => ({
+    padding: "6px 14px",
+    borderRadius: "8px",
+    border: "none",
+    fontSize: "12px",
+    cursor: "pointer",
+    fontWeight: 500,
+    transition: "all 0.15s",
+    ...(type === "primary" ? {
       background: "#1a1a2e",
       color: "#fff"
     } : type === "danger" ? {
@@ -266,8 +261,8 @@ const S = {
       background: "#f5f4f0",
       color: "#1a1a2e",
       border: "0.5px solid #e0dfd8"
-    });
-  },
+    })
+  }),
   emptyBox: {
     border: "0.5px dashed #e0dfd8",
     borderRadius: "14px",
@@ -325,21 +320,11 @@ const S = {
     marginTop: "16px"
   }
 };
-const getBookingTitle = booking => {
-  var _booking$bundle, _booking$service;
-  return (booking === null || booking === void 0 || (_booking$bundle = booking.bundle) === null || _booking$bundle === void 0 ? void 0 : _booking$bundle.title) || (booking === null || booking === void 0 || (_booking$service = booking.service) === null || _booking$service === void 0 ? void 0 : _booking$service.title) || "Booking";
-};
-const getBookingCurrency = booking => {
-  var _booking$bundle2, _booking$service2;
-  return (booking === null || booking === void 0 || (_booking$bundle2 = booking.bundle) === null || _booking$bundle2 === void 0 ? void 0 : _booking$bundle2.currency) || (booking === null || booking === void 0 || (_booking$service2 = booking.service) === null || _booking$service2 === void 0 ? void 0 : _booking$service2.currency) || "";
-};
-const getBookingPrice = booking => {
-  var _booking$service3;
-  return booking !== null && booking !== void 0 && booking.bundle ? booking.bundle.price : booking === null || booking === void 0 || (_booking$service3 = booking.service) === null || _booking$service3 === void 0 ? void 0 : _booking$service3.price;
-};
+const getBookingTitle = booking => booking?.bundle?.title || booking?.service?.title || "Booking";
+const getBookingCurrency = booking => booking?.bundle?.currency || booking?.service?.currency || "";
+const getBookingPrice = booking => booking?.bundle ? booking.bundle.price : booking?.service?.price;
 const getBookingEta = booking => {
-  var _booking$service4;
-  if (booking !== null && booking !== void 0 && booking.bundle) {
+  if (booking?.bundle) {
     if (!booking.booking_time || !booking.booking_time_end) return "";
     const [sh, sm] = booking.booking_time.split(":").map(Number);
     const [eh, em] = booking.booking_time_end.split(":").map(Number);
@@ -347,14 +332,13 @@ const getBookingEta = booking => {
     if (totalMinutes <= 0) return "";
     const hrs = Math.floor(totalMinutes / 60);
     const mins = totalMinutes % 60;
-    if (hrs > 0 && mins > 0) return "".concat(hrs, "h ").concat(mins, "min");
-    if (hrs > 0) return "".concat(hrs, "h");
-    return "".concat(mins, "min");
+    if (hrs > 0 && mins > 0) return `${hrs}h ${mins}min`;
+    if (hrs > 0) return `${hrs}h`;
+    return `${mins}min`;
   }
-  return (booking === null || booking === void 0 || (_booking$service4 = booking.service) === null || _booking$service4 === void 0 ? void 0 : _booking$service4.eta) || "";
+  return booking?.service?.eta || "";
 };
 function AppointmentsPage() {
-  var _location$state2, _cancelModal$booking, _cancelModal$booking2, _cancelModal$booking3;
   const location = (0, _reactRouterDom.useLocation)();
   const {
     user
@@ -371,11 +355,10 @@ function AppointmentsPage() {
   });
   const [cancelling, setCancelling] = (0, _react.useState)(false);
   (0, _react.useEffect)(() => {
-    var _location$state;
-    if ((_location$state = location.state) !== null && _location$state !== void 0 && _location$state.successMessage) {
+    if (location.state?.successMessage) {
       showSnackbar(location.state.successMessage, "success");
     }
-  }, [(_location$state2 = location.state) === null || _location$state2 === void 0 ? void 0 : _location$state2.successMessage]);
+  }, [location.state?.successMessage]);
   (0, _react.useEffect)(() => {
     fetchUserBookings();
   }, [user.id]);
@@ -384,7 +367,7 @@ function AppointmentsPage() {
     try {
       const {
         data
-      } = await _axiosClient.default.get("/getUserBookings/".concat(user.id));
+      } = await _axiosClient.default.get(`/getUserBookings/${user.id}`);
       setBookings(data.bookings);
       // console.log(data.bookings);
     } catch (error) {
@@ -403,7 +386,7 @@ function AppointmentsPage() {
     if (!Array.isArray(bookings)) return [];
     if (status === "upcoming") {
       return bookings.filter(b => {
-        const bookingDate = new Date("".concat(b.booking_date, "T").concat(b.booking_time));
+        const bookingDate = new Date(`${b.booking_date}T${b.booking_time}`);
         return bookingDate > now && ["pending", "confirmed", "in_progress"].includes(b.status);
       });
     }
@@ -424,9 +407,9 @@ function AppointmentsPage() {
     const now = new Date();
     const hoursUntil = (bookingDateTime - now) / (1000 * 60 * 60);
     if (hoursUntil <= 0) return "Appointment is today/past";
-    if (hoursUntil < 24) return "in ".concat(Math.floor(hoursUntil), "h");
+    if (hoursUntil < 24) return `in ${Math.floor(hoursUntil)}h`;
     const daysUntil = Math.floor(hoursUntil / 24);
-    return "in ".concat(daysUntil, " day").concat(daysUntil > 1 ? "s" : "");
+    return `in ${daysUntil} day${daysUntil > 1 ? "s" : ""}`;
   };
   const handleCancelClick = booking => {
     if (canCancelBooking(booking)) {
@@ -444,7 +427,7 @@ function AppointmentsPage() {
     try {
       const {
         data
-      } = await _axiosClient.default.post("/cancelBooking/".concat(cancelModal.booking.id));
+      } = await _axiosClient.default.post(`/cancelBooking/${cancelModal.booking.id}`);
       showSnackbar(data.message || "Appointment cancelled", "success");
       setCancelModal({
         open: false,
@@ -452,9 +435,8 @@ function AppointmentsPage() {
       });
       fetchUserBookings();
     } catch (error) {
-      var _error$response;
       console.error("Error cancelling booking:", error);
-      showSnackbar(((_error$response = error.response) === null || _error$response === void 0 || (_error$response = _error$response.data) === null || _error$response === void 0 ? void 0 : _error$response.message) || "Failed to cancel", "error");
+      showSnackbar(error.response?.data?.message || "Failed to cancel", "error");
     } finally {
       setCancelling(false);
     }
@@ -475,13 +457,11 @@ function AppointmentsPage() {
     key: "no show",
     label: "⊘ No Show"
   }];
-  const BookingCard = _ref => {
-    var _booking$store, _booking$store2, _booking$store3, _booking$store4, _booking$store5, _booking$store6, _booking$store7, _booking$worker, _booking$worker2, _booking$status, _booking$bundle3, _booking$service$eta, _booking$service5, _booking$bundle4, _booking$worker3;
-    let {
-      booking,
-      showCancel = true
-    } = _ref;
-    const avgRating = (_booking$store = booking.store) !== null && _booking$store !== void 0 && (_booking$store = _booking$store.reviews) !== null && _booking$store !== void 0 && _booking$store.length ? (booking.store.reviews.reduce((sum, r) => sum + parseFloat(r.rating || 0), 0) / booking.store.reviews.length).toFixed(1) : "N/A";
+  const BookingCard = ({
+    booking,
+    showCancel = true
+  }) => {
+    const avgRating = booking.store?.reviews?.length ? (booking.store.reviews.reduce((sum, r) => sum + parseFloat(r.rating || 0), 0) / booking.store.reviews.length).toFixed(1) : "N/A";
     const isBundleBooking = !!booking.bundle;
     return /*#__PURE__*/_react.default.createElement("div", {
       style: S.card,
@@ -491,18 +471,18 @@ function AppointmentsPage() {
       style: S.cardHeader
     }, /*#__PURE__*/_react.default.createElement("img", {
       style: S.cardImg,
-      src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat((_booking$store2 = booking.store) === null || _booking$store2 === void 0 ? void 0 : _booking$store2.thumbnail),
-      alt: (_booking$store3 = booking.store) === null || _booking$store3 === void 0 ? void 0 : _booking$store3.title,
+      src: `${process.env.REACT_APP_IMG_URL}/${booking.store?.thumbnail}`,
+      alt: booking.store?.title,
       onError: e => e.target.src = "https://via.placeholder.com/80"
     }), /*#__PURE__*/_react.default.createElement("div", {
       style: S.cardLeft
     }, /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
       style: S.storeName,
-      to: _routes.ROUTES.getStoreFrontPage((_booking$store4 = booking.store) === null || _booking$store4 === void 0 ? void 0 : _booking$store4.slug),
+      to: _routes.ROUTES.getStoreFrontPage(booking.store?.slug),
       initialData: {
         storeDetails: booking.store
       }
-    }, (_booking$store5 = booking.store) === null || _booking$store5 === void 0 ? void 0 : _booking$store5.title), /*#__PURE__*/_react.default.createElement("div", {
+    }, booking.store?.title), /*#__PURE__*/_react.default.createElement("div", {
       style: S.ratingRow
     }, /*#__PURE__*/_react.default.createElement("span", {
       style: S.stars
@@ -510,15 +490,15 @@ function AppointmentsPage() {
       style: {
         color: "#ddd"
       }
-    }, "\xB7"), /*#__PURE__*/_react.default.createElement("span", null, "(", ((_booking$store6 = booking.store) === null || _booking$store6 === void 0 || (_booking$store6 = _booking$store6.reviews) === null || _booking$store6 === void 0 ? void 0 : _booking$store6.length) || 0, ")")), /*#__PURE__*/_react.default.createElement("div", {
+    }, "\xB7"), /*#__PURE__*/_react.default.createElement("span", null, "(", booking.store?.reviews?.length || 0, ")")), /*#__PURE__*/_react.default.createElement("div", {
       style: S.address
-    }, (_booking$store7 = booking.store) === null || _booking$store7 === void 0 ? void 0 : _booking$store7.address)), /*#__PURE__*/_react.default.createElement("div", {
+    }, booking.store?.address)), /*#__PURE__*/_react.default.createElement("div", {
       style: S.cardRight
     }, /*#__PURE__*/_react.default.createElement("span", {
       style: S.workerName
-    }, ((_booking$worker = booking.worker) === null || _booking$worker === void 0 ? void 0 : _booking$worker.username) || "Any"), /*#__PURE__*/_react.default.createElement("span", {
+    }, booking.worker?.username || "Any"), /*#__PURE__*/_react.default.createElement("span", {
       style: S.workerRole
-    }, (_booking$worker2 = booking.worker) === null || _booking$worker2 === void 0 || (_booking$worker2 = _booking$worker2.user_info) === null || _booking$worker2 === void 0 ? void 0 : _booking$worker2.designation))), /*#__PURE__*/_react.default.createElement("div", {
+    }, booking.worker?.user_info?.designation))), /*#__PURE__*/_react.default.createElement("div", {
       style: S.cardContent
     }, /*#__PURE__*/_react.default.createElement("div", {
       style: S.serviceHeader
@@ -528,7 +508,7 @@ function AppointmentsPage() {
       style: S.bundleBadge
     }, "Bundle"), /*#__PURE__*/_react.default.createElement("span", {
       style: S.statusBadge(booking.status)
-    }, (_booking$status = booking.status) === null || _booking$status === void 0 ? void 0 : _booking$status.replace(/_/g, " "))), isBundleBooking && ((_booking$bundle3 = booking.bundle) === null || _booking$bundle3 === void 0 || (_booking$bundle3 = _booking$bundle3.services) === null || _booking$bundle3 === void 0 ? void 0 : _booking$bundle3.length) > 0 && /*#__PURE__*/_react.default.createElement("div", {
+    }, booking.status?.replace(/_/g, " "))), isBundleBooking && booking.bundle?.services?.length > 0 && /*#__PURE__*/_react.default.createElement("div", {
       style: S.bundleServicesList
     }, booking.bundle.services.map(s => /*#__PURE__*/_react.default.createElement("div", {
       style: S.bundleServiceRow,
@@ -537,24 +517,25 @@ function AppointmentsPage() {
       style: S.serviceMeta
     }, /*#__PURE__*/_react.default.createElement("span", {
       style: S.metaItem
-    }, (_booking$service$eta = (_booking$service5 = booking.service) === null || _booking$service5 === void 0 ? void 0 : _booking$service5.eta) !== null && _booking$service$eta !== void 0 ? _booking$service$eta : (_booking$bundle4 = booking.bundle) === null || _booking$bundle4 === void 0 ? void 0 : _booking$bundle4.eta), /*#__PURE__*/_react.default.createElement("span", {
+    }, booking.service?.eta ?? booking.bundle?.eta), /*#__PURE__*/_react.default.createElement("span", {
       style: {
         color: "#ddd"
       }
     }, "\xB7"), /*#__PURE__*/_react.default.createElement("span", {
       style: S.metaItem
-    }, "with ", ((_booking$worker3 = booking.worker) === null || _booking$worker3 === void 0 ? void 0 : _booking$worker3.username) || "any professional"), /*#__PURE__*/_react.default.createElement("span", {
-      style: _objectSpread({
-        marginLeft: "auto"
-      }, S.metaPrice)
+    }, "with ", booking.worker?.username || "any professional"), /*#__PURE__*/_react.default.createElement("span", {
+      style: {
+        marginLeft: "auto",
+        ...S.metaPrice
+      }
     }, getBookingCurrency(booking), " ", getBookingPrice(booking))), /*#__PURE__*/_react.default.createElement("div", {
       style: S.cardFooter
     }, /*#__PURE__*/_react.default.createElement("div", {
       style: S.timeInfo
-    }, /*#__PURE__*/_react.default.createElement("span", null, new Date("1970-01-01T".concat(booking.booking_time)).toLocaleTimeString([], {
+    }, /*#__PURE__*/_react.default.createElement("span", null, new Date(`1970-01-01T${booking.booking_time}`).toLocaleTimeString([], {
       hour: "numeric",
       minute: "2-digit"
-    }), " – ", new Date("1970-01-01T".concat(booking.booking_time_end)).toLocaleTimeString([], {
+    }), " – ", new Date(`1970-01-01T${booking.booking_time_end}`).toLocaleTimeString([], {
       hour: "numeric",
       minute: "2-digit"
     })), /*#__PURE__*/_react.default.createElement("span", null, new Date(booking.booking_date.split("-")[0], parseInt(booking.booking_date.split("-")[1]) - 1, booking.booking_date.split("-")[2]).toLocaleDateString("en-GB")), activeTab === "upcoming" && /*#__PURE__*/_react.default.createElement("span", {
@@ -564,10 +545,11 @@ function AppointmentsPage() {
     }, "Cancelled by", " ", booking.cancelled_by === "customer" ? "you" : "salon")), /*#__PURE__*/_react.default.createElement("div", {
       style: S.actionButtons
     }, showCancel && (activeTab === "upcoming" || activeTab === "confirmed") && /*#__PURE__*/_react.default.createElement("button", {
-      style: _objectSpread(_objectSpread({}, S.actionBtn("danger")), {}, {
+      style: {
+        ...S.actionBtn("danger"),
         opacity: canCancelBooking(booking) ? 1 : 0.5,
         cursor: canCancelBooking(booking) ? "pointer" : "not-allowed"
-      }),
+      },
       onClick: () => handleCancelClick(booking),
       disabled: !canCancelBooking(booking)
     }, "Cancel")))));
@@ -611,7 +593,7 @@ function AppointmentsPage() {
     style: S.emptyTitle
   }, "No ", tab.label.toLowerCase(), " appointments"), /*#__PURE__*/_react.default.createElement("div", {
     style: S.emptyText
-  }, tab.key === "upcoming" ? "Your upcoming appointments will appear here" : "".concat(tab.label, " appointments will appear here")))))), cancelModal.open && /*#__PURE__*/_react.default.createElement("div", {
+  }, tab.key === "upcoming" ? "Your upcoming appointments will appear here" : `${tab.label} appointments will appear here`))))), cancelModal.open && /*#__PURE__*/_react.default.createElement("div", {
     style: S.modalOverlay
   }, /*#__PURE__*/_react.default.createElement("div", {
     style: S.modal
@@ -625,26 +607,28 @@ function AppointmentsPage() {
       color: "#555",
       marginBottom: "12px"
     }
-  }, /*#__PURE__*/_react.default.createElement("strong", null, getBookingTitle(cancelModal.booking)), " on", " ", new Date((_cancelModal$booking = cancelModal.booking) === null || _cancelModal$booking === void 0 ? void 0 : _cancelModal$booking.booking_date).toLocaleDateString(), " ", "at", " ", new Date("1970-01-01T".concat((_cancelModal$booking2 = cancelModal.booking) === null || _cancelModal$booking2 === void 0 ? void 0 : _cancelModal$booking2.booking_time)).toLocaleTimeString([], {
+  }, /*#__PURE__*/_react.default.createElement("strong", null, getBookingTitle(cancelModal.booking)), " on", " ", new Date(cancelModal.booking?.booking_date).toLocaleDateString(), " ", "at", " ", new Date(`1970-01-01T${cancelModal.booking?.booking_time}`).toLocaleTimeString([], {
     hour: "numeric",
     minute: "2-digit"
-  }), " ", "with ", (_cancelModal$booking3 = cancelModal.booking) === null || _cancelModal$booking3 === void 0 || (_cancelModal$booking3 = _cancelModal$booking3.worker) === null || _cancelModal$booking3 === void 0 ? void 0 : _cancelModal$booking3.username), /*#__PURE__*/_react.default.createElement("div", {
+  }), " ", "with ", cancelModal.booking?.worker?.username), /*#__PURE__*/_react.default.createElement("div", {
     style: S.modalActions
   }, /*#__PURE__*/_react.default.createElement("button", {
-    style: _objectSpread(_objectSpread({}, S.actionBtn("secondary")), {}, {
+    style: {
+      ...S.actionBtn("secondary"),
       flex: 1,
       padding: "10px"
-    }),
+    },
     onClick: () => setCancelModal({
       open: false,
       booking: null
     }),
     disabled: cancelling
   }, "Keep Appointment"), /*#__PURE__*/_react.default.createElement("button", {
-    style: _objectSpread(_objectSpread({}, S.actionBtn("danger")), {}, {
+    style: {
+      ...S.actionBtn("danger"),
       flex: 1,
       padding: "10px"
-    }),
+    },
     onClick: handleConfirmCancel,
     disabled: cancelling
   }, cancelling ? "Cancelling..." : "Yes, Cancel"))))))));

@@ -16,12 +16,8 @@ var _SnackBarContext = require("../../../contexts/SnackBarContext");
 var _ArrowBack = _interopRequireDefault(require("@mui/icons-material/ArrowBack"));
 var _routes = require("../../../routes");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 const S = {
   page: {
     padding: "24px",
@@ -226,7 +222,7 @@ function Bundlespage() {
       // guessing a new one — swap this if you have a dedicated route.
       const {
         data
-      } = await _axiosClient.default.get("/getServices/".concat(storeId));
+      } = await _axiosClient.default.get(`/getServices/${storeId}`);
       setStoreServices(data.services || []);
     } catch (error) {
       console.error("Failed to fetch services:", error);
@@ -237,7 +233,7 @@ function Bundlespage() {
     try {
       const {
         data
-      } = await _axiosClient.default.get("/getBundles/".concat(storeId));
+      } = await _axiosClient.default.get(`/getBundles/${storeId}`);
       setBundles(data.bundles || []);
       setStoreName(data.storeName || "");
     } catch (error) {
@@ -274,9 +270,9 @@ function Bundlespage() {
         store_id: storeId
       };
       if (bundleId) {
-        await _axiosClient.default.post("/updateBundle/".concat(bundleId), payload);
+        await _axiosClient.default.post(`/updateBundle/${bundleId}`, payload);
       } else {
-        await _axiosClient.default.post("/addBundle", payload);
+        await _axiosClient.default.post(`/addBundle`, payload);
       }
       showSnackbar(bundleId ? "Bundle updated" : "Bundle saved", "success");
       await fetchBundles();
@@ -367,14 +363,14 @@ function Bundlespage() {
     }),
     renderValue: selected => storeServices.filter(s => selected.includes(s.id)).map(s => s.title).join(", "),
     required: true
-  }, storeServices === null || storeServices === void 0 ? void 0 : storeServices.map(s => /*#__PURE__*/_react.default.createElement(_material.MenuItem, {
+  }, storeServices?.map(s => /*#__PURE__*/_react.default.createElement(_material.MenuItem, {
     key: s.id,
     value: s.id
   }, /*#__PURE__*/_react.default.createElement(_material.Checkbox, {
     checked: serviceIds.includes(s.id)
   }), /*#__PURE__*/_react.default.createElement(_material.ListItemText, {
     primary: s.title,
-    secondary: "".concat(s.currency, " ").concat(s.price)
+    secondary: `${s.currency} ${s.price}`
   }))))), /*#__PURE__*/_react.default.createElement("div", null, /*#__PURE__*/_react.default.createElement(_material.TextField, {
     fullWidth: true,
     label: "Bundle Price",
@@ -431,9 +427,10 @@ function Bundlespage() {
     }, /*#__PURE__*/_react.default.createElement("td", {
       style: S.tdNum
     }, i + 1), /*#__PURE__*/_react.default.createElement("td", {
-      style: _objectSpread(_objectSpread({}, S.td), {}, {
+      style: {
+        ...S.td,
         fontWeight: 500
-      })
+      }
     }, b.title), /*#__PURE__*/_react.default.createElement("td", {
       style: S.td
     }, /*#__PURE__*/_react.default.createElement("div", {
@@ -470,11 +467,12 @@ function Bundlespage() {
     })));
   }) : /*#__PURE__*/_react.default.createElement("tr", null, /*#__PURE__*/_react.default.createElement("td", {
     colSpan: 8,
-    style: _objectSpread(_objectSpread({}, S.td), {}, {
+    style: {
+      ...S.td,
       textAlign: "center",
       color: "#aaa",
       padding: "32px"
-    })
+    }
   }, "No bundles found")))))));
 }
 var _default = exports.default = Bundlespage;

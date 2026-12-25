@@ -17,12 +17,8 @@ var _DummyImage = _interopRequireDefault(require("../../DummyImage/DummyImage"))
 var _reactRouterDom = require("react-router-dom");
 var _SnackBarContext = require("../../../contexts/SnackBarContext");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 const badgeColors = ['#FFE5E5',
 // light red
 '#E5F4FF',
@@ -36,7 +32,6 @@ const badgeColors = ['#FFE5E5',
 '#FFFBE5' // light yellow
 ];
 function TeamsPage() {
-  var _formData$services2;
   const {
     user
   } = (0, _AuthContext.useAuth)();
@@ -69,13 +64,15 @@ function TeamsPage() {
       files
     } = e.target;
     if (name === 'profileImage') {
-      setFormData(_objectSpread(_objectSpread({}, formData), {}, {
+      setFormData({
+        ...formData,
         profileImage: files[0]
-      }));
+      });
     } else {
-      setFormData(_objectSpread(_objectSpread({}, formData), {}, {
+      setFormData({
+        ...formData,
         [name]: value
-      }));
+      });
     }
   };
   (0, _react.useEffect)(() => {
@@ -84,7 +81,7 @@ function TeamsPage() {
   const fetchTeamMembers = async () => {
     setLoading(true);
     try {
-      const [teamRes, serviceRes] = await Promise.all([_axiosClient.default.get("/getTeamMember/".concat(storeId)), _axiosClient.default.get("/getServices/".concat(storeId))]);
+      const [teamRes, serviceRes] = await Promise.all([_axiosClient.default.get(`/getTeamMember/${storeId}`), _axiosClient.default.get(`/getServices/${storeId}`)]);
       // console.log(data.store.workers);
       setTeamMembers(teamRes.data.store.workers);
       setStoreServices(serviceRes.data.services);
@@ -121,7 +118,7 @@ function TeamsPage() {
       formData.services.forEach(id => dataToSend.append('services[]', id));
       const {
         data
-      } = await _axiosClient.default.post("/addTeamMember", dataToSend);
+      } = await _axiosClient.default.post(`/addTeamMember`, dataToSend);
       setTeamMembers(data.store.workers);
       setAlertMessageType('success');
       setAlertMessage('Team member added');
@@ -138,8 +135,7 @@ function TeamsPage() {
       setShowForm(false);
     }
   };
-  const handleStatusChange = function (newStatus) {
-    let fetch = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+  const handleStatusChange = (newStatus, fetch = true) => {
     setAlertMessage(newStatus.message);
     if (newStatus.success) {
       setAlertMessageType('success');
@@ -165,14 +161,13 @@ function TeamsPage() {
     return () => clearTimeout(timer);
   };
   const handleToggleEditForm = (user, workerServices) => {
-    var _user$user_info, _user$user_info2, _user$user_info3;
     setFormData({
       name: user.username,
-      designation: (_user$user_info = user.user_info) === null || _user$user_info === void 0 ? void 0 : _user$user_info.designation,
+      designation: user.user_info?.designation,
       email: user.email,
-      profileImage: (_user$user_info2 = user.user_info) === null || _user$user_info2 === void 0 ? void 0 : _user$user_info2.profile_image,
+      profileImage: user.user_info?.profile_image,
       id: user.id,
-      gender: (_user$user_info3 = user.user_info) === null || _user$user_info3 === void 0 ? void 0 : _user$user_info3.gender,
+      gender: user.user_info?.gender,
       services: workerServices.map(ws => ws.service_id)
     });
     setShowForm(true);
@@ -278,17 +273,14 @@ function TeamsPage() {
     variant: "body2",
     color: "text.secondary"
   }, "No services found"), storeServices.map(service => {
-    var _formData$services;
-    const isSelected = (_formData$services = formData.services) === null || _formData$services === void 0 ? void 0 : _formData$services.includes(service.id);
+    const isSelected = formData.services?.includes(service.id);
     return /*#__PURE__*/_react.default.createElement(_material.Box, {
       key: service.id,
       onClick: () => {
-        setFormData(prev => {
-          var _prev$services;
-          return _objectSpread(_objectSpread({}, prev), {}, {
-            services: isSelected ? prev.services.filter(id => id !== service.id) : [...((_prev$services = prev.services) !== null && _prev$services !== void 0 ? _prev$services : []), service.id]
-          });
-        });
+        setFormData(prev => ({
+          ...prev,
+          services: isSelected ? prev.services.filter(id => id !== service.id) : [...(prev.services ?? []), service.id]
+        }));
       },
       sx: {
         px: 1.5,
@@ -304,7 +296,7 @@ function TeamsPage() {
         transition: 'all 0.2s'
       }
     }, service.title);
-  })), ((_formData$services2 = formData.services) === null || _formData$services2 === void 0 ? void 0 : _formData$services2.length) === 0 && /*#__PURE__*/_react.default.createElement(_material.Typography, {
+  })), formData.services?.length === 0 && /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "caption",
     color: "text.secondary"
   }, "No services selected \u2014 worker will appear for all services")), !formData.id && /*#__PURE__*/_react.default.createElement(_material.TextField, {
@@ -343,81 +335,72 @@ function TeamsPage() {
     "aria-label": "Services Table"
   }, /*#__PURE__*/_react.default.createElement(_material.TableHead, null, /*#__PURE__*/_react.default.createElement(_material.TableRow, null, /*#__PURE__*/_react.default.createElement(_material.TableCell, {
     align: "left"
-  }, "#"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Username"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Email"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Services"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Profile Img"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Gender"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Designation"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Status"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Edit"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Delete"))), teamMembers && teamMembers.length > 0 ? teamMembers.map((singleMember, index) => {
-    var _singleMember$user, _singleMember$user2, _singleMember$service, _singleMember$user3, _singleMember$user4, _singleMember$user5, _singleMember$user6, _singleMember$user7, _singleMember$user$us, _singleMember$user8, _singleMember$user9, _singleMember$user0, _singleMember$user1, _singleMember$user10;
-    return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_material.TableBody, {
-      key: index + 1
-    }, /*#__PURE__*/_react.default.createElement(_material.TableCell, {
-      align: "left"
-    }, index + 1), /*#__PURE__*/_react.default.createElement(_material.TableCell, {
-      component: "th",
-      scope: "row"
-    }, (_singleMember$user = singleMember.user) === null || _singleMember$user === void 0 ? void 0 : _singleMember$user.username), /*#__PURE__*/_react.default.createElement(_material.TableCell, {
-      component: "th",
-      scope: "row"
-    }, (_singleMember$user2 = singleMember.user) === null || _singleMember$user2 === void 0 ? void 0 : _singleMember$user2.email), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, ((_singleMember$service = singleMember.services) === null || _singleMember$service === void 0 ? void 0 : _singleMember$service.length) > 0 ? /*#__PURE__*/_react.default.createElement(_material.Box, {
-      display: "flex",
-      flexWrap: "wrap",
-      gap: 0.5
-    }, singleMember.services.map((ws, index) => {
-      var _storeServices$find$t, _storeServices$find;
-      return /*#__PURE__*/_react.default.createElement(_material.Box, {
-        key: ws.service_id,
-        sx: {
-          px: 1,
-          py: 0.3,
-          borderRadius: '12px',
-          background: badgeColors[index % badgeColors.length],
-          fontSize: '12px'
-        }
-      }, (_storeServices$find$t = (_storeServices$find = storeServices.find(s => s.id === ws.service_id)) === null || _storeServices$find === void 0 ? void 0 : _storeServices$find.title) !== null && _storeServices$find$t !== void 0 ? _storeServices$find$t : ws.service_id);
-    })) : /*#__PURE__*/_react.default.createElement(_material.Typography, {
-      variant: "caption",
-      color: "text.secondary"
-    }, "All services")), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, singleMember !== null && singleMember !== void 0 && (_singleMember$user3 = singleMember.user) !== null && _singleMember$user3 !== void 0 && (_singleMember$user3 = _singleMember$user3.user_info) !== null && _singleMember$user3 !== void 0 && _singleMember$user3.profile_image ? (singleMember === null || singleMember === void 0 || (_singleMember$user4 = singleMember.user) === null || _singleMember$user4 === void 0 || (_singleMember$user4 = _singleMember$user4.user_info) === null || _singleMember$user4 === void 0 ? void 0 : _singleMember$user4.signup_platform) == "manual" ? /*#__PURE__*/_react.default.createElement("img", {
-      src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(singleMember === null || singleMember === void 0 || (_singleMember$user5 = singleMember.user) === null || _singleMember$user5 === void 0 ? void 0 : _singleMember$user5.user_info.profile_image),
-      alt: "Profile",
-      style: {
-        width: 40,
-        height: 40,
-        borderRadius: '50%',
-        objectFit: 'cover'
-      }
-    }) : /*#__PURE__*/_react.default.createElement("img", {
-      src: singleMember === null || singleMember === void 0 || (_singleMember$user6 = singleMember.user) === null || _singleMember$user6 === void 0 ? void 0 : _singleMember$user6.user_info.profile_image,
-      alt: "",
-      style: {
-        width: 40,
-        height: 40,
-        borderRadius: '50%',
-        objectFit: 'cover'
-      }
-    }) : /*#__PURE__*/_react.default.createElement(_DummyImage.default, {
-      username: singleMember === null || singleMember === void 0 || (_singleMember$user7 = singleMember.user) === null || _singleMember$user7 === void 0 ? void 0 : _singleMember$user7.username
-    })), /*#__PURE__*/_react.default.createElement(_material.TableCell, {
-      component: "th",
-      scope: "row"
-    }, (_singleMember$user$us = (_singleMember$user8 = singleMember.user) === null || _singleMember$user8 === void 0 ? void 0 : _singleMember$user8.user_info.gender) !== null && _singleMember$user$us !== void 0 ? _singleMember$user$us : 'N/A'), /*#__PURE__*/_react.default.createElement(_material.TableCell, {
-      component: "th",
-      scope: "row"
-    }, (_singleMember$user9 = singleMember.user) === null || _singleMember$user9 === void 0 ? void 0 : _singleMember$user9.user_info.designation), /*#__PURE__*/_react.default.createElement(_material.TableCell, {
-      sx: {
-        color: ((_singleMember$user0 = singleMember.user) === null || _singleMember$user0 === void 0 ? void 0 : _singleMember$user0.account_status) === 'active' ? 'green' : 'red',
-        fontWeight: 'bold',
-        textTransform: 'capitalize'
-      }
-    }, (_singleMember$user1 = singleMember.user) === null || _singleMember$user1 === void 0 ? void 0 : _singleMember$user1.account_status), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, /*#__PURE__*/_react.default.createElement(_material.Button, {
-      variant: "contained",
-      onClick: () => {
-        var _singleMember$service2;
-        return handleToggleEditForm(singleMember.user, (_singleMember$service2 = singleMember.services) !== null && _singleMember$service2 !== void 0 ? _singleMember$service2 : []);
-      }
-    }, "Edit")), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, /*#__PURE__*/_react.default.createElement(_DeleteButton.default, {
-      id: (_singleMember$user10 = singleMember.user) === null || _singleMember$user10 === void 0 ? void 0 : _singleMember$user10.id,
-      url: "/deleteTeamMember",
-      onStatusChange: handleStatusChange
-    }))));
-  }) : /*#__PURE__*/_react.default.createElement(_material.TableBody, null, /*#__PURE__*/_react.default.createElement(_material.TableCell, {
+  }, "#"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Username"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Email"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Services"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Profile Img"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Gender"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Designation"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Status"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Edit"), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, "Delete"))), teamMembers && teamMembers.length > 0 ? teamMembers.map((singleMember, index) => /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_material.TableBody, {
+    key: index + 1
+  }, /*#__PURE__*/_react.default.createElement(_material.TableCell, {
+    align: "left"
+  }, index + 1), /*#__PURE__*/_react.default.createElement(_material.TableCell, {
+    component: "th",
+    scope: "row"
+  }, singleMember.user?.username), /*#__PURE__*/_react.default.createElement(_material.TableCell, {
+    component: "th",
+    scope: "row"
+  }, singleMember.user?.email), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, singleMember.services?.length > 0 ? /*#__PURE__*/_react.default.createElement(_material.Box, {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: 0.5
+  }, singleMember.services.map((ws, index) => /*#__PURE__*/_react.default.createElement(_material.Box, {
+    key: ws.service_id,
+    sx: {
+      px: 1,
+      py: 0.3,
+      borderRadius: '12px',
+      background: badgeColors[index % badgeColors.length],
+      fontSize: '12px'
+    }
+  }, storeServices.find(s => s.id === ws.service_id)?.title ?? ws.service_id))) : /*#__PURE__*/_react.default.createElement(_material.Typography, {
+    variant: "caption",
+    color: "text.secondary"
+  }, "All services")), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, singleMember?.user?.user_info?.profile_image ? singleMember?.user?.user_info?.signup_platform == "manual" ? /*#__PURE__*/_react.default.createElement("img", {
+    src: `${process.env.REACT_APP_IMG_URL}/${singleMember?.user?.user_info.profile_image}`,
+    alt: "Profile",
+    style: {
+      width: 40,
+      height: 40,
+      borderRadius: '50%',
+      objectFit: 'cover'
+    }
+  }) : /*#__PURE__*/_react.default.createElement("img", {
+    src: singleMember?.user?.user_info.profile_image,
+    alt: "",
+    style: {
+      width: 40,
+      height: 40,
+      borderRadius: '50%',
+      objectFit: 'cover'
+    }
+  }) : /*#__PURE__*/_react.default.createElement(_DummyImage.default, {
+    username: singleMember?.user?.username
+  })), /*#__PURE__*/_react.default.createElement(_material.TableCell, {
+    component: "th",
+    scope: "row"
+  }, singleMember.user?.user_info.gender ?? 'N/A'), /*#__PURE__*/_react.default.createElement(_material.TableCell, {
+    component: "th",
+    scope: "row"
+  }, singleMember.user?.user_info.designation), /*#__PURE__*/_react.default.createElement(_material.TableCell, {
+    sx: {
+      color: singleMember.user?.account_status === 'active' ? 'green' : 'red',
+      fontWeight: 'bold',
+      textTransform: 'capitalize'
+    }
+  }, singleMember.user?.account_status), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, /*#__PURE__*/_react.default.createElement(_material.Button, {
+    variant: "contained",
+    onClick: () => handleToggleEditForm(singleMember.user, singleMember.services ?? [])
+  }, "Edit")), /*#__PURE__*/_react.default.createElement(_material.TableCell, null, /*#__PURE__*/_react.default.createElement(_DeleteButton.default, {
+    id: singleMember.user?.id,
+    url: "/deleteTeamMember",
+    onStatusChange: handleStatusChange
+  }))))) : /*#__PURE__*/_react.default.createElement(_material.TableBody, null, /*#__PURE__*/_react.default.createElement(_material.TableCell, {
     align: "center"
   }, "No Team"))))));
 }

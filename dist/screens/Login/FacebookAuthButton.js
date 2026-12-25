@@ -48,18 +48,15 @@ function FacebookAuthButton() {
     onSuccess: handleResponse,
     onFail: error => console.error('Login Failed!', error),
     onProfileSuccess: handleResponse,
-    render: _ref => {
-      let {
-        onClick
-      } = _ref;
-      return /*#__PURE__*/React.createElement("button", {
-        id: "fb-login-btn",
-        onClick: onClick,
-        style: {
-          display: 'none'
-        }
-      }, "Login");
-    }
+    render: ({
+      onClick
+    }) => /*#__PURE__*/React.createElement("button", {
+      id: "fb-login-btn",
+      onClick: onClick,
+      style: {
+        display: 'none'
+      }
+    }, "Login")
   }));
 }
 var _default = exports.default = FacebookAuthButton;

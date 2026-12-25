@@ -25,11 +25,10 @@ const style = {
   p: 4,
   textAlign: 'center'
 };
-function BookingConfirmModal(_ref) {
-  let {
-    open,
-    onClose
-  } = _ref;
+function BookingConfirmModal({
+  open,
+  onClose
+}) {
   const navigate = (0, _reactRouterDom.useNavigate)();
   (0, _react.useEffect)(() => {
     let timer;
@@ -47,7 +46,7 @@ function BookingConfirmModal(_ref) {
     sx: style,
     className: "booking_conf_modal"
   }, /*#__PURE__*/React.createElement("img", {
-    src: "".concat(process.env.REACT_APP_BASE_URL, "/logo-big.png"),
+    src: `${process.env.REACT_APP_BASE_URL}/logo-big.png`,
     alt: ""
   }), /*#__PURE__*/React.createElement(_Box.default, {
     display: "flex",

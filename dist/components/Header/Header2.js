@@ -28,28 +28,19 @@ function Header() {
   }, /*#__PURE__*/_react.default.createElement("div", {
     className: "menu"
   }, /*#__PURE__*/_react.default.createElement("ul", null, /*#__PURE__*/_react.default.createElement("li", null, /*#__PURE__*/_react.default.createElement(_reactRouterDom.NavLink, {
-    className: _ref => {
-      let {
-        isActive
-      } = _ref;
-      return isActive ? "active" : "";
-    },
+    className: ({
+      isActive
+    }) => isActive ? "active" : "",
     to: _routes.ROUTES.home
   }, "Home")), /*#__PURE__*/_react.default.createElement("li", null, /*#__PURE__*/_react.default.createElement(_reactRouterDom.NavLink, {
-    className: _ref2 => {
-      let {
-        isActive
-      } = _ref2;
-      return location.pathname.startsWith("/stores/") ? "active" : "";
-    },
+    className: ({
+      isActive
+    }) => location.pathname.startsWith("/stores/") ? "active" : "",
     to: _routes.ROUTES.getCategoryPage("all")
   }, "Stores")), /*#__PURE__*/_react.default.createElement("li", null, /*#__PURE__*/_react.default.createElement(_reactRouterDom.NavLink, {
-    className: _ref3 => {
-      let {
-        isActive
-      } = _ref3;
-      return isActive ? "active" : "";
-    },
+    className: ({
+      isActive
+    }) => isActive ? "active" : "",
     to: _routes.ROUTES.contact
   }, "Contact")))), /*#__PURE__*/_react.default.createElement("div", {
     className: "logo"
@@ -119,7 +110,7 @@ function Header() {
   }, !user && !token && /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "login_btn"
   }, /*#__PURE__*/_react.default.createElement(_reactRouterDom.NavLink, {
-    to: "".concat(_routes.ROUTES.loginSignup, "?redirectTo=").concat(encodeURIComponent(location.pathname))
+    to: `${_routes.ROUTES.loginSignup}?redirectTo=${encodeURIComponent(location.pathname)}`
   }, /*#__PURE__*/_react.default.createElement(_material.Button, {
     sx: {
       color: "black",

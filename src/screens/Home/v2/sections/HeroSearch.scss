@@ -1,0 +1,91 @@
+.version2 .hv2-glass-bar {
+  .MuiInput-root {
+    padding: 0;
+    margin: 0;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  .MuiAutocomplete-root .MuiInput-root .MuiAutocomplete-input,
+  .hero-time-trigger {
+    width: 100%;
+    padding: 0;
+    color: #2a1b2e;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    text-overflow: ellipsis;
+  }
+
+  .hero-time-trigger {
+    display: block;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+}
+
+.hero-time-panel {
+  box-sizing: border-box;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  padding: 16px;
+  background: #fffdf9;
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  .hero-time-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+
+    button {
+      padding: 6px 12px;
+      border: 1px solid rgba(42, 27, 46, 0.11);
+      border-radius: 999px;
+      background: #faf5ef;
+      color: #2a1b2e;
+      font: 600 12px/16px "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+
+      &.is-selected {
+        border-color: #2a1b2e;
+        background: #2a1b2e;
+        color: #faf5ef;
+      }
+    }
+  }
+
+  .hero-time-range {
+    display: flex;
+    gap: 10px;
+
+    select {
+      flex: 1;
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid rgba(42, 27, 46, 0.11);
+      border-radius: 12px;
+      background: #fffdf9;
+      color: #2a1b2e;
+      font: 500 13px "Plus Jakarta Sans", sans-serif;
+    }
+  }
+}
+
+@media (min-width: 640px) {
+  .version2 .hv2-glass-bar .hv2-hero-11 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr) auto;
+
+    > div {
+      grid-column: auto;
+    }
+  }
+}

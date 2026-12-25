@@ -7,17 +7,17 @@ exports.default = void 0;
 var _react = _interopRequireWildcard(require("react"));
 var _reactRouterDom = require("react-router-dom");
 var _routes = require("../../routes");
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 function StoreGalleryPage() {
-  var _location$state, _location$state2;
   const location = (0, _reactRouterDom.useLocation)();
-  const gallery = ((_location$state = location.state) === null || _location$state === void 0 ? void 0 : _location$state.gallery) || [];
+  const gallery = location.state?.gallery || [];
   const navigate = (0, _reactRouterDom.useNavigate)();
   (0, _react.useEffect)(() => {
     if (gallery.length === 0) {
       navigate(_routes.ROUTES.home);
     }
-  }, [gallery, (_location$state2 = location.state) === null || _location$state2 === void 0 ? void 0 : _location$state2.slug, navigate]);
+  }, [gallery, location.state?.slug, navigate]);
   const renderGallery = () => {
     const rows = [];
     let i = 0;
@@ -30,7 +30,7 @@ function StoreGalleryPage() {
           marginBottom: "10px"
         }
       }, /*#__PURE__*/_react.default.createElement("img", {
-        src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(gallery[i].image),
+        src: `${process.env.REACT_APP_IMG_URL}/${gallery[i].image}`,
         alt: "",
         style: {
           width: "100%",
@@ -41,14 +41,14 @@ function StoreGalleryPage() {
       i++;
       if (i < gallery.length) {
         rows.push(/*#__PURE__*/_react.default.createElement("div", {
-          key: "row-".concat(i),
+          key: `row-${i}`,
           style: {
             display: "flex",
             gap: "10px",
             marginBottom: "10px"
           }
         }, /*#__PURE__*/_react.default.createElement("img", {
-          src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(gallery[i].image),
+          src: `${process.env.REACT_APP_IMG_URL}/${gallery[i].image}`,
           alt: "",
           style: {
             flex: 1,
@@ -57,7 +57,7 @@ function StoreGalleryPage() {
             objectFit: "cover"
           }
         }), gallery[i + 1] && /*#__PURE__*/_react.default.createElement("img", {
-          src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(gallery[i + 1].image),
+          src: `${process.env.REACT_APP_IMG_URL}/${gallery[i + 1].image}`,
           alt: "",
           style: {
             flex: 1,

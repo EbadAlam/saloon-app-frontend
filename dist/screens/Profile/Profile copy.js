@@ -16,14 +16,9 @@ var _axiosClient = _interopRequireDefault(require("../../axios-client"));
 var _CreateOutlined = _interopRequireDefault(require("@mui/icons-material/CreateOutlined"));
 var _LocationOn = _interopRequireDefault(require("@mui/icons-material/LocationOn"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 function ProfilePage() {
-  var _user$user_info, _user$user_info2, _user$user_info3, _user$user_info4, _userData$user_info$p, _userData$user_info4, _userData$user_info$d, _userData$user_info5, _userData$user_info$g, _userData$user_info6, _userData$user_info7, _userData$user_info8, _userData$user_info9, _userData$user_info0;
   const {
     user,
     login,
@@ -46,12 +41,11 @@ function ProfilePage() {
   });
   (0, _react.useEffect)(() => {
     if (userData) {
-      var _userData$user_info, _userData$user_info2, _userData$user_info3;
       setFormData({
         name: userData.username || "",
-        phoneNumber: ((_userData$user_info = userData.user_info) === null || _userData$user_info === void 0 ? void 0 : _userData$user_info.phone_number) || "",
-        dateOfBirth: ((_userData$user_info2 = userData.user_info) === null || _userData$user_info2 === void 0 ? void 0 : _userData$user_info2.dob) || "",
-        gender: ((_userData$user_info3 = userData.user_info) === null || _userData$user_info3 === void 0 ? void 0 : _userData$user_info3.gender) || ""
+        phoneNumber: userData.user_info?.phone_number || "",
+        dateOfBirth: userData.user_info?.dob || "",
+        gender: userData.user_info?.gender || ""
       });
     }
   }, [userData]);
@@ -62,11 +56,13 @@ function ProfilePage() {
     } = e.target;
     if (name === "phoneNumber") {
       const numericValue = value.replace(/\D/g, "");
-      setFormData(prev => _objectSpread(_objectSpread({}, prev), {}, {
+      setFormData(prev => ({
+        ...prev,
         [name]: numericValue
       }));
     } else {
-      setFormData(prev => _objectSpread(_objectSpread({}, prev), {}, {
+      setFormData(prev => ({
+        ...prev,
         [name]: value
       }));
     }
@@ -81,7 +77,7 @@ function ProfilePage() {
     try {
       const {
         data
-      } = await _axiosClient.default.get("/getUserDetail/".concat(user.id));
+      } = await _axiosClient.default.get(`/getUserDetail/${user.id}`);
       setUserData(data.user);
     } catch (error) {
       console.error('Error fetching user details ', error);
@@ -96,7 +92,6 @@ function ProfilePage() {
     e.preventDefault();
     setLoading(true);
     try {
-      var _data$user$user_info, _data$user$user_info2, _data$user$user_info3;
       const payload = {
         username: formData.name,
         phoneNumber: formData.phoneNumber,
@@ -105,15 +100,15 @@ function ProfilePage() {
       };
       const {
         data
-      } = await _axiosClient.default.post("/updateUserInfo/".concat(user.id), payload);
+      } = await _axiosClient.default.post(`/updateUserInfo/${user.id}`, payload);
       login(data.user, token);
       setUserData(data.user);
       setShowForm(false);
       setFormData({
         name: data.user.username,
-        phoneNumber: (_data$user$user_info = data.user.user_info) === null || _data$user$user_info === void 0 ? void 0 : _data$user$user_info.phone_number,
-        dateOfBirth: (_data$user$user_info2 = data.user.user_info) === null || _data$user$user_info2 === void 0 ? void 0 : _data$user$user_info2.dob,
-        gender: (_data$user$user_info3 = data.user.user_info) === null || _data$user$user_info3 === void 0 ? void 0 : _data$user$user_info3.gender
+        phoneNumber: data.user.user_info?.phone_number,
+        dateOfBirth: data.user.user_info?.dob,
+        gender: data.user.user_info?.gender
       });
     } catch (err) {
       console.error('error updating profile', err);
@@ -146,17 +141,19 @@ function ProfilePage() {
         formData.append('profile_image', file);
         const {
           data
-        } = await _axiosClient.default.post("/updateUserProfileImg/".concat(user.id), formData, {
+        } = await _axiosClient.default.post(`/updateUserProfileImg/${user.id}`, formData, {
           headers: {
             'Content-Type': 'multipart/form-data'
           }
         });
         let tempUser = JSON.parse(localStorage.getItem("AUTH_USER"));
-        tempUser = _objectSpread(_objectSpread({}, tempUser), {}, {
-          user_info: _objectSpread(_objectSpread({}, tempUser.user_info), {}, {
+        tempUser = {
+          ...tempUser,
+          user_info: {
+            ...tempUser.user_info,
             profile_image: data.profile_image
-          })
-        });
+          }
+        };
         localStorage.setItem("AUTH_USER", JSON.stringify(tempUser));
         login(tempUser, token);
       } catch (err) {
@@ -174,7 +171,7 @@ function ProfilePage() {
         address: location,
         address_type: addressType
       };
-      await _axiosClient.default.post("/addUserAddress/".concat(user.id), payload);
+      await _axiosClient.default.post(`/addUserAddress/${user.id}`, payload);
       setLocation('');
       fetchUserDetails();
       setAddressModal(false);
@@ -263,11 +260,11 @@ function ProfilePage() {
     className: "profile_img_div"
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "profile_img"
-  }, user !== null && user !== void 0 && (_user$user_info = user.user_info) !== null && _user$user_info !== void 0 && _user$user_info.profile_image ? (user === null || user === void 0 || (_user$user_info2 = user.user_info) === null || _user$user_info2 === void 0 ? void 0 : _user$user_info2.signup_platform) == 'manual' ? /*#__PURE__*/_react.default.createElement("img", {
-    src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(user === null || user === void 0 || (_user$user_info3 = user.user_info) === null || _user$user_info3 === void 0 ? void 0 : _user$user_info3.profile_image),
+  }, user?.user_info?.profile_image ? user?.user_info?.signup_platform == 'manual' ? /*#__PURE__*/_react.default.createElement("img", {
+    src: `${process.env.REACT_APP_IMG_URL}/${user?.user_info?.profile_image}`,
     alt: ""
   }) : /*#__PURE__*/_react.default.createElement("img", {
-    src: user === null || user === void 0 || (_user$user_info4 = user.user_info) === null || _user$user_info4 === void 0 ? void 0 : _user$user_info4.profile_image,
+    src: user?.user_info?.profile_image,
     alt: ""
   }) : /*#__PURE__*/_react.default.createElement(_DummyImage.default, {
     username: user.username,
@@ -378,7 +375,7 @@ function ProfilePage() {
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "body1",
     className: "heading"
-  }, (_userData$user_info$p = (_userData$user_info4 = userData.user_info) === null || _userData$user_info4 === void 0 ? void 0 : _userData$user_info4.phone_number) !== null && _userData$user_info$p !== void 0 ? _userData$user_info$p : '-'))), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, userData.user_info?.phone_number ?? '-'))), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "info"
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "label"
@@ -402,7 +399,7 @@ function ProfilePage() {
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "body1",
     className: "heading"
-  }, (_userData$user_info$d = (_userData$user_info5 = userData.user_info) === null || _userData$user_info5 === void 0 ? void 0 : _userData$user_info5.dob) !== null && _userData$user_info$d !== void 0 ? _userData$user_info$d : '-'))), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, userData.user_info?.dob ?? '-'))), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "info"
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "label"
@@ -417,14 +414,14 @@ function ProfilePage() {
       textTransform: 'capitalize'
     },
     className: "heading"
-  }, (_userData$user_info$g = (_userData$user_info6 = userData.user_info) === null || _userData$user_info6 === void 0 ? void 0 : _userData$user_info6.gender) !== null && _userData$user_info$g !== void 0 ? _userData$user_info$g : '-'))))), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, userData.user_info?.gender ?? '-'))))), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "addressBoxMain"
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h2",
     className: "heading"
   }, "My Address"), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "addressDivs"
-  }, userData !== null && userData !== void 0 && (_userData$user_info7 = userData.user_info) !== null && _userData$user_info7 !== void 0 && _userData$user_info7.home_address ? /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, userData?.user_info?.home_address ? /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "address"
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "icon"
@@ -440,7 +437,7 @@ function ProfilePage() {
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "body1",
     className: "heading"
-  }, userData === null || userData === void 0 || (_userData$user_info8 = userData.user_info) === null || _userData$user_info8 === void 0 ? void 0 : _userData$user_info8.home_address)))) : /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, userData?.user_info?.home_address)))) : /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "address",
     onClick: () => {
       setAddressModal(true);
@@ -461,7 +458,7 @@ function ProfilePage() {
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "body1",
     className: "heading"
-  }, "Add a home adddress")))), userData !== null && userData !== void 0 && (_userData$user_info9 = userData.user_info) !== null && _userData$user_info9 !== void 0 && _userData$user_info9.work_address ? /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, "Add a home adddress")))), userData?.user_info?.work_address ? /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "address"
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "icon"
@@ -477,7 +474,7 @@ function ProfilePage() {
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "body1",
     className: "heading"
-  }, userData === null || userData === void 0 || (_userData$user_info0 = userData.user_info) === null || _userData$user_info0 === void 0 ? void 0 : _userData$user_info0.work_address)))) : /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, userData?.user_info?.work_address)))) : /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "address",
     onClick: () => {
       setAddressModal(true);

@@ -12,13 +12,10 @@ var _AuthContext = require("../../../contexts/AuthContext");
 var _reactRouterDom = require("react-router-dom");
 var _routes = require("../../../routes");
 var _reactHelmetAsync = require("react-helmet-async");
+var _MembershipUsageWidget = _interopRequireDefault(require("../MembershipUsageWidget/MembershipUsageWidget"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 // ---- Design tokens ----
 const C = {
   ink: "#241623",
@@ -74,7 +71,7 @@ const S = {
   kpiCard: {
     background: C.card,
     borderRadius: "16px",
-    border: "1px solid ".concat(C.sand),
+    border: `1px solid ${C.sand}`,
     padding: "20px 22px"
   },
   kpiLabel: {
@@ -109,7 +106,7 @@ const S = {
   panel: {
     background: C.card,
     borderRadius: "18px",
-    border: "1px solid ".concat(C.sand),
+    border: `1px solid ${C.sand}`,
     padding: "24px",
     overflow: "hidden"
   },
@@ -275,7 +272,7 @@ const S = {
     alignItems: "flex-end",
     gap: "5px",
     height: "84px",
-    borderBottom: "1px solid ".concat(C.sand),
+    borderBottom: `1px solid ${C.sand}`,
     paddingBottom: "2px"
   },
   sparkBarWrap: {
@@ -301,28 +298,30 @@ const S = {
     color: C.inkMuted
   }
 };
-const fontImport = "\n@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');\n";
+const fontImport = `
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+`;
 function greetingForHour(hour) {
   if (hour < 12) return "Good morning";
   if (hour < 18) return "Good afternoon";
   return "Good evening";
 }
 function formatTime(dateStr, timeStr) {
-  return new Date("".concat(dateStr, "T").concat(timeStr)).toLocaleString("en-US", {
+  return new Date(`${dateStr}T${timeStr}`).toLocaleString("en-US", {
     hour: "2-digit",
     minute: "2-digit",
     hour12: true
   });
 }
 function formatDayLabel(dateStr, timeStr) {
-  return new Date("".concat(dateStr, "T").concat(timeStr)).toLocaleString("en-US", {
+  return new Date(`${dateStr}T${timeStr}`).toLocaleString("en-US", {
     weekday: "short",
     month: "short",
     day: "numeric"
   });
 }
 function formatShortDate(dateStr) {
-  return new Date("".concat(dateStr, "T00:00:00")).toLocaleDateString("en-US", {
+  return new Date(`${dateStr}T00:00:00`).toLocaleDateString("en-US", {
     month: "short",
     day: "numeric"
   });
@@ -335,29 +334,22 @@ function aggregateByDate(items) {
   items.forEach(item => {
     totals[item.date] = (totals[item.date] || 0) + item.count;
   });
-  return Object.entries(totals).sort((_ref, _ref2) => {
-    let [a] = _ref;
-    let [b] = _ref2;
-    return a.localeCompare(b);
-  }).map(_ref3 => {
-    let [date, value] = _ref3;
-    return {
-      date,
-      value
-    };
-  });
+  return Object.entries(totals).sort(([a], [b]) => a.localeCompare(b)).map(([date, value]) => ({
+    date,
+    value
+  }));
 }
-function Sparkbars(_ref4) {
-  let {
-    points,
-    color
-  } = _ref4;
+function Sparkbars({
+  points,
+  color
+}) {
   if (!points.length) {
     return /*#__PURE__*/_react.default.createElement("div", {
-      style: _objectSpread(_objectSpread({}, S.sparkRow), {}, {
+      style: {
+        ...S.sparkRow,
         alignItems: "center",
         justifyContent: "center"
-      })
+      }
     }, /*#__PURE__*/_react.default.createElement("span", {
       style: {
         fontFamily: "'Work Sans', sans-serif",
@@ -372,12 +364,13 @@ function Sparkbars(_ref4) {
   }, points.map(p => /*#__PURE__*/_react.default.createElement("div", {
     key: p.date,
     style: S.sparkBarWrap,
-    title: "".concat(formatShortDate(p.date), ": ").concat(p.value)
+    title: `${formatShortDate(p.date)}: ${p.value}`
   }, /*#__PURE__*/_react.default.createElement("div", {
-    style: _objectSpread(_objectSpread({}, S.sparkBar), {}, {
-      height: "".concat(Math.max(4, p.value / max * 100), "%"),
+    style: {
+      ...S.sparkBar,
+      height: `${Math.max(4, p.value / max * 100)}%`,
       background: color
-    })
+    }
   })))), /*#__PURE__*/_react.default.createElement("div", {
     style: S.sparkAxisRow
   }, /*#__PURE__*/_react.default.createElement("span", {
@@ -387,7 +380,6 @@ function Sparkbars(_ref4) {
   }, formatShortDate(points[points.length - 1].date))));
 }
 function Dashboard() {
-  var _summary$todaysCount, _summary$upcomingCoun;
   const {
     user
   } = (0, _AuthContext.useAuth)();
@@ -401,15 +393,14 @@ function Dashboard() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        var _data$summary;
         const {
           data
-        } = await _axiosClient.default.get("/getDashboardDataVendor/".concat(user.id));
+        } = await _axiosClient.default.get(`/getDashboardDataVendor/${user.id}`);
         setData(data.bookingsTrend);
         setTodaysApp(data.todaysBookings);
         setUpcommingApp(data.upcomingBookings);
         setReviewsTrend(data.reviewsTrend);
-        setSummary((_data$summary = data.summary) !== null && _data$summary !== void 0 ? _data$summary : null);
+        setSummary(data.summary ?? null);
       } catch (error) {
         console.error("Error fetching data ", error);
       } finally {
@@ -431,30 +422,30 @@ function Dashboard() {
   });
   const kpis = [{
     label: "Today's Appointments",
-    value: (_summary$todaysCount = summary === null || summary === void 0 ? void 0 : summary.todaysCount) !== null && _summary$todaysCount !== void 0 ? _summary$todaysCount : todaysApp.length,
+    value: summary?.todaysCount ?? todaysApp.length,
     note: "Scheduled for today"
   }, {
     label: "Upcoming (7 days)",
-    value: (_summary$upcomingCoun = summary === null || summary === void 0 ? void 0 : summary.upcomingCount) !== null && _summary$upcomingCoun !== void 0 ? _summary$upcomingCoun : upcommingApp.length,
+    value: summary?.upcomingCount ?? upcommingApp.length,
     note: "Booked this week"
   }, {
     label: "Bookings This Month",
-    value: summary === null || summary === void 0 ? void 0 : summary.bookingsThisMonth,
+    value: summary?.bookingsThisMonth,
     note: "Across all stores"
   }, {
     label: "Average Rating",
-    value: (summary === null || summary === void 0 ? void 0 : summary.averageRating) != null ? "".concat(summary.averageRating, " \u2605") : "—",
-    note: (summary === null || summary === void 0 ? void 0 : summary.totalReviews) != null ? "".concat(summary.totalReviews, " reviews total") : "No reviews yet"
+    value: summary?.averageRating != null ? `${summary.averageRating} ★` : "—",
+    note: summary?.totalReviews != null ? `${summary.totalReviews} reviews total` : "No reviews yet"
   }];
-  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "Vendor Dashboard - {process.env.REACT_APP_NAME}")), /*#__PURE__*/_react.default.createElement("style", null, fontImport), /*#__PURE__*/_react.default.createElement(_Layout.default, null, loading && /*#__PURE__*/_react.default.createElement(_Loader.default, null), /*#__PURE__*/_react.default.createElement("div", {
+  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "Vendor Dashboard - ", process.env.REACT_APP_NAME)), /*#__PURE__*/_react.default.createElement("style", null, fontImport), /*#__PURE__*/_react.default.createElement(_Layout.default, null, loading && /*#__PURE__*/_react.default.createElement(_Loader.default, null), /*#__PURE__*/_react.default.createElement("div", {
     style: S.page
   }, /*#__PURE__*/_react.default.createElement("div", {
     style: S.header
   }, /*#__PURE__*/_react.default.createElement("p", {
     style: S.eyebrow
-  }, "{process.env.REACT_APP_NAME} \xB7 Vendor"), /*#__PURE__*/_react.default.createElement("h1", {
+  }, process.env.REACT_APP_NAME, " \xB7 Vendor"), /*#__PURE__*/_react.default.createElement("h1", {
     style: S.greeting
-  }, greeting, ", ", (user === null || user === void 0 ? void 0 : user.username) || "there"), /*#__PURE__*/_react.default.createElement("p", {
+  }, greeting, ", ", user?.username || "there"), /*#__PURE__*/_react.default.createElement("p", {
     style: S.dateLine
   }, todayLabel)), /*#__PURE__*/_react.default.createElement("div", {
     style: S.kpiGrid
@@ -477,27 +468,24 @@ function Dashboard() {
     style: S.panelTitle
   }, "Today's schedule"), /*#__PURE__*/_react.default.createElement("p", {
     style: S.panelSub
-  }, (todaysApp === null || todaysApp === void 0 ? void 0 : todaysApp.length) || 0, " appointment", (todaysApp === null || todaysApp === void 0 ? void 0 : todaysApp.length) === 1 ? '' : 's')), (todaysApp === null || todaysApp === void 0 ? void 0 : todaysApp.length) > 0 ? /*#__PURE__*/_react.default.createElement("div", null, todaysApp.map((singleApp, i) => {
-    var _singleApp$id, _singleApp$service, _singleApp$user, _singleApp$service2;
-    return /*#__PURE__*/_react.default.createElement("div", {
-      style: S.railRow,
-      key: (_singleApp$id = singleApp.id) !== null && _singleApp$id !== void 0 ? _singleApp$id : i
-    }, /*#__PURE__*/_react.default.createElement("div", {
-      style: S.railCol
-    }, /*#__PURE__*/_react.default.createElement("div", {
-      style: S.railDot
-    }), i !== todaysApp.length - 1 && /*#__PURE__*/_react.default.createElement("div", {
-      style: S.railLine
-    })), /*#__PURE__*/_react.default.createElement("div", {
-      style: S.ticket
-    }, /*#__PURE__*/_react.default.createElement("span", {
-      style: S.ticketTime
-    }, formatTime(singleApp.booking_date, singleApp.booking_time)), /*#__PURE__*/_react.default.createElement("div", null, /*#__PURE__*/_react.default.createElement("p", {
-      style: S.ticketService
-    }, (_singleApp$service = singleApp.service) === null || _singleApp$service === void 0 ? void 0 : _singleApp$service.title), /*#__PURE__*/_react.default.createElement("p", {
-      style: S.ticketMeta
-    }, (_singleApp$user = singleApp.user) === null || _singleApp$user === void 0 ? void 0 : _singleApp$user.username, singleApp.worker ? " \xB7 with ".concat(singleApp.worker.username) : "", (_singleApp$service2 = singleApp.service) !== null && _singleApp$service2 !== void 0 && _singleApp$service2.eta ? " \xB7 ".concat(singleApp.service.eta) : ""))));
-  })) : /*#__PURE__*/_react.default.createElement("div", {
+  }, todaysApp?.length || 0, " appointment", todaysApp?.length === 1 ? '' : 's')), todaysApp?.length > 0 ? /*#__PURE__*/_react.default.createElement("div", null, todaysApp.map((singleApp, i) => /*#__PURE__*/_react.default.createElement("div", {
+    style: S.railRow,
+    key: singleApp.id ?? i
+  }, /*#__PURE__*/_react.default.createElement("div", {
+    style: S.railCol
+  }, /*#__PURE__*/_react.default.createElement("div", {
+    style: S.railDot
+  }), i !== todaysApp.length - 1 && /*#__PURE__*/_react.default.createElement("div", {
+    style: S.railLine
+  })), /*#__PURE__*/_react.default.createElement("div", {
+    style: S.ticket
+  }, /*#__PURE__*/_react.default.createElement("span", {
+    style: S.ticketTime
+  }, formatTime(singleApp.booking_date, singleApp.booking_time)), /*#__PURE__*/_react.default.createElement("div", null, /*#__PURE__*/_react.default.createElement("p", {
+    style: S.ticketService
+  }, singleApp.service?.title), /*#__PURE__*/_react.default.createElement("p", {
+    style: S.ticketMeta
+  }, singleApp.user?.username, singleApp.worker ? ` · with ${singleApp.worker.username}` : "", singleApp.service?.eta ? ` · ${singleApp.service.eta}` : "")))))) : /*#__PURE__*/_react.default.createElement("div", {
     style: S.emptyState
   }, /*#__PURE__*/_react.default.createElement("div", {
     style: S.emptyIcon
@@ -511,20 +499,17 @@ function Dashboard() {
     style: S.panelTitle
   }, "Coming up"), /*#__PURE__*/_react.default.createElement("p", {
     style: S.panelSub
-  }, "Next 7 days")), (upcommingApp === null || upcommingApp === void 0 ? void 0 : upcommingApp.length) > 0 ? /*#__PURE__*/_react.default.createElement("div", null, upcommingApp.map((singleApp, i) => {
-    var _singleApp$id2, _singleApp$service3, _singleApp$user2;
-    return /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
-      key: (_singleApp$id2 = singleApp.id) !== null && _singleApp$id2 !== void 0 ? _singleApp$id2 : i,
-      to: _routes.ROUTES.getAdminBookings(singleApp.store.id),
-      style: S.upRow
-    }, /*#__PURE__*/_react.default.createElement("span", {
-      style: S.upDate
-    }, formatDayLabel(singleApp.booking_date, singleApp.booking_time)), /*#__PURE__*/_react.default.createElement("div", null, /*#__PURE__*/_react.default.createElement("p", {
-      style: S.upService
-    }, (_singleApp$service3 = singleApp.service) === null || _singleApp$service3 === void 0 ? void 0 : _singleApp$service3.title), /*#__PURE__*/_react.default.createElement("p", {
-      style: S.upMeta
-    }, (_singleApp$user2 = singleApp.user) === null || _singleApp$user2 === void 0 ? void 0 : _singleApp$user2.username, singleApp.worker ? " \xB7 with ".concat(singleApp.worker.username) : "")));
-  })) : /*#__PURE__*/_react.default.createElement("div", {
+  }, "Next 7 days")), upcommingApp?.length > 0 ? /*#__PURE__*/_react.default.createElement("div", null, upcommingApp.map((singleApp, i) => /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
+    key: singleApp.id ?? i,
+    to: _routes.ROUTES.getAdminBookings(singleApp.store.id),
+    style: S.upRow
+  }, /*#__PURE__*/_react.default.createElement("span", {
+    style: S.upDate
+  }, formatDayLabel(singleApp.booking_date, singleApp.booking_time)), /*#__PURE__*/_react.default.createElement("div", null, /*#__PURE__*/_react.default.createElement("p", {
+    style: S.upService
+  }, singleApp.service?.title), /*#__PURE__*/_react.default.createElement("p", {
+    style: S.upMeta
+  }, singleApp.user?.username, singleApp.worker ? ` · with ${singleApp.worker.username}` : ""))))) : /*#__PURE__*/_react.default.createElement("div", {
     style: S.emptyState
   }, /*#__PURE__*/_react.default.createElement("div", {
     style: S.emptyIcon

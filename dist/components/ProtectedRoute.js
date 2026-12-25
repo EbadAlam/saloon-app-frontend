@@ -9,11 +9,10 @@ var _reactRouterDom = require("react-router-dom");
 var _AuthContext = require("../contexts/AuthContext");
 var _routes = require("../routes");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-const ProtectedRoute = _ref => {
-  let {
-    children,
-    admin = false
-  } = _ref;
+const ProtectedRoute = ({
+  children,
+  admin = false
+}) => {
   const {
     user,
     token,
@@ -33,8 +32,7 @@ const ProtectedRoute = _ref => {
     });
   }
   if (admin) {
-    var _user$user_info;
-    if (((_user$user_info = user.user_info) === null || _user$user_info === void 0 ? void 0 : _user$user_info.role) === 'master-admin') {
+    if (user.user_info?.role === 'master-admin') {
       return children;
     } else {
       return /*#__PURE__*/_react.default.createElement("div", null, "You're not allowed to access this page.");

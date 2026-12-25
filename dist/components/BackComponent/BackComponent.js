@@ -10,10 +10,9 @@ var _ArrowBack = _interopRequireDefault(require("@mui/icons-material/ArrowBack")
 var _Close = _interopRequireDefault(require("@mui/icons-material/Close"));
 var _reactRouterDom = require("react-router-dom");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function BackComponent(_ref) {
-  let {
-    fallback = '/'
-  } = _ref;
+function BackComponent({
+  fallback = '/'
+}) {
   const navigate = (0, _reactRouterDom.useNavigate)();
   const handleClick = () => {
     if (window.history.length > 1) {

@@ -19,12 +19,8 @@ var _core = require("@dnd-kit/core");
 var _sortable = require("@dnd-kit/sortable");
 var _utilities = require("@dnd-kit/utilities");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const S = {
   page: {
@@ -209,14 +205,12 @@ const S = {
     fontWeight: 500
   }
 };
-function SortableRow(_ref) {
-  var _category$services_co;
-  let {
-    category,
-    index,
-    pageOffset,
-    onEdit
-  } = _ref;
+function SortableRow({
+  category,
+  index,
+  pageOffset,
+  onEdit
+}) {
   const {
     attributes,
     listeners,
@@ -254,12 +248,29 @@ function SortableRow(_ref) {
   })), /*#__PURE__*/_react.default.createElement("td", {
     style: S.tdNum
   }, pageOffset + index + 1), /*#__PURE__*/_react.default.createElement("td", {
-    style: _objectSpread(_objectSpread({}, S.td), {}, {
+    style: S.td
+  }, category.thumbnail ? /*#__PURE__*/_react.default.createElement("img", {
+    src: `${process.env.REACT_APP_LARAVEL_BASE_URL}/storage/${category.thumbnail}`,
+    alt: category.title,
+    style: {
+      width: 36,
+      height: 36,
+      borderRadius: 8,
+      objectFit: "cover"
+    }
+  }) : /*#__PURE__*/_react.default.createElement("span", {
+    style: {
+      fontSize: 12,
+      color: "#bbb"
+    }
+  }, "\u2014")), /*#__PURE__*/_react.default.createElement("td", {
+    style: {
+      ...S.td,
       fontWeight: 500
-    })
+    }
   }, category.title), /*#__PURE__*/_react.default.createElement("td", {
     style: S.td
-  }, (_category$services_co = category.services_count) !== null && _category$services_co !== void 0 ? _category$services_co : 0), /*#__PURE__*/_react.default.createElement("td", {
+  }, category.services_count ?? 0), /*#__PURE__*/_react.default.createElement("td", {
     style: S.td
   }, /*#__PURE__*/_react.default.createElement("span", {
     style: category.status === "active" ? S.badgeActive : S.badgeDisabled
@@ -274,7 +285,7 @@ function SortableRow(_ref) {
     style: S.td
   }, /*#__PURE__*/_react.default.createElement("button", {
     style: S.editBtn,
-    onClick: () => onEdit(category.id, category.title)
+    onClick: () => onEdit(category.id, category.title, category.thumbnail)
   }, "Edit")), /*#__PURE__*/_react.default.createElement("td", {
     style: S.td
   }, /*#__PURE__*/_react.default.createElement(_DeleteButton.default, {
@@ -284,15 +295,15 @@ function SortableRow(_ref) {
   })));
 }
 function MasterCategoriesPage() {
-  var _location$state$highl, _location$state;
   const [loading, setLoading] = (0, _react.useState)(true);
   const [categories, setCategories] = (0, _react.useState)([]);
   const [showForm, setShowForm] = (0, _react.useState)(false);
   const [title, setTitle] = (0, _react.useState)("");
   const [thumbnail, setThumbnail] = (0, _react.useState)();
+  const [existingThumbnail, setExistingThumbnail] = (0, _react.useState)("");
   const [categoryId, setCategoryId] = (0, _react.useState)("");
   const location = (0, _reactRouterDom.useLocation)();
-  const [highlightId, setHighlightId] = (0, _react.useState)((_location$state$highl = (_location$state = location.state) === null || _location$state === void 0 ? void 0 : _location$state.highlightId) !== null && _location$state$highl !== void 0 ? _location$state$highl : "");
+  const [highlightId, setHighlightId] = (0, _react.useState)(location.state?.highlightId ?? "");
   const highlightedRef = (0, _react.useRef)(null);
   const [selectAll, setSelectAll] = (0, _react.useState)(false);
   const [selectedOption, setSelectedOption] = (0, _react.useState)("active");
@@ -314,13 +325,12 @@ function MasterCategoriesPage() {
   (0, _react.useEffect)(() => {
     fetchCategories();
   }, []);
-  const fetchCategories = async function () {
-    let page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
+  const fetchCategories = async (page = 1) => {
     setLoading(true);
     try {
       const {
         data
-      } = await _axiosClient.default.get("/getAllCategoriesMaster?page=".concat(page));
+      } = await _axiosClient.default.get(`/getAllCategoriesMaster?page=${page}`);
       setCategories(data.categories.data);
       setPagination({
         current_page: data.categories.current_page,
@@ -345,6 +355,7 @@ function MasterCategoriesPage() {
     setTitle("");
     setCategoryId("");
     setThumbnail(null);
+    setExistingThumbnail("");
     setShowForm(prev => !prev);
   };
   const handleFormSubmit = async e => {
@@ -357,7 +368,7 @@ function MasterCategoriesPage() {
       if (thumbnail) formData.append("thumbnail", thumbnail);
       const {
         data
-      } = await _axiosClient.default.post("/addNewCategory", formData, {
+      } = await _axiosClient.default.post(`/addNewCategory`, formData, {
         headers: {
           "Content-Type": "multipart/form-data"
         }
@@ -366,6 +377,7 @@ function MasterCategoriesPage() {
       fetchCategories(pagination.current_page);
       setTitle("");
       setThumbnail(null);
+      setExistingThumbnail("");
     } catch (error) {
       console.error("Failed to add/edit category:", error);
       showSnackbar("Failed to save category", "error");
@@ -374,8 +386,7 @@ function MasterCategoriesPage() {
       setShowForm(false);
     }
   };
-  const handleStatusChange = function (newStatus) {
-    let fetch = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+  const handleStatusChange = (newStatus, fetch = true) => {
     showSnackbar(newStatus.message, newStatus.success ? "success" : "error");
     if (fetch) fetchCategories(pagination.current_page);
   };
@@ -389,23 +400,27 @@ function MasterCategoriesPage() {
       return () => clearTimeout(timeout);
     }
   }, [highlightId, loading, categories]);
-  const handleToggleEditForm = (id, title) => {
+  const handleToggleEditForm = (id, title, thumbnailPath) => {
     setCategoryId(id);
     setTitle(title);
+    setThumbnail(null);
+    setExistingThumbnail(thumbnailPath || "");
     setShowForm(true);
   };
   const handleSelectAll = event => {
     const isChecked = event.target.checked;
     setSelectAll(isChecked);
-    setCategories(categories.map(c => _objectSpread(_objectSpread({}, c), {}, {
+    setCategories(categories.map(c => ({
+      ...c,
       isChecked
     })));
   };
   const handleCheckboxChange = (event, categoryId) => {
     const isChecked = event.target.checked;
-    setCategories(categories.map(c => c.id === categoryId ? _objectSpread(_objectSpread({}, c), {}, {
+    setCategories(categories.map(c => c.id === categoryId ? {
+      ...c,
       isChecked
-    }) : c));
+    } : c));
   };
   const handleOptionChange = event => {
     setSelectedOption(event.target.value);
@@ -529,9 +544,34 @@ function MasterCategoriesPage() {
     accept: "image/*",
     hidden: true,
     onChange: e => setThumbnail(e.target.files[0])
-  })), thumbnail && /*#__PURE__*/_react.default.createElement("span", {
+  }))), /*#__PURE__*/_react.default.createElement("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 10,
+      marginBottom: 12
+    }
+  }, thumbnail ? /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement("img", {
+    src: URL.createObjectURL(thumbnail),
+    alt: "New thumbnail",
+    style: {
+      width: 40,
+      height: 40,
+      borderRadius: 8,
+      objectFit: "cover"
+    }
+  }), /*#__PURE__*/_react.default.createElement("span", {
     style: S.fileName
-  }, "Selected: ", thumbnail.name)), /*#__PURE__*/_react.default.createElement("button", {
+  }, "Selected: ", thumbnail.name)) : existingThumbnail ? /*#__PURE__*/_react.default.createElement("img", {
+    src: `${process.env.REACT_APP_LARAVEL_BASE_URL}/storage/${existingThumbnail}`,
+    alt: "Current thumbnail",
+    style: {
+      width: 40,
+      height: 40,
+      borderRadius: 8,
+      objectFit: "cover"
+    }
+  }) : null), /*#__PURE__*/_react.default.createElement("button", {
     type: "submit",
     style: S.saveBtn
   }, categoryId ? "Update Category" : "Add Category"))), /*#__PURE__*/_react.default.createElement("div", {
@@ -549,6 +589,8 @@ function MasterCategoriesPage() {
   })), /*#__PURE__*/_react.default.createElement("th", {
     style: S.th
   }, "#"), /*#__PURE__*/_react.default.createElement("th", {
+    style: S.th
+  }, "Image"), /*#__PURE__*/_react.default.createElement("th", {
     style: S.th
   }, "Title"), /*#__PURE__*/_react.default.createElement("th", {
     style: S.th
@@ -569,21 +611,23 @@ function MasterCategoriesPage() {
     strategy: _sortable.verticalListSortingStrategy
   }, categories.sort((a, b) => a.order - b.order).map((singleCat, index) => /*#__PURE__*/_react.default.createElement(SortableRow, {
     key: singleCat.id,
-    category: _objectSpread(_objectSpread({}, singleCat), {}, {
+    category: {
+      ...singleCat,
       _onCheckboxChange: e => handleCheckboxChange(e, singleCat.id),
       _onStatusChange: handleStatusChange,
       _highlight: singleCat.id === highlightId
-    }),
+    },
     index: index,
     pageOffset: pageOffset,
     onEdit: handleToggleEditForm
   })))) : /*#__PURE__*/_react.default.createElement("tr", null, /*#__PURE__*/_react.default.createElement("td", {
-    colSpan: 9,
-    style: _objectSpread(_objectSpread({}, S.td), {}, {
+    colSpan: 10,
+    style: {
+      ...S.td,
       textAlign: "center",
       color: "#aaa",
       padding: "32px"
-    })
+    }
   }, "No Categories"))))), /*#__PURE__*/_react.default.createElement("div", {
     style: {
       marginTop: "16px"

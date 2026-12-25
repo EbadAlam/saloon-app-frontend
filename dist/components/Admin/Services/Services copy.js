@@ -17,7 +17,8 @@ var _SnackBarContext = require("../../../contexts/SnackBarContext");
 var _ArrowBack = _interopRequireDefault(require("@mui/icons-material/ArrowBack"));
 var _routes = require("../../../routes");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 function Servicespage() {
   const [loading, setLoading] = (0, _react.useState)(true);
   const [services, setServices] = (0, _react.useState)([]);
@@ -54,7 +55,7 @@ function Servicespage() {
       try {
         const {
           data
-        } = await _axiosClient.default.get("/getStoreCategories/".concat(storeId));
+        } = await _axiosClient.default.get(`/getStoreCategories/${storeId}`);
         setCategories(data.categories);
       } catch (error) {
         console.error("Failed to fetch services:", error);
@@ -70,7 +71,7 @@ function Servicespage() {
     try {
       const {
         data
-      } = await _axiosClient.default.get("/getServices/".concat(storeId));
+      } = await _axiosClient.default.get(`/getServices/${storeId}`);
       setServices(data.services);
       setStoreName(data.storeName);
     } catch (error) {
@@ -104,7 +105,7 @@ function Servicespage() {
     try {
       const {
         data
-      } = await _axiosClient.default.post("/addServices", payload);
+      } = await _axiosClient.default.post(`/addServices`, payload);
       setServices(data.services);
       showAlert("success", data.message || "Service added");
     } catch (error) {
@@ -169,7 +170,7 @@ function Servicespage() {
     to: _routes.ROUTES.adminStores
   }, "Stores"), " \u203A", " ", /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
     to: _routes.ROUTES.getAdminSingleStore(storeId)
-  }, storeName !== null && storeName !== void 0 ? storeName : "...", " "), "\u203A Services")), /*#__PURE__*/_react.default.createElement(_material.Stack, {
+  }, storeName ?? "...", " "), "\u203A Services")), /*#__PURE__*/_react.default.createElement(_material.Stack, {
     direction: "row",
     gap: 2
   }, /*#__PURE__*/_react.default.createElement(_material.Button, {
@@ -203,7 +204,7 @@ function Servicespage() {
     label: "Service Category",
     onChange: e => setCategoryId(e.target.value),
     required: true
-  }, categories === null || categories === void 0 ? void 0 : categories.filter(cat => cat.category.status === "active").map(cat => /*#__PURE__*/_react.default.createElement(_material.MenuItem, {
+  }, categories?.filter(cat => cat.category.status === "active").map(cat => /*#__PURE__*/_react.default.createElement(_material.MenuItem, {
     key: cat.id,
     value: cat.category.id
   }, cat.category.title)))), /*#__PURE__*/_react.default.createElement(_material.TextField, {

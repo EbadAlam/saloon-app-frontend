@@ -18,12 +18,12 @@ var _SnackBarContext = require("../../contexts/SnackBarContext");
 var _StoreCard = _interopRequireDefault(require("../../components/StoreCard/StoreCard"));
 var _ReviewsSlider = _interopRequireDefault(require("../../components/ReviewsSlider/ReviewsSlider"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 const isBrowser = typeof window !== "undefined";
 function Home() {
-  var _location$state, _stores$new, _stores$trending;
   const location = (0, _reactRouterDom.useLocation)();
-  const [successMessage, setSuccessMessage] = (0, _react.useState)(((_location$state = location.state) === null || _location$state === void 0 ? void 0 : _location$state.successMessage) || "");
+  const [successMessage, setSuccessMessage] = (0, _react.useState)(location.state?.successMessage || "");
   const [loading, setLoading] = (0, _react.useState)(true);
   const [stores, setStores] = (0, _react.useState)({});
   const [categories, setCategories] = (0, _react.useState)([]);
@@ -96,7 +96,7 @@ function Home() {
     setVisibleCount(prev => prev + 12);
   };
   const visibleCategories = categories.slice(0, visibleCount);
-  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "{process.env.REACT_APP_NAME}"), /*#__PURE__*/_react.default.createElement("meta", {
+  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, process.env.REACT_APP_NAME), /*#__PURE__*/_react.default.createElement("meta", {
     name: "description",
     content: "A place where you can find al nearby saloons and book an appointment just by sitting at home"
   })), loading ? /*#__PURE__*/_react.default.createElement(_SkeletonHome.default, null) : /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_material.Box, {
@@ -112,20 +112,20 @@ function Home() {
   }), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "bg_img"
   }, /*#__PURE__*/_react.default.createElement("img", {
-    src: "".concat(process.env.REACT_APP_BASE_URL, "/new-banner-bg.webp"),
+    src: `${process.env.REACT_APP_BASE_URL}/new-banner-bg.webp`,
     alt: ""
   })), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "bubble_section"
   }, bubbles.map((b, i) => /*#__PURE__*/_react.default.createElement("img", {
     key: i,
-    src: "".concat(process.env.REACT_APP_BASE_URL, "/bubble.png"),
+    src: `${process.env.REACT_APP_BASE_URL}/bubble.png`,
     alt: "bubble",
     className: "bubble",
     "data-speed": b.speed,
     style: {
-      left: "".concat(b.left, "%"),
-      top: "".concat(b.top, "%"),
-      width: "".concat(b.size, "px")
+      left: `${b.left}%`,
+      top: `${b.top}%`,
+      width: `${b.size}px`
     }
   }))), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "container"
@@ -134,7 +134,7 @@ function Home() {
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "image"
   }, /*#__PURE__*/_react.default.createElement("img", {
-    src: "".concat(process.env.REACT_APP_BASE_URL, "/banner-1-fg-img.png"),
+    src: `${process.env.REACT_APP_BASE_URL}/banner-1-fg-img.png`,
     alt: ""
   })), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "text"
@@ -166,7 +166,7 @@ function Home() {
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "cat_image"
   }, /*#__PURE__*/_react.default.createElement("img", {
-    src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(singleCategory.thumbnail),
+    src: `${process.env.REACT_APP_IMG_URL}/${singleCategory.thumbnail}`,
     alt: ""
   })), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "cat_name"
@@ -198,13 +198,13 @@ function Home() {
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "cat_image"
   }, /*#__PURE__*/_react.default.createElement("img", {
-    src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(singleCategory.thumbnail),
+    src: `${process.env.REACT_APP_IMG_URL}/${singleCategory.thumbnail}`,
     alt: ""
   })), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "cat_name"
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h3"
-  }, singleCategory.title))))))))), (stores === null || stores === void 0 || (_stores$new = stores.new) === null || _stores$new === void 0 ? void 0 : _stores$new.length) > 0 && /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, singleCategory.title))))))))), stores?.new?.length > 0 && /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "stores_section new_stores"
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "container"
@@ -235,7 +235,7 @@ function Home() {
   }), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "bg_img"
   }, /*#__PURE__*/_react.default.createElement("img", {
-    src: "".concat(process.env.REACT_APP_BASE_URL, "/new-banner-2-bg.webp"),
+    src: `${process.env.REACT_APP_BASE_URL}/new-banner-2-bg.webp`,
     alt: ""
   })), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "bubble_section"
@@ -264,7 +264,7 @@ function Home() {
     variant: "contained"
   }, "Explore Now"))), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "image"
-  }))))), (stores === null || stores === void 0 || (_stores$trending = stores.trending) === null || _stores$trending === void 0 ? void 0 : _stores$trending.length) > 0 && /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }))))), stores?.trending?.length > 0 && /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "stores_section trending_stores"
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "container"
@@ -294,7 +294,7 @@ function Home() {
     className: "count"
   }, "1 Billion+"), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h3"
-  }, "Appointments booked on {process.env.REACT_APP_NAME}"), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, "Appointments booked on ", process.env.REACT_APP_NAME), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "count_info mt-5"
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "partners"
@@ -308,7 +308,7 @@ function Home() {
     variant: "h2"
   }, "110+ countries"), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h3"
-  }, "using {process.env.REACT_APP_NAME}")), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, "using ", process.env.REACT_APP_NAME)), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "partners"
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h2"
@@ -322,7 +322,7 @@ function Home() {
     className: "content"
   }, /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h1"
-  }, "{process.env.REACT_APP_NAME} for Business"), /*#__PURE__*/_react.default.createElement(_material.Typography, {
+  }, process.env.REACT_APP_NAME, " for Business"), /*#__PURE__*/_react.default.createElement(_material.Typography, {
     variant: "h2"
   }, "Boost your salon or spa business for free with the world\u2019s leading booking platform \u2014 rated No. 1 by industry experts."), /*#__PURE__*/_react.default.createElement(_material.Button, {
     sx: {
@@ -346,7 +346,7 @@ function Home() {
   }, "Over ", reviews.length, " reviews."))), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "image"
   }, /*#__PURE__*/_react.default.createElement("img", {
-    src: "".concat(process.env.REACT_APP_BASE_URL, "/for_business.png"),
+    src: `${process.env.REACT_APP_BASE_URL}/for_business.png`,
     alt: ""
   }))))));
 }

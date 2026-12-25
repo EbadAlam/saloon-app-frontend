@@ -13,12 +13,8 @@ var _reactRouterDom = require("react-router-dom");
 var _SnackBarContext = require("../../../../contexts/SnackBarContext");
 var _routes = require("../../../../routes");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 const S = {
   page: {
     padding: '24px',
@@ -153,7 +149,6 @@ const S = {
   }
 };
 function MasterAddEditBlogPage() {
-  var _form$tags;
   const navigate = (0, _reactRouterDom.useNavigate)();
   const {
     blogId
@@ -184,20 +179,19 @@ function MasterAddEditBlogPage() {
   const fetchBlogDetail = async id => {
     setLoading(true);
     try {
-      var _data$blog$title, _data$blog$category, _data$blog$short_desc, _data$blog$status, _JSON$parse, _data$blog$tags, _data$blog$thumbnail;
       const {
         data
-      } = await _axiosClient.default.get("/getBlogDetailsById/".concat(id));
+      } = await _axiosClient.default.get(`/getBlogDetailsById/${id}`);
       setForm({
         id: data.blog.id,
-        title: (_data$blog$title = data.blog.title) !== null && _data$blog$title !== void 0 ? _data$blog$title : "",
-        category: (_data$blog$category = data.blog.category) !== null && _data$blog$category !== void 0 ? _data$blog$category : "",
-        short_description: (_data$blog$short_desc = data.blog.short_description) !== null && _data$blog$short_desc !== void 0 ? _data$blog$short_desc : "",
-        status: (_data$blog$status = data.blog.status) !== null && _data$blog$status !== void 0 ? _data$blog$status : "",
-        sections: (_JSON$parse = JSON.parse(data.blog.sections)) !== null && _JSON$parse !== void 0 ? _JSON$parse : "",
-        tags: Array.isArray(data.blog.tags) ? data.blog.tags : JSON.parse((_data$blog$tags = data.blog.tags) !== null && _data$blog$tags !== void 0 ? _data$blog$tags : "[]")
+        title: data.blog.title ?? "",
+        category: data.blog.category ?? "",
+        short_description: data.blog.short_description ?? "",
+        status: data.blog.status ?? "",
+        sections: JSON.parse(data.blog.sections) ?? "",
+        tags: Array.isArray(data.blog.tags) ? data.blog.tags : JSON.parse(data.blog.tags ?? "[]")
       });
-      setThumbnail((_data$blog$thumbnail = data.blog.thumbnail) !== null && _data$blog$thumbnail !== void 0 ? _data$blog$thumbnail : null);
+      setThumbnail(data.blog.thumbnail ?? null);
     } catch (error) {
       console.log('error fetching blog details ', error);
     } finally {
@@ -205,21 +199,24 @@ function MasterAddEditBlogPage() {
     }
   };
   const handleChange = e => {
-    setForm(_objectSpread(_objectSpread({}, form), {}, {
+    setForm({
+      ...form,
       [e.target.name]: e.target.value
-    }));
+    });
   };
   const handleSectionChange = (index, field, value) => {
     setForm(prev => {
       const updated = [...prev.sections];
       updated[index][field] = value;
-      return _objectSpread(_objectSpread({}, prev), {}, {
+      return {
+        ...prev,
         sections: updated
-      });
+      };
     });
   };
   const addSection = () => {
-    setForm(prev => _objectSpread(_objectSpread({}, prev), {}, {
+    setForm(prev => ({
+      ...prev,
       sections: [...prev.sections, {
         heading: "",
         content: "",
@@ -240,15 +237,15 @@ function MasterAddEditBlogPage() {
     formData.append("short_description", form.short_description);
     formData.append("status", form.status);
     form.sections.forEach((section, index) => {
-      formData.append("sections[".concat(index, "][heading]"), section.heading);
-      formData.append("sections[".concat(index, "][content]"), section.content);
+      formData.append(`sections[${index}][heading]`, section.heading);
+      formData.append(`sections[${index}][content]`, section.content);
       if (section.image) {
-        formData.append("sections[".concat(index, "][image]"), section.image);
+        formData.append(`sections[${index}][image]`, section.image);
       }
     });
     try {
       await _axiosClient.default.post('/addBlog', formData);
-      showSnackbar("Blog ".concat(blogId ? "updated" : "created", " successfully!"), 'success');
+      showSnackbar(`Blog ${blogId ? "updated" : "created"} successfully!`, 'success');
       navigate(_routes.ROUTES.masterAdminBlogs);
     } catch (error) {
       console.error('error adding blog', error);
@@ -298,9 +295,10 @@ function MasterAddEditBlogPage() {
     style: S.input,
     type: "text",
     name: "tags",
-    value: (_form$tags = form.tags) !== null && _form$tags !== void 0 ? _form$tags : "",
+    value: form.tags ?? "",
     onChange: e => {
-      setForm(prev => _objectSpread(_objectSpread({}, prev), {}, {
+      setForm(prev => ({
+        ...prev,
         tags: e.target.value
       }));
     }
@@ -312,7 +310,8 @@ function MasterAddEditBlogPage() {
     style: S.textarea,
     rows: 3,
     value: form.short_description,
-    onChange: e => setForm(prev => _objectSpread(_objectSpread({}, prev), {}, {
+    onChange: e => setForm(prev => ({
+      ...prev,
       short_description: e.target.value
     }))
   })), /*#__PURE__*/_react.default.createElement("div", {
@@ -339,41 +338,38 @@ function MasterAddEditBlogPage() {
     onChange: e => setThumbnail(e.target.files[0])
   })), thumbnail && /*#__PURE__*/_react.default.createElement("span", {
     style: S.fileName
-  }, thumbnail.name)), form.sections.map((section, index) => {
-    var _section$image;
-    return /*#__PURE__*/_react.default.createElement("div", {
-      key: index,
-      style: S.sectionCard
-    }, /*#__PURE__*/_react.default.createElement("div", {
-      style: S.sectionLabel
-    }, "Section ", index + 1), /*#__PURE__*/_react.default.createElement("div", {
-      style: S.field
-    }, /*#__PURE__*/_react.default.createElement("label", {
-      style: S.label
-    }, "Section Heading"), /*#__PURE__*/_react.default.createElement("input", {
-      style: S.input,
-      type: "text",
-      value: section.heading,
-      onChange: e => handleSectionChange(index, "heading", e.target.value)
-    })), /*#__PURE__*/_react.default.createElement("div", {
-      style: S.field
-    }, /*#__PURE__*/_react.default.createElement("label", {
-      style: S.label
-    }, "Section Content"), /*#__PURE__*/_react.default.createElement("textarea", {
-      style: S.textarea,
-      rows: 4,
-      value: section.content,
-      onChange: e => handleSectionChange(index, "content", e.target.value)
-    })), /*#__PURE__*/_react.default.createElement("label", {
-      style: S.uploadBtn
-    }, "Upload Section Image", /*#__PURE__*/_react.default.createElement("input", {
-      type: "file",
-      hidden: true,
-      onChange: e => handleSectionChange(index, "image", e.target.files[0])
-    })), ((_section$image = section.image) === null || _section$image === void 0 ? void 0 : _section$image.name) && /*#__PURE__*/_react.default.createElement("span", {
-      style: S.fileName
-    }, section.image.name));
-  }), /*#__PURE__*/_react.default.createElement("div", {
+  }, thumbnail.name)), form.sections.map((section, index) => /*#__PURE__*/_react.default.createElement("div", {
+    key: index,
+    style: S.sectionCard
+  }, /*#__PURE__*/_react.default.createElement("div", {
+    style: S.sectionLabel
+  }, "Section ", index + 1), /*#__PURE__*/_react.default.createElement("div", {
+    style: S.field
+  }, /*#__PURE__*/_react.default.createElement("label", {
+    style: S.label
+  }, "Section Heading"), /*#__PURE__*/_react.default.createElement("input", {
+    style: S.input,
+    type: "text",
+    value: section.heading,
+    onChange: e => handleSectionChange(index, "heading", e.target.value)
+  })), /*#__PURE__*/_react.default.createElement("div", {
+    style: S.field
+  }, /*#__PURE__*/_react.default.createElement("label", {
+    style: S.label
+  }, "Section Content"), /*#__PURE__*/_react.default.createElement("textarea", {
+    style: S.textarea,
+    rows: 4,
+    value: section.content,
+    onChange: e => handleSectionChange(index, "content", e.target.value)
+  })), /*#__PURE__*/_react.default.createElement("label", {
+    style: S.uploadBtn
+  }, "Upload Section Image", /*#__PURE__*/_react.default.createElement("input", {
+    type: "file",
+    hidden: true,
+    onChange: e => handleSectionChange(index, "image", e.target.files[0])
+  })), section.image?.name && /*#__PURE__*/_react.default.createElement("span", {
+    style: S.fileName
+  }, section.image.name))), /*#__PURE__*/_react.default.createElement("div", {
     style: S.actionsRow
   }, /*#__PURE__*/_react.default.createElement("button", {
     type: "button",

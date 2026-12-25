@@ -21,13 +21,13 @@ var _storeRecentlyViewed = require("../../Utils/storeRecentlyViewed");
 var _PricingSection = _interopRequireDefault(require("../../components/PricingSection/PricingSection"));
 var _routes = require("../../routes");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const isBrowser = typeof window !== "undefined";
 function Home() {
-  var _location$state;
   const location = (0, _reactRouterDom.useLocation)();
-  const [successMessage, setSuccessMessage] = (0, _react.useState)(((_location$state = location.state) === null || _location$state === void 0 ? void 0 : _location$state.successMessage) || "");
+  const [successMessage, setSuccessMessage] = (0, _react.useState)(location.state?.successMessage || "");
   const [loading, setLoading] = (0, _react.useState)(true);
   const [stores, setStores] = (0, _react.useState)({});
   const [categories, setCategories] = (0, _react.useState)([]);
@@ -112,7 +112,7 @@ function Home() {
       showSnackbar(successMessage, "success");
     }
   }, [successMessage]);
-  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, "{process.env.REACT_APP_NAME}"), /*#__PURE__*/_react.default.createElement("meta", {
+  return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.Helmet, null, /*#__PURE__*/_react.default.createElement("title", null, process.env.REACT_APP_NAME), /*#__PURE__*/_react.default.createElement("meta", {
     name: "description",
     content: "A place where you can find al nearby saloons and book an appointment just by sitting at home"
   })), loading ? /*#__PURE__*/_react.default.createElement(_SkeletonHome.default, null) : /*#__PURE__*/_react.default.createElement("div", {
@@ -195,7 +195,7 @@ function Home() {
   }), /*#__PURE__*/_react.default.createElement("div", {
     className: "image"
   }, /*#__PURE__*/_react.default.createElement("img", {
-    src: "".concat(process.env.REACT_APP_BASE_URL, "/new-home-banner-img.jpg"),
+    src: `${process.env.REACT_APP_BASE_URL}/new-home-banner-img.jpg`,
     alt: "Banner"
   }))))), /*#__PURE__*/_react.default.createElement("div", {
     className: "categories"
@@ -211,20 +211,17 @@ function Home() {
     className: "desc"
   }, "Discover trusted professionals across all beauty services")), /*#__PURE__*/_react.default.createElement("div", {
     className: "categories_cards"
-  }, categories && categories.length > 0 && categories.sort((a, b) => a.order - b.order).slice(0, 5).map(singleCat => {
-    var _singleCat$services_c;
-    return /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
-      to: _routes.ROUTES.getCategoryPage(singleCat.slug),
-      key: singleCat.id
-    }, /*#__PURE__*/_react.default.createElement("div", {
-      className: "category_card"
-    }, /*#__PURE__*/_react.default.createElement("img", {
-      src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(singleCat.thumbnail),
-      alt: singleCat.title
-    }), /*#__PURE__*/_react.default.createElement("div", {
-      className: "category_info"
-    }, /*#__PURE__*/_react.default.createElement("h6", null, singleCat.title), /*#__PURE__*/_react.default.createElement("p", null, (_singleCat$services_c = singleCat.services_count) !== null && _singleCat$services_c !== void 0 ? _singleCat$services_c : 0, " ", singleCat.services_count <= 1 ? "service" : "services"))));
-  })))), /*#__PURE__*/_react.default.createElement(_material.Box, {
+  }, categories && categories.length > 0 && categories.sort((a, b) => a.order - b.order).slice(0, 5).map(singleCat => /*#__PURE__*/_react.default.createElement(_reactRouterDom.Link, {
+    to: _routes.ROUTES.getCategoryPage(singleCat.slug),
+    key: singleCat.id
+  }, /*#__PURE__*/_react.default.createElement("div", {
+    className: "category_card"
+  }, /*#__PURE__*/_react.default.createElement("img", {
+    src: `${process.env.REACT_APP_IMG_URL}/${singleCat.thumbnail}`,
+    alt: singleCat.title
+  }), /*#__PURE__*/_react.default.createElement("div", {
+    className: "category_info"
+  }, /*#__PURE__*/_react.default.createElement("h6", null, singleCat.title), /*#__PURE__*/_react.default.createElement("p", null, singleCat.services_count ?? 0, " ", singleCat.services_count <= 1 ? "service" : "services")))))))), /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "sliders"
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "recommended"
@@ -560,7 +557,7 @@ function Home() {
   }, /*#__PURE__*/_react.default.createElement(_material.Box, {
     className: "profileImg"
   }, singleRev.reviewer.user_info.profile_image ? singleRev.reviewer.user_info.signup_platform === "manual" ? /*#__PURE__*/_react.default.createElement("img", {
-    src: "".concat(process.env.REACT_APP_IMG_URL, "/").concat(singleRev.reviewer.user_info.profile_image),
+    src: `${process.env.REACT_APP_IMG_URL}/${singleRev.reviewer.user_info.profile_image}`,
     alt: ""
   }) : /*#__PURE__*/_react.default.createElement("img", {
     src: singleRev.reviewer.user_info.profile_image,
@@ -788,25 +785,19 @@ function Home() {
   }, "Become a professional")))))));
 }
 var _default = exports.default = Home;
-const PrevArrow = _ref => {
-  let {
-    className,
-    style,
-    onClick
-  } = _ref;
-  return /*#__PURE__*/_react.default.createElement(_material.IconButton, {
-    className: "arrow-prev-custom custom-arrow",
-    onClick: onClick
-  }, /*#__PURE__*/_react.default.createElement(_ArrowForwardIos.default, null));
-};
-const NextArrow = _ref2 => {
-  let {
-    className,
-    style,
-    onClick
-  } = _ref2;
-  return /*#__PURE__*/_react.default.createElement(_material.IconButton, {
-    onClick: onClick,
-    className: "arrow-next-custom custom-arrow"
-  }, /*#__PURE__*/_react.default.createElement(_ArrowForwardIos.default, null));
-};
+const PrevArrow = ({
+  className,
+  style,
+  onClick
+}) => /*#__PURE__*/_react.default.createElement(_material.IconButton, {
+  className: "arrow-prev-custom custom-arrow",
+  onClick: onClick
+}, /*#__PURE__*/_react.default.createElement(_ArrowForwardIos.default, null));
+const NextArrow = ({
+  className,
+  style,
+  onClick
+}) => /*#__PURE__*/_react.default.createElement(_material.IconButton, {
+  onClick: onClick,
+  className: "arrow-next-custom custom-arrow"
+}, /*#__PURE__*/_react.default.createElement(_ArrowForwardIos.default, null));

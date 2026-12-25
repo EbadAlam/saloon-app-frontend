@@ -14,7 +14,20 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 const rootElement = document.getElementById("root");
 const initialData = window.__INITIAL_DATA__ || {};
 const helmetContext = {};
-const app = /*#__PURE__*/_react.default.createElement(_react.default.StrictMode, null, /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.HelmetProvider, {
+const app = /*#__PURE__*/_react.default.createElement(_react.default.StrictMode, null, /*#__PURE__*/_react.default.createElement(_reactSnowfall.default, {
+  color: "#a9c4e8"
+  // snowflakeCount={120}
+  ,
+  style: {
+    position: "fixed",
+    top: 0,
+    left: 0,
+    width: "100vw",
+    height: "100vh",
+    zIndex: 9999,
+    pointerEvents: "none"
+  }
+}), /*#__PURE__*/_react.default.createElement(_reactHelmetAsync.HelmetProvider, {
   context: helmetContext
 }, /*#__PURE__*/_react.default.createElement(_reactRouterDom.BrowserRouter, null, /*#__PURE__*/_react.default.createElement(_AuthContext.AuthProvider, null, /*#__PURE__*/_react.default.createElement(_SnackBarContext.SnackbarProvider, null, /*#__PURE__*/_react.default.createElement(_App.default, {
   initialData: initialData.storeDetails

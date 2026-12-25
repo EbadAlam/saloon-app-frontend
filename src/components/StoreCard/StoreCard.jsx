@@ -1,11 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ROUTES } from "../../routes";
 import StarIcon from "@mui/icons-material/Star";
-import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
+import FavoriteIcon from "@mui/icons-material/Favorite";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import "./StoreCard.scss";
+
 function StoreCard({ storeDetails }) {
-  // console.log('storeDetails: ',storeDetails);
+  const [isFavorite, setIsFavorite] = useState(false);
   const calculateAverageRating = (reviews = []) => {
     const total = reviews.reduce(
       (sum, r) => sum + parseFloat(r.rating || 0),
@@ -27,62 +29,57 @@ function StoreCard({ storeDetails }) {
     storeDetails.services,
     storeDetails.bundles,
   );
-  // console.log('averageRating: ',storeDetails.title,averageRating);
+  const serviceTags = (storeDetails.services ?? [])
+    .map((service) => service.title)
+    .filter(Boolean)
+    .slice(0, 2);
+
   return (
     <div className="store-card">
-      <Link
-        style={{ display: "block" }}
-        to={ROUTES.getStoreFrontPage(storeDetails.slug)}
-      >
-        <div className="store-img">
+      <div className="store-img">
+        <Link to={ROUTES.getStoreFrontPage(storeDetails.slug)}>
           <img
             src={`${process.env.REACT_APP_IMG_URL}${storeDetails.thumbnail}`}
-            alt=""
+            alt={storeDetails.title}
           />
-        </div>
-      </Link>
-      <div className="store-info">
-        <Link
-          style={{ display: "block" }}
-          to={ROUTES.getStoreFrontPage(storeDetails.slug)}
-        >
-          <div className="store-title">
-            <h3>{storeDetails.title}</h3>
-          </div>
         </Link>
-        <div className="store-address">
-          <LocationOnOutlinedIcon />
-          <p>{storeDetails.address}</p>
+        <button
+          type="button"
+          className="favorite-btn"
+          aria-pressed={isFavorite}
+          aria-label={`Save ${storeDetails.title} to favorites`}
+          onClick={() => setIsFavorite((value) => !value)}
+        >
+          {isFavorite ? <FavoriteIcon /> : <FavoriteBorderIcon />}
+        </button>
+        <div className="rating">
+          <StarIcon />
+          <span>
+            {averageRating} ({storeDetails.reviews?.length ?? 0})
+          </span>
         </div>
-        <div className="rating-reviews">
-          <div className="rating">
-            <StarIcon />
-            <span>{averageRating}</span>
-          </div>
-          <div className="reviews">
-            <p>
-              (
-              {storeDetails.reviews.length == 1
-                ? `${storeDetails.reviews.length} Review`
-                : `${storeDetails.reviews.length} Reviews`}
-              )
-            </p>
-          </div>
-        </div>
-        <hr className="divider" />
-        <div className="card-footer">
-          <div className="start-from">
-            <p>
-              starting from <br />
-              <span>PKR {startingPrice}</span>
-            </p>
-          </div>
-          <div className="book-now">
-            <Link to={ROUTES.getBookingPage(storeDetails.slug)}>
-              <button>Book Now</button>
+      </div>
+      <div className="store-info">
+        <div className="store-heading">
+          <div className="store-name">
+            <Link to={ROUTES.getStoreFrontPage(storeDetails.slug)}>
+              <h3>{storeDetails.title}</h3>
             </Link>
+            <p className="store-address">{storeDetails.address}</p>
           </div>
+          <span className="start-from">From PKR {startingPrice}</span>
         </div>
+        <div className="store-tags">
+          {serviceTags.map((tag, index) => (
+            <span key={`${tag}-${index}`}>{tag}</span>
+          ))}
+        </div>
+        <Link
+          className="book-now"
+          to={ROUTES.getBookingPage(storeDetails.slug)}
+        >
+          Book
+        </Link>
       </div>
     </div>
   );
